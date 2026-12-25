@@ -21,6 +21,15 @@ If this item is not specified, Blackhole will close the connection immediately.
 
 As an array, it can select different responses by protocol; see [Protocol-selected response array](#protocol-selected-response-array).
 
+### Refusing UDP flows
+
+A UDP flow whose domain only shows in its opening handshake (sniffed protocol `quic`, `gquic`, `libp2p` or `dtls`) is not closed as soon as Blackhole refuses it. The association is held until the inbound's UDP idle timeout (30 seconds without a reply by default, restarted by every packet; set with the inbound's `udpIdleTimeout`), and its later packets are dropped.
+
+Reason: once a UDP association closes, the client's retransmit opens a new one that is sniffed again. A retransmit often does not start with the ClientHello, so no domain is found, the flow is routed by address alone and gets past the domain rule that refused it. Holding the association keeps the refusal on the whole flow.
+
+- While held, stream responses such as HTTP or TLS are not written (they mean nothing inside a datagram). A UDP response (`udp`/`payload`) is sent once per batch of packets received.
+- DNS, NTP and other protocols whose datagrams are independent requests, and UDP flows with no sniffed protocol, still close at once: the next datagram from the same port may be a different request, and a new association routed by address gets the same verdict anyway.
+
 ### ResponseObject
 
 ```json

@@ -160,6 +160,7 @@ The following fields control the routing destination and do not apply to `firewa
 - `outboundTag`
 - `balancerTag`
 - `reLookup`
+- `tcpConcurrent`
 
 ## action
 

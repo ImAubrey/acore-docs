@@ -117,7 +117,7 @@
 必填，触发条件。写法与 [`routing.rules`](/config/routing.md#ruleobject) 的匹配字段相同，平铺书写，不需要包装层。可用字段包括：`domain` / `domains`、`ip`、`port`、`network`、`ttl` / `hopLimit`、`tcp-first-length`、`source` / `sourceIP`、`sourcePort`、`user`、`vlessRoute`、`inboundTag`、`protocol`（含 `alpn:…`、`unknown`）、`alpn`、`attrs`、`localIP`、`localPort`、`process`、`requireRuleTag`。
 
 - 不能为空：空条件会匹配所有连接，加载时报错。
-- 不能写 `outboundTag`、`balancerTag`、`destination`、`ruleTag`、`"reLookup": true` 和 `vlessRoute` 快速目标数组。触发条件只负责挑选连接。
+- 不能写 `outboundTag`、`balancerTag`、`destination`、`ruleTag`、`"reLookup": true`、`tcpConcurrent` 和 `vlessRoute` 快速目标数组。触发条件只负责挑选连接。
 - 不能写 `flow:*` 协议（取反也不行）。这些标签由防火墙的流检测器在转发过程中产生，触发检查时还不存在。
 - 不能写简写（`current…`），简写只在 `rule` 里有意义。
 - `requireRuleTag` 能看到路由阶段写入的规则标记：触发检查在路由之后，用的是即将交给防火墙的同一个上下文。防火墙规则写入的标记此时还没有。

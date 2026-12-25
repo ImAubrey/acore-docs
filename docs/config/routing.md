@@ -129,7 +129,8 @@ Acore 的路由模块按规则把每条入站连接交给指定的出站或负�
   "destination": "direct",
   "ruleTag": "+rule name",
   "requireRuleTag": ["mark-a", "!blocked"],
-  "reLookup": false
+  "reLookup": false,
+  "tcpConcurrent": false
 }
 ```
 
@@ -503,6 +504,17 @@ ALPN 条件的简写。每一项会自动补上 `alpn:` 前缀（已写成 `alpn
 为 `true` 且命中本规则时，如果路由目标（RouteTarget）是域名，就把出站的真实目标改成这个域名，由出站在拨号前重新解析（出站未设置 `domainStrategy` 时按 `UseIP` 解析）。常用于 `routeOnly` 或 `domainRecover` 得到域名、但希望按域名的最新解析结果连接的场景。
 
 路由目标不是域名时无效。
+
+> `tcpConcurrent`: true | false
+
+可选。命中本规则时，覆盖所选直连（`freedom`）出站本次 TCP 连接的 `tcpConcurrent`。不填继承出站自己的设置（出站未设置时默认开启）；`false` 本次串行拨号，`true` 本次竞速拨号。经负载均衡选中的直连出站同样生效。
+
+只作用于没有 `dialerProxy`、AXPath 和 Mux 的 `freedom` 出站的 TCP 拨号；代理出站连接自己服务器、UDP、预连接池都仍按出站设置。与 `reLookup` 互相独立：
+
+- 未开 `reLookup`、目标是真实 IP（如 `routeOnly`）时，`false` 只拨原 IP，不再为竞速解析路由域名、扩展同域名的其他地址。
+- 开了 `reLookup` 时，`false` 仍按出站的地址族策略解析，先拨首选地址族，失败后再拨另一族一次，源地址（`sendThrough`）照常绑定。
+
+只有带出站目标（`outboundTag`、`balancerTag` 或 `vlessRoute` 快速目标）的规则能设置它；防火墙规则和动态规则的 `trigger` 不支持。
 
 ### 负载均衡
 

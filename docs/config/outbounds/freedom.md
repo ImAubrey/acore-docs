@@ -9,7 +9,7 @@ Freedom 是一个出站协议，可以用来向任意网络发送（正常的）
   "domainStrategy": "AsIs",
   "redirect": "127.0.0.1:3366",
   "userLevel": 0,
-  "testpre": 3,
+  "preConn": 3,
   "preConKeep": "25s",
   "fragment": {
     "packets": "tlshello",
@@ -95,17 +95,17 @@ Freedom 会强制将所有数据发送到指定地址（而不是 inbound 指定
 
 地址部分可以写成 CIDR，例如 `"192.0.2.0/24:443"`、`"[2001:db8::/64]:443"`：每次连接从该网段中随机选取一个地址。
 
-> `testpre`: number
+> `preConn`: number
 
-预连接（pre-connect）数量。大于 `0` 时，Freedom 会尝试预先建立并缓存 `testpre` 条到目标的连接，以减少真实请求的建连耗时。连接池在第一次使用时建立；在等待时间（该用户等级的 [握手超时](/config/policy.md#levelpolicyobject) `handshake`）内取不到可用的预连接时，回退为普通拨号。设置了 `proxyProtocol` 时，在取用预连接时写入 PROXY protocol 头。
+预连接（pre-connect）数量，默认 `0`，即关闭。旧名 `testpre` 仍然有效；两个都写时以 `preConn` 为准。大于 `0` 时，Freedom 提前和目标建立这么多条 TCP 连接待用，请求来了直接用，省掉建连的往返。没有现成的连接时马上拨号，请求不会排队。连接的保持、换新、失败重试以及哪些请求不使用预连接，与 [VLESS 出站的 `preConn`](/config/outbounds/vless.md#outboundconfigurationobject) 相同。只用于 TCP，UDP 照常拨号。设置了 `proxyProtocol` 时，在取用预连接时写入 PROXY protocol 头。
 
 ::: warning
-`testpre` 仅在 `redirect` 同时指定了有效的 **地址** 与 **端口** 时生效；否则会被跳过并回退为普通拨号。
+`preConn` 仅在 `redirect` 同时指定了有效的 **地址** 与 **端口** 时生效；否则会被跳过并回退为普通拨号。
 :::
 
 > `preConKeep`: bool | number | string
 
-预连接连接的 TCP keepalive（仅对 `testpre` 产生的预连接有意义，默认启用并使用 `25s`）。
+预连接连接的 TCP keepalive（仅对 `preConn` 产生的预连接有意义，默认启用并使用 `25s`）。
 
 - `true` / `0` / `"0"`：启用并使用默认值（`25s`）
 - `false` / 负数：禁用

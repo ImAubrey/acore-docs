@@ -17,7 +17,7 @@ Acore 的 VLESS（含 XTLS Vision、REALITY、VLESS Encryption 及标准传输�
   "flow": "xtls-rprx-vision",
   "level": 0,
   "email": "love@example.com",
-  "testpre": 0,
+  "preConn": 4,
   "preConKeep": true,
   "testseed": [900, 500, 900, 256],
   "reverse": {}
@@ -106,9 +106,22 @@ level 的值, 对应 [policy](/config/policy.md#policyobject) 中 `level` 的值
 
 邮件地址，可选，用于标识用户。
 
-> `testpre`: number
+> `preConn`: number
 
-预连接（pre-connect）数量。大于 `0` 时会预先建立并缓存连接以降低建连耗时；在等待时间内取不到可用的预连接时回退为普通拨号。
+预连接（pre-connect）数量，默认 `4`，`0` 为关闭。大于 `0` 时，提前和服务端握好手，保持这么多条连接待用，请求来了直接用，省掉建连的往返。提前完成的包括 TCP 握手，配置了 TLS / REALITY 时的握手，以及 `encryption` 为 `1rtt` 时的加密握手。`0rtt` 的加密握手本来就随请求一起发，不提前做。
+
+旧名 `testpre` 仍然有效；两个都写时以 `preConn` 为准。
+
+默认的 `4` 只用于每个请求各占一条 TCP 连接的出站，也就是传输方式为 RAW（TCP），有没有 TLS / REALITY 都算。以下情况不写就是 `0`，需要时可以自己写上数量：其他传输方式、AXPath、[Mux](/config/outbound.md#muxobject) 承载 TCP 时（`concurrency` 为负数不算）、设置了 `sockopt.dialerProxy`、使用了 HTTP 伪装头。
+
+- 有现成的连接就立即使用；没有就马上拨号，请求用最先建好的那条。请求不会排队，最慢和不开 `preConn` 一样。
+- 5 分钟内来了第二个请求才开始预连接，只有单独一个请求（例如给一批节点测延迟）时不会多建连接。之后最近 5 分钟有请求时保持 `preConn` 条，快到期的会先换新；5 分钟没有请求后，剩下的连接到期关闭，不再新建。
+- 服务端会关闭迟迟不发请求的连接。待用的连接一被关闭就移出并补上，同时记住服务端允许等多久，之后提前换新。允许的时间越短，没有请求后停得越早：一分钟左右的保持 5 分钟，20 秒的保持约半分钟，几秒的只在连续请求时有现成连接。太短（约 3 秒以内）时，暂停预连接 5 分钟。没有记录时按本机该用户等级的 [握手超时](/config/policy.md#levelpolicyobject) `handshake` 估计。
+- 拨号失败后，预连接按 0.2 秒到 10 秒的间隔重试，这期间请求自己拨号。
+
+[连接观测](/config/observatory.md) 的探测不使用预连接，也不会触发预连接，测出的是真实建连的延迟。以下请求也不使用预连接：`sendThrough` 为 `origin`、`srcip` 或按目标固定地址（`hash:`、`src-hash:`）的，因为每条连接的源地址不同；以及匹配了防火墙流量特征检测的，因为检测要看到完整的连接。
+
+数量按平时同时新建的连接数来定，网页浏览一般 `4` 到 `8` 就够。服务端会看到同样数量的空闲连接。
 
 ::: warning
 当启用 `reverse` 时（作为反向代理出站），该选项会被忽略。
@@ -116,7 +129,7 @@ level 的值, 对应 [policy](/config/policy.md#policyobject) 中 `level` 的值
 
 > `preConKeep`: bool | number | string
 
-预连接连接的 TCP keepalive（仅对 `testpre` 产生的预连接有意义，默认启用并使用 `25s`）。
+预连接连接的 TCP keepalive（仅对 `preConn` 产生的预连接有意义，默认启用并使用 `25s`）。
 
 - `true` / `0` / `"0"`：启用并使用默认值（`25s`）
 - `false` / 负数：禁用

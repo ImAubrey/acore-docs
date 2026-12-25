@@ -106,6 +106,7 @@ flowchart TD
     "disableFallbackIfMatch": false,
     "enableParallelQuery": false,
     "useSystemHosts": false,
+    "tcpRaceCache": true,
     "tag": "dns_inbound"
   }
 }
@@ -239,7 +240,7 @@ EDNS Client Subnet 扩展中使用的 IP 地址。
 
 DNS 缓存总大小预算，单位是字节，默认为 `8388608`（8 MiB），`0` 或不填即默认值。
 
-预算平均分给每个服务器的域名解析缓存（domain -> IP）和一份 IP 反查缓存（IP -> domain，供 `domainRecover` 使用），即每份约为 `cacheSize / (服务器数 + 1)`，每份至少 256 KiB（因此服务器很多时实际占用可能超过 `cacheSize`）。达到上限时会先清理已过期缓存（包含乐观缓存也已过期的记录），再继续淘汰较旧缓存。
+`cacheSize` 是按字节估算的内存预算。每个上游的正向缓存各占一份，IP 反查缓存占一份，拨号解析和 TCP 竞速结果共用一份。每份约为 `cacheSize / (服务器数 + 2)`，至少 256 KiB。配置较小或服务器较多时，实际总预算可能高于配置值。拨号缓存按分片管理，超限时优先检查最近最少使用的记录中是否有过期项，再淘汰较久未访问的域名。DNS Cache Health 的总量包含这部分用量。
 
 > `optimisticCache`: true | false
 
@@ -284,6 +285,22 @@ DNS 回退（failover）默认是串行的，即默认仅在选中的 DNS 服务
 > `useSystemHosts`: true | false
 
 如果为真，将系统 hosts 文件（Windows 为 `%SystemRoot%\System32\drivers\etc\hosts`，其他系统为 `/etc/hosts`）附加到内置 DNS 的 hosts 中。
+
+> `tcpRaceCache`: true | false
+
+TCP 竞速缓存默认开启。仅当本次连接的 `tcpConcurrent` 生效时使用，包括由直连路由规则开启竞速的连接。
+
+开启 `tcpConcurrent` 后，多个候选地址可以同时拨号。DNS 记录有效时，同一域名、DNS 出站标签、出站实例和首选地址族可以复用上次胜出的 IP。
+
+- 有效期沿用 DNS 记录剩下的时间，从 DNS 查询时算起，而不是从连接或写入缓存时重新计时，也不会因为命中而延长。例如 0 秒查到 TTL 300 秒的记录，2 秒开始连接、3 秒胜出，这个胜出地址最多再用 297 秒。上层返回的剩余 TTL 是向上取整的，核心会再扣掉 1 秒，保证不会比原记录多用。
+- A 和 AAAA 分开看。记录过期后不再命中；乐观缓存（`serveStale`）返回旧答案时照常连接或竞速，但不会用这个旧答案写入或续期胜出地址。等真正刷新成功、并且这个地址族的地址集合与之前完全相同（不看顺序和重复）时，才沿用上一次的胜出地址，有效期按新记录算；地址多了或少了任何一个，都会重新竞速。
+- 记录胜出 IP 和连接耗时，不复用连接。胜出地址必须仍在本次允许的候选里：路由、DNS 策略、`sendThrough`/`srcip` 源地址绑定、`dialerProxy`、IPv4/IPv6 首选和单栈限制、routeOnly 原始 IP 与 `reLookup` 的限制都照常生效，缓存不会让连接换到另一个地址族或另一个出口。来自回退地址族的胜出地址不缓存。
+- 命中后只拨一个地址；如果它失败，丢掉缓存并照常竞速；如果它迟迟连不上（超过上次连接用时的两倍，至少为 `tcpConcurrentTimeout`，最多 2 秒），丢掉缓存并让其他候选一起竞速，先连上的胜出，其余连接关闭。
+- 源 IP、源端口和目标端口都不参与匹配。每次拨号仍使用当前连接的源地址绑定和目标端口。不同端口的服务可用性可能不同，连接失败会重新竞速。
+- DNS 记录过期后，最多允许在 10 分钟内通过刷新继承旧结果。等待刷新期间不会命中旧结果，超过窗口或缓存已被淘汰时需要重新竞速。
+- 清除 DNS 缓存、重载 DNS 配置、切换开关都会让已记住的胜出地址全部失效。
+
+设为 `false` 只是停止读取和写入胜出地址，`tcpConcurrent` 本身照常竞速。
 
 > `tag`: string
 

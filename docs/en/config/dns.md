@@ -106,6 +106,7 @@ flowchart TD
     "disableFallbackIfMatch": false,
     "enableParallelQuery": false,
     "useSystemHosts": false,
+    "tcpRaceCache": true,
     "tag": "dns_inbound"
   }
 }
@@ -239,7 +240,7 @@ This does not affect `localhost` DNS (system DNS), which always follows Golang's
 
 Total DNS cache size budget in bytes. Default is `8388608` (8 MiB); `0` or omitting it means the default.
 
-The budget is split evenly between each server's domain resolution cache (domain -> IP) and one reverse lookup cache (IP -> domain, used by `domainRecover`), so each share is about `cacheSize / (number of servers + 1)`, with a minimum of 256 KiB per share (therefore, with many servers the actual usage can exceed `cacheSize`). When the limit is reached, expired entries are cleared first (including entries whose optimistic-cache window has also expired), then older entries continue to be evicted.
+The estimated byte budget is split into one share per upstream, one for reverse lookups and one shared by dialer lookups and TCP race results. Each share gets approximately `cacheSize / (number of servers + 2)`, with a minimum of 256 KiB. This minimum can raise the total above the configured value. Each dial cache shard checks its least recently used entries for expired names before evicting older names. DNS Cache Health includes this usage.
 
 > `optimisticCache`: true | false
 
@@ -284,6 +285,22 @@ When parallel query is enabled, queries are initiated asynchronously to all sele
 > `useSystemHosts`: true | false
 
 If true, appends the system hosts file (`%SystemRoot%\System32\drivers\etc\hosts` on Windows, `/etc/hosts` on other systems) to the built-in DNS hosts.
+
+> `tcpRaceCache`: true | false
+
+The TCP race cache is on by default. It applies when `tcpConcurrent` is active for the connection, including when a routing rule enables racing for direct TCP.
+
+With `tcpConcurrent`, several addresses can be dialed at once. While the DNS answer is valid, connections sharing the domain, DNS outbound tag, outbound instance and primary address family can reuse the winning IP.
+
+- The lifetime is what remains of the DNS record, counted from the DNS query, never restarted at connect time or when the winner is written, and never extended by a hit. For example, a record with TTL 300 s queried at 0 s, a dial started at 2 s and won at 3 s: the winner is used for at most 297 s more. The resolver reports the remaining TTL rounded up, so the core subtracts one more second to never outlive the record.
+- A and AAAA are tracked separately. After the record expires the winner no longer hits. When the optimistic cache (`serveStale`) returns an old answer, the dial races normally, but that answer never writes or extends a winner. Only when a real refresh succeeds with exactly the same address set for that family (order and duplicates ignored) is the previous winner kept, valid until the new record expires. Adding or removing any address starts a new race.
+- The cache stores the winning IP and connect time. Connections are never shared. The winner must still be one of this dial's allowed candidates: routing, the DNS strategy, `sendThrough`/`srcip` source binding, `dialerProxy`, IPv4/IPv6 preference and single-stack limits, and the route-only original IP and `reLookup` rules all still apply. The cache never moves a connection to another address family or another exit. Winners from the fallback family are not cached.
+- A hit dials one address. If it fails, the entry is dropped and the normal race runs. If it does not connect in time (twice its previous connect time, at least `tcpConcurrentTimeout`, at most 2 s), the entry is dropped and the other candidates race alongside it; the first to connect wins and the others are closed.
+- Source IP, source port and destination port do not affect the cache key. Each dial uses its own source binding and destination port. If a service on another port is unreachable at that IP, the addresses race again.
+- A refresh can inherit the previous winner for up to 10 minutes after DNS expiry. The winner cannot be used while waiting for a refresh. Once the window ends or the entry is evicted, the next connection races again.
+- Flushing the DNS cache, reloading the DNS configuration and switching this option all invalidate every remembered winner.
+
+`false` only stops reading and writing winners; `tcpConcurrent` still races.
 
 > `tag`: string
 

@@ -363,6 +363,7 @@ Adjusts the underlying socket options of the connection used when querying ECH r
   "minClientVer": "",
   "maxClientVer": "",
   "maxTimeDiff": 0,
+  "realityCache": true,
   "shortIds": ["", "0123456789abcdef"],
   "mldsa65Seed": "",
   "limitFallbackUpload": {
@@ -459,6 +460,14 @@ Optional. The maximum allowed client core version, format `x.y.z`.
 > `maxTimeDiff` : number
 
 Optional. Maximum allowed time difference in milliseconds.
+
+> `realityCache` : true | false
+
+Optional. The target cache, on by default, server side only. The server answers most authenticated clients from what it saw on earlier connections to `target` (the ServerHello and the lengths of the records after it) instead of connecting to `target` for every connection. Unauthenticated connections, replayed handshakes, handshakes whose client time is more than 2 minutes off, the first 4 minutes after the process starts, and times without enough recent samples still go to `target` as before. Clients need no change.
+
+Set `"realityCache": false` to turn it off; every connection then goes to `target`. The cache is also off when `xver` is not 0.
+
+The handshakes already seen are remembered by each process on its own, so nodes should not share a `privateKey`: a handshake used on one node could be replayed against another. A `target` close to the server is preferable: the difference in timing between connections that still go to `target` and cached answers is then smaller.
 
 > `shortIds` : \[string\]
 

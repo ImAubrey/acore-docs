@@ -9,7 +9,7 @@ Freedom is an outbound protocol used to send (normal) TCP or UDP data to any net
   "domainStrategy": "AsIs",
   "redirect": "127.0.0.1:3366",
   "userLevel": 0,
-  "testpre": 3,
+  "preConn": 3,
   "preConKeep": "25s",
   "fragment": {
     "packets": "tlshello",
@@ -95,17 +95,17 @@ When the port is `0`, e.g., `"example.com:0"`, Freedom will not modify the origi
 
 The address part can be written as a CIDR, for example `"192.0.2.0/24:443"` or `"[2001:db8::/64]:443"`: each connection picks a random address from that network.
 
-> `testpre`: number
+> `preConn`: number
 
-Pre-connect pool size. When greater than `0`, Freedom will try to pre-establish and cache `testpre` connections to the target to reduce connection setup latency. The pool is created on first use; if no usable pre-connection can be taken within the wait time (the [handshake timeout](/en/config/policy.md#levelpolicyobject) `handshake` of the user level), Freedom falls back to normal dialing. When `proxyProtocol` is set, the PROXY protocol header is written when a pre-connection is taken.
+Number of pre-connections; the default `0` means none. The old name `testpre` still works; if both are given, `preConn` counts. When greater than `0`, Freedom keeps this many TCP connections to the target open in advance, and a request takes one instead of waiting for a new connection. If none is ready, one is dialed immediately; requests never queue. How connections are kept, replaced and retried, and which requests do not use them, is the same as for [`preConn` of the VLESS outbound](/en/config/outbounds/vless.md#outboundconfigurationobject). Only TCP uses pre-connections; UDP is dialed as usual. When `proxyProtocol` is set, the PROXY protocol header is written when a pre-connection is taken.
 
 ::: warning
-`testpre` only takes effect when `redirect` specifies a valid **address** and **port**; otherwise it will be skipped and fall back to normal dialing.
+`preConn` only takes effect when `redirect` specifies a valid **address** and **port**; otherwise it will be skipped and fall back to normal dialing.
 :::
 
 > `preConKeep`: bool | number | string
 
-TCP keepalive for pre-connected connections (only meaningful for pre-connect connections created by `testpre`, enabled by default with `25s`).
+TCP keepalive for pre-connected connections (only meaningful for pre-connect connections created by `preConn`, enabled by default with `25s`).
 
 - `true` / `0` / `"0"`: enable and use the default (`25s`)
 - `false` / negative numbers: disable

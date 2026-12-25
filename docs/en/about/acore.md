@@ -62,7 +62,7 @@ See [Inbounds](/en/config/inbound.md).
 ### Outbounds
 
 - `sendThrough6`: sets the IPv6 source address separately from `sendThrough`; accepts an IPv6 address or prefix, `srcip`, `interface`, `interface-prefix`, or `interface-prefix-pd` (Linux).
-- Freedom: `testpre` keeps a pool of pre-established connections (used with `redirect`), and `preConKeep` sets the keepalive interval of those pre-connections.
+- VLESS outbounds keep 4 connections with the handshakes already done by default (`preConn`); Freedom can do the same (used with `redirect`), and `preConKeep` sets the keepalive interval of those pre-connections.
 - Blackhole: `response.type` accepts `http-<status code>`, and `301`/`302` can carry a redirect location; ICMP and UDP responses are also available.
 
 ### Observability and control

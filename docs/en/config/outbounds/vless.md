@@ -17,7 +17,7 @@ Acore's VLESS (including XTLS Vision, REALITY, VLESS Encryption, and the standar
   "flow": "xtls-rprx-vision",
   "level": 0,
   "email": "love@example.com",
-  "testpre": 0,
+  "preConn": 4,
   "preConKeep": true,
   "testseed": [900, 500, 900, 256],
   "reverse": {}
@@ -106,9 +106,22 @@ The value of `level` corresponds to the value of `level` in [policy](/en/config/
 
 Email address, optional, used to identify the user.
 
-> `testpre`: number
+> `preConn`: number
 
-Pre-connect pool size. When greater than `0`, it pre-establishes and caches connections to reduce connection setup latency; if no usable pre-connection can be taken within the wait time, it falls back to normal dialing.
+Number of pre-connections, `4` by default; `0` turns them off. When greater than `0`, this many connections are kept with the handshakes already done, and a request takes one instead of waiting for the round trips of a new connection. Done in advance are the TCP handshake, the TLS / REALITY handshake if there is one, and the encryption handshake when `encryption` uses `1rtt`. A `0rtt` encryption handshake is sent along with the request anyway and is not done in advance.
+
+The old name `testpre` still works; if both are given, `preConn` counts.
+
+The default of `4` is for outbounds where each request has a TCP connection of its own, that is, with the RAW (TCP) transport, with or without TLS / REALITY. In these cases it is `0` unless you set a number: other transports, AXPath, [Mux](/en/config/outbound.md#muxobject) that carries TCP (a negative `concurrency` does not count), `sockopt.dialerProxy`, and the HTTP camouflage header.
+
+- A request takes a ready connection at once. If there is none, a new one is dialed immediately and the request uses whichever connection is ready first. Requests never queue; at worst they take as long as without `preConn`.
+- Pre-connecting starts when a second request comes within 5 minutes. A single request, such as a latency test over a list of servers, opens no extra connections. From then on, while there have been requests in the last 5 minutes, `preConn` connections are kept, and each is replaced shortly before it expires. After 5 minutes without a request the remaining ones expire and no new ones are opened.
+- Servers close connections that do not send a request for too long. A waiting connection that gets closed is removed and replaced at once, and the time the server allowed is remembered so that later ones are replaced before it. The shorter that time, the sooner replacing stops once there are no requests: after 5 minutes if the server allows about a minute, after about half a minute if it allows 20 seconds, and if it allows only a few seconds, connections are ready only while requests follow one another. If the time is too short (about 3 seconds or less), pre-connecting pauses for 5 minutes. Until something is known, the local [handshake timeout](/en/config/policy.md#levelpolicyobject) `handshake` of the user level is assumed.
+- After a failed dial, pre-connecting is retried at intervals from 0.2 to 10 seconds; meanwhile requests dial by themselves.
+
+Probes of the [observatory](/en/config/observatory.md) neither use pre-connections nor start them, so they measure a real connection setup. Pre-connections are also not used for requests whose source address differs per connection (`sendThrough` set to `origin`, `srcip`, or an address fixed per target with `hash:` / `src-hash:`), nor for requests checked by firewall flow detection, which has to see the whole connection.
+
+Choose the number by how many connections are usually opened at the same time; `4` to `8` is enough for web browsing. The server sees the same number of idle connections.
 
 ::: warning
 When `reverse` is enabled (as a reverse proxy outbound), this option will be ignored.
@@ -116,7 +129,7 @@ When `reverse` is enabled (as a reverse proxy outbound), this option will be ign
 
 > `preConKeep`: bool | number | string
 
-TCP keepalive for pre-connected connections (only meaningful for pre-connect connections created by `testpre`, enabled by default with `25s`).
+TCP keepalive for pre-connected connections (only meaningful for pre-connect connections created by `preConn`, enabled by default with `25s`).
 
 - `true` / `0` / `"0"`: enable and use the default (`25s`)
 - `false` / negative numbers: disable

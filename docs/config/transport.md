@@ -368,6 +368,7 @@ X25519MLKEM768
   "minClientVer": "",
   "maxClientVer": "",
   "maxTimeDiff": 0,
+  "realityCache": true,
   "shortIds": ["", "0123456789abcdef"],
   "mldsa65Seed": "",
   "limitFallbackUpload": {
@@ -464,6 +465,14 @@ Acore 另外提供两个进程级环境变量，限制向同一个 target 发起
 > `maxTimeDiff` : number
 
 选填，允许的最大时间差，单位为毫秒。
+
+> `realityCache` : true | false
+
+选填，目标缓存，默认开启，仅服务端使用。开启后，服务端从之前连接到 `target` 时记下的回应（ServerHello 和后续记录的长度）里取一份，直接回复大多数通过认证的客户端，不再为每条连接都访问 `target`。没通过认证的连接、重放的握手、客户端时间偏差超过 2 分钟的握手、进程启动后的前 4 分钟，以及样本不足或过期时，仍按原样连接 `target`。客户端无需任何改动。
+
+写 `"realityCache": false` 关闭，关闭后每条连接都访问 `target`。`xver` 不为 0 时缓存自动关闭。
+
+已见过的握手只记录在单个进程里，因此不同节点不要共用同一个 `privateKey`，否则在一个节点上用过的握手可以拿到另一个节点重放。建议选网络距离近的 `target`：仍需访问 `target` 的连接和缓存回复之间的时间差会更小。
 
 > `shortIds` : \[string\]
 

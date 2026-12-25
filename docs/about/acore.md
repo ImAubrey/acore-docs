@@ -62,7 +62,7 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 ### 出站
 
 - `sendThrough6`：与 `sendThrough` 分开指定 IPv6 源地址，支持 IPv6 地址或前缀、`srcip`、`interface`、`interface-prefix`、`interface-prefix-pd`（Linux）。
-- Freedom：`testpre` 预建连接池（配合 `redirect`），`preConKeep` 设置预连接保活间隔。
+- VLESS 出站默认保持 4 条握好手的连接待用（`preConn`）；Freedom 也可以用（配合 `redirect`），`preConKeep` 设置预连接保活间隔。
 - Blackhole：`response.type` 支持 `http-<状态码>`，`301`/`302` 可带跳转地址；另有 ICMP 与 UDP 响应。
 
 ### 观测与控制

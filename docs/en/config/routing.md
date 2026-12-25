@@ -129,7 +129,8 @@ A balancer's `selector` and `fallbackTag` may point to another balancer (nesting
   "destination": "direct",
   "ruleTag": "+rule name",
   "requireRuleTag": ["mark-a", "!blocked"],
-  "reLookup": false
+  "reLookup": false,
+  "tcpConcurrent": false
 }
 ```
 
@@ -501,6 +502,17 @@ Depends on `ruleTag`s hit by earlier rules, with exclusion semantics:
 When `true` and this rule matches, if the routing target (RouteTarget) is a domain, the outbound's actual destination is changed to that domain, and the outbound re-resolves it before dialing (if the outbound has no `domainStrategy`, it resolves with `UseIP`). This is commonly used when `routeOnly` or `domainRecover` yields a domain and you want to connect using the domain's latest resolution.
 
 It has no effect when the routing target is not a domain.
+
+> `tcpConcurrent`: true | false
+
+Optional. When this rule matches, overrides the chosen direct (`freedom`) outbound's `tcpConcurrent` for this TCP connection. Unset keeps the outbound's own setting (enabled when the outbound leaves it unset); `false` dials serially and `true` races candidates for this connection only. It also applies when a balancer picks the direct outbound.
+
+It only affects TCP dials of a `freedom` outbound without `dialerProxy`, AXPath or Mux. A proxy outbound dialing its own server, UDP and preconnect pools keep the outbound setting. It is independent of `reLookup`:
+
+- Without `reLookup`, for a real IP target (for example with `routeOnly`), `false` dials only the original IP and does not resolve the routing domain to widen the candidate set.
+- With `reLookup`, `false` still resolves with the outbound's address-family strategy, dials the preferred family first and then the other family once, and binds the `sendThrough` source as usual.
+
+Only rules with an outbound target (`outboundTag`, `balancerTag` or a `vlessRoute` fast target) may set it; firewall rules and dynamic rule `trigger`s do not support it.
 
 ### Load Balancing
 

@@ -117,7 +117,7 @@ Optional. Only `"enable": false` drops the entry at load time; a dropped entry i
 Required. The trigger condition, written like the match fields of [`routing.rules`](/en/config/routing.md#ruleobject), flat, without a wrapper. Usable fields include `domain` / `domains`, `ip`, `port`, `network`, `ttl` / `hopLimit`, `tcp-first-length`, `source` / `sourceIP`, `sourcePort`, `user`, `vlessRoute`, `inboundTag`, `protocol` (including `alpn:…` and `unknown`), `alpn`, `attrs`, `localIP`, `localPort`, `process` and `requireRuleTag`.
 
 - It must not be empty: an empty condition would match every connection, so loading fails.
-- It must not set `outboundTag`, `balancerTag`, `destination`, `ruleTag`, `"reLookup": true` or a `vlessRoute` quick-target array. The trigger only selects connections.
+- It must not set `outboundTag`, `balancerTag`, `destination`, `ruleTag`, `"reLookup": true`, `tcpConcurrent` or a `vlessRoute` quick-target array. The trigger only selects connections.
 - It must not use `flow:*` protocols (negated ones included). Those labels are produced by the firewall's flow detectors while data is forwarded and do not exist yet when the trigger is checked.
 - It must not use shortcuts (`current…`); they only mean something inside `rule`.
 - `requireRuleTag` sees the rule marks written during routing: the trigger runs after routing, on the same context that is about to go to the firewall. Marks written by firewall rules do not exist yet.
