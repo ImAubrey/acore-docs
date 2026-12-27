@@ -92,24 +92,11 @@ Based on the example above, you should understand what a fallback is (What) and 
 3. The **Target** of fallback is a specific `Port`.
 4. The traffic being fallen back is taken over by a subsequent program listening on the `Fallback Port`.
 
-## 3. Why Use Fallbacks (WHY `v1`)
+## 3. Why use fallbacks?
 
-Initially, it was to defend against **[Active Probing]**.
+One port can serve both proxy connections and a website. In the example above, Acore handles valid VLESS connections and hands requests that meet the fallback criteria to Nginx. Nginx supplies the page a browser receives.
 
-**Active Probing:** To put it simply and crudely, this refers to external parties sending specific network requests and interpreting the server's response to guess whether the server is running proxy tools like `Acore`, `Xray`, `v2fly`, or `shadowsocks`. Once accurately identified, the server may be interfered with or blocked.
-
-The reason interpretation is possible based on server responses is that a complete data request involves many steps of data exchange, and each step produces certain software signatures. In plain English:
-
-- A normal website response will definitely **[HAVE]** signatures of Web services/databases like `Nginx`, `Apache`, `MySQL`, etc.
-- A normal website response will definitely **[NOT HAVE]** signatures of proxy tools like `Acore`, `Xray`, `v2fly`, `shadowsocks`, etc.
-
-Therefore, when we configure the **[Fallback]** function in `Acore` (as in the example above, falling back to `Nginx`), the result when facing any probing request is:
-
-- Probing traffic cannot master your `VLESS` secrets/elements, so it will all fall back to `Nginx`.
-- Since probing traffic falls back into `Nginx`, the VPS server's response will definitely **[HAVE]** `Nginx` signatures.
-- Because `Acore` itself does not respond to probing traffic, the VPS response will definitely **[NOT HAVE]** `Acore` signatures.
-
-Thus, the **[Fallback]** function solves the security risk of the server being **[Actively Probed]** from the logic of data interaction.
+Test the two paths separately. If the client connects but the site fails to load, check the listener on the fallback port and the requests Nginx accepts there. If the site loads but the client fails, check the user ID, transport and TLS settings.
 
 ## 4. Re-understanding the [Perfect Form of Fallback] (WHAT, WHY, HOW `v2`)
 
@@ -401,6 +388,6 @@ This concludes the introduction to `Acore`'s **[Fallback]** function. I hope thi
 
 ## 7. Bonus Question
 
-I will shamelessly leave a bonus question: Is there any room for optimization in the upstream template [VLESS-TCP-XTLS-WHATEVER](https://github.com/XTLS/Xray-examples/blob/main/VLESS-TCP-XTLS-WHATEVER/) detailed in this article?
+Review the fallback configuration. Which requests need the application, and which can go straight to the web server?
 
 Hint: HTTP automatic redirection to HTTPS.

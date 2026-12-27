@@ -87,7 +87,7 @@ Endpoint = engage.cloudflareclient.com:2408
 
 - 完整文件将会保存到工作目录的 `wgcf.json` 内。
 
-3. 运行 `wgcf-cli generate --xray` 来生成一个 WireGuard 出站，它会将内容保存到 `wgcf.xray.json` 内。该工具生成的是上游 Xray-core 格式的出站，Acore 可以直接使用。
+3. 运行 `wgcf-cli generate --xray`，从生成的 `wgcf.xray.json` 中读取 WireGuard 出站参数。
 
 - 示例文件：
 
@@ -146,7 +146,7 @@ Endpoint = engage.cloudflareclient.com:2408
 - `mtu` 默认为 1420；Warp 推荐 1280，与 wgcf 生成的配置一致。
 - `peers[].allowedIPs` 默认为 `["0.0.0.0/0", "::/0"]`，`address` 不写时使用一组保留地址。
 - `domainStrategy` 控制解析目标域名的方式，默认 `ForceIP`，可选 `ForceIPv4`、`ForceIPv6`、`ForceIPv4v6`、`ForceIPv6v4`。
-- 其他字段（`workers`、`peers[].keepAlive`、`peers[].preSharedKey` 等）见 [WireGuard 出站](/config/outbounds/wireguard)。上游教程里的 `noKernelTun` 在 Acore 中可以解析但没有作用：Acore 始终使用用户态网络栈，不创建系统虚拟网卡。
+- 其他字段（`workers`、`peers[].keepAlive`、`peers[].preSharedKey` 等）见 [WireGuard 出站](/config/outbounds/wireguard)。`noKernelTun` 在 Acore 中可以解析但没有作用：Acore 始终使用用户态网络栈，不创建系统虚拟网卡。
 :::
 
 路由策略推荐`IPIfNonMatch`

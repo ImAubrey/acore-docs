@@ -182,6 +182,6 @@ Salamander 混淆密码，至少 4 字节。过短时加载配置不报错，但
 
 `string` 类型返回的状态码，默认为 `200`。
 
-## 与 Xray 26 风格配置的兼容
+## 迁移 QUIC 设置
 
-Acore 的配置里没有上游 Xray-core 新版的 `finalmask` 和 `quicParams`，直接写入不会生效。设置环境变量 `ACORE_XRAY26_COMPAT=1` 时，出站里 Xray 26 风格的 `finalmask.quicParams`（`congestion`、`brutalUp`、`brutalDown`、`udpHop`、QUIC 窗口与超时等）和 `finalmask.udp` 中的 `salamander` 会被改写为上面的 `hysteriaSettings` 字段，无法表达的项会报错或给出警告。适配器只认 `"network": "hysteria"`，写别名 `hysteria2`、`hy2` 时这两项会报错。按当前代码，改写只在把 JSON 以字节流交给内核的入口（嵌入调用、移动端绑定和运行时订阅刷新）生效，`acore run -c` / `-confdir` 加载文件时不改写（可能是代码缺陷，已另行报告），见 [环境变量](/config/features/env.md#xray-26-配置兼容)。
+将 `finalmask.quicParams` 中的拥塞控制、跳端口、窗口和超时设置，以及 `finalmask.udp` 中的 `salamander` 参数移到 `hysteriaSettings`。使用[嵌入式 JSON 转换](/about/migrate.md#client-json)时须写 `"network": "hysteria"`，别名 `hysteria2` 和 `hy2` 会使这些设置转换失败。

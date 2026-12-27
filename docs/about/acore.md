@@ -8,26 +8,19 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 - 文档反馈见 [文档问题跟踪](https://github.com/ImAubrey/acore-docs/issues)。
 - 参与开发：见 [参与与反馈](/about/sponsor.md)
 
-## 与上游 Xray-core 的关系
+## 版本与兼容性
 
-- **派生基线**：Acore 派生自 [XTLS/Xray-core](https://github.com/XTLS/Xray-core) v25.12.8，确切地说是其后的上游 main 提交 `a54e1f2`（2025-12-31，在 v25.12.8 之后又有 19 个上游提交）。代码里的兼容版本号仍是 25.12.8（`go-main/core/core.go` 的 `Version_x/y/z`，REALITY 握手会发送这三个字节）。相对这一基线的逐条差异见仓库的 `docs/reference/UPSTREAM_DIFF.md`。
-- **上游许可**：派生自 Xray-core 的文件保留原有的 MPL-2.0 条款。依赖的许可见随源码提供的第三方许可说明。
-- **项目归属**：Acore 是基于 Xray-core 的独立项目。内核问题请通过软件交付渠道报告。
-- **互通**：VLESS、VMess、Trojan、Shadowsocks 以及 REALITY、XTLS Vision、XHTTP、WebSocket、gRPC 等标准传输与上游 Xray-core 线协议兼容，可以和上游 Xray-core 或基于它的客户端（v2rayN、v2rayNG 等）互连。AXPath 等 Acore 独有特性需要两端都是 Acore。
-- **版本号**：Acore 按发布日期编号，形如 `2026.11.29`，发布 tag 为 `v2026.11.29`，发布名为 “Acore v2026.11.29”。从 v2026.11.29 起，`acore version` 输出的也是日期版本；更早的发布，以及用不含该改动的较早源码自行编译的程序，输出兼容版本 `25.12.8`。`acore version` 显示的版本号就是配置中 [`version.min` / `version.max`](/config/version.md) 的比较对象。不要用 Xray 的版本号描述 Acore。
-- **本站文档**：本站基于 Project X 社区的 Xray 文档（CC-BY-SA 4.0）修改而成，已按 Acore 代码更正。
+客户端和服务端需要使用相同的协议与传输设置。使用 VLESS、VMess、Trojan 或 Shadowsocks 时，先确认两端支持所选的安全选项和传输方式。使用 AXPath 时，两端都要运行 Acore。
 
-从上游迁移的具体步骤见 [从 Xray-core 迁移](/about/migrate.md)。
+用 `acore version` 查看当前版本。自 v2026.11.29 起，发布版本按日期编号。[版本限制](/config/version.md)使用这个版本号。REALITY 握手中的兼容版本为 `25.12.8`，与发布编号分开。沿用已有设置时，先查看[配置迁移](/about/migrate.md)。
 
-## 主要差异
-
-以下是相对上游 Xray-core 的主要改动。完整的字段说明见各配置页面，以及仓库里的 `docs/reference/CONFIG_JSON.md` 和 `docs/reference/UPSTREAM_DIFF.md`。
+## 主要功能
 
 ### 路由
 
 详见 [路由](/config/routing.md)、[负载均衡](/config/balancer.md)。
 
-- **统一的 `destination`**：规则用一个 `destination` 字段指向出站或负载均衡，可以写成字符串，也可以写成 `{ "tag": ..., "vlessRoute": ... }`。上游的 `outboundTag` / `balancerTag` 仍然可用，内部会并入 `destination`；三者中任意两个同时设置且取值不同时，配置报错。
+- **路由目标**。用 `destination` 指定出站或负载均衡器。可以为单条规则[选择出口源地址](/config/routing.md#route-source-mode)。保留旧字段 `outboundTag` 或 `balancerTag` 时，各字段的值必须一致。
 - **规则链**：规则命中时，其 `ruleTag` 会记到这条流量上；没有目标的规则只打标签，然后继续向下匹配。`requireRuleTag` 只匹配带指定标签（`!tag` 表示排除）的流量；`ruleTag` 以 `+` 开头时，命中的流量会被标记，之后没有 `requireRuleTag` 的规则都会跳过它。没有目标的规则必须设置 `ruleTag`。
 - **`vlessRoute` 快速目标**：除了端口列表写法，还可以写成数组，如 `["53:direct", "443,1000-2000:proxy"]`，按 VLESS UUID 第 7、8 字节的值直接选出站；未命中时继续沿规则链匹配。这种写法不能与 `destination` / `outboundTag` / `balancerTag` 同时使用。
 - **共享命名空间**：出站和负载均衡共用一个标签命名空间，重名会在启动时报错。
@@ -52,7 +45,7 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 - **`is-dns-inbound`**：专用 DNS 入站的客户端 UDP 流不进入连接跟踪，不出现在连接列表、访问历史和 flowExport 中。v2026.11.29 起提供。
 - **`udpIdleTimeout`**：入站可以设置其客户端 UDP 会话的空闲时限，DNS 出站另有自己的时限（默认 5 秒），先到的一处结束会话。（v2026.11.29 之后加入）
 - **VLESS `plainVision`**：受信内部链路喂入的 VLESS 入站可以在 RAW 明文连接上接受 XTLS Vision，用于中继以透明垫片终结 VLESS Encryption 后的落地服务。（v2026.11.29 之后加入）
-- **[TUN 入站](/config/inbounds/tun.md)**：移植自上游 Xray-core 在 Acore 派生之后加入的 `proxy/tun`（上游提交 `0f127f9`），在 Linux、macOS、Android、iOS 上创建或接管三层虚拟网卡；可以通过 `acore.tun.fd`（`ACORE_TUN_FD`）接管 Android VpnService、iOS / macOS Network Extension 交来的 TUN 文件描述符，或 Linux 上预先打开的 TUN 设备。v2026.11.21-mux.1 起提供。
+- **[TUN 入站](/config/inbounds/tun.md)** 可在 Linux、macOS、Android 和 iOS 上创建或接管三层虚拟网卡。使用 `acore.tun.fd`（`ACORE_TUN_FD`）传入由系统或外部进程打开的文件描述符。自 v2026.11.21-mux.1 起可用。
 
 ### 传输
 
@@ -75,11 +68,11 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 
 - 支持 JSON/JSONC/YAML/TOML，多个 `-c` 与 `-confdir` 按规则合并；`-confdir` 中不能混用 JSON 与 YAML 片段。
 - [`subscription`](/config/subscription.md)：加载配置时从外部拉取出站，或订阅 `geoip.dat` / `geosite.dat` / `ja4.db` 等数据文件。
-- 只有一个 [`observatory`](/config/observatory.md)，`leastLoad` 等策略也使用它；上游的独立 `burstObservatory` 不存在。
+- [连接观测](/config/observatory.md)集中配置各出站的探测地址和间隔。`leastLoad` 和 `leastPing` 共用探测结果。
 - [`packetTTL`](/config/packetttl.md)：Freedom（`direct`）出站所发报文的 TTL / Hop Limit 策略（`system`、`copy`、`fixed`）。
 - [`ebpfTproxy`](/config/ebpftproxy.md)：Linux 上位于 nftables TPROXY 规则前的 eBPF TC 快速路径。设计见 `docs/design/EBPF_TPROXY.md`。
 - 环境变量使用 `acore.*` / `ACORE_*` 前缀，见 [环境变量](/config/features/env.md)。
-- `ACORE_XRAY26_COMPAT=1` 时，JSON 加载器先把 v2rayN / v2rayNG 生成的 Xray 26 风格 JSON 改写为 Acore 能表达的形式。按当前代码，这只在把 JSON 以字节流交给内核的入口生效（`core.StartInstance("json", …)` 嵌入调用、v2026.11.21-mux.1 起的移动端绑定 `go-main/mobile`、运行时订阅刷新），`acore run -c` / `-confdir` 加载文件时不改写，这可能是代码缺陷，已另行报告。见 [从 Xray-core 迁移](/about/migrate.md#xray-26-配置兼容)。
+- 嵌入式调用可按需转换 v2rayN 和 v2rayNG 生成的 JSON。使用 `acore run -c` 或 `-confdir` 时，请按[配置迁移](/about/migrate.md)手动调整。
 
 ## 仓库结构
 
@@ -117,3 +110,9 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 | `docs/design/TRANSPARENT_SHIM.md` | 透明垫片：在中继上终结 VLESS Encryption（库） |
 | `docs/design/USER_ROUTING.md` | 入站用户路由（`userTag`） |
 | `docs/design/NON_TLS_THREAT_INTEGRATION.md` | 非 TLS 威胁检测接入评估（未实现） |
+
+## 许可与致谢 {:#credits}
+
+Acore 的部分代码源自 [XTLS/Xray-core](https://github.com/XTLS/Xray-core)（基线提交 `a54e1f2`），相关文件保留 [MPL-2.0](https://www.mozilla.org/MPL/2.0/) 许可。第三方依赖的许可见发行包。
+
+本文档由 Acore 贡献者根据 Project X 社区的 [Xray 文档](https://github.com/XTLS/Xray-docs-next) 改编，按 Acore 的实现修订了教程和配置说明。文档沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。© 2020 至今 Project X 社区及 Acore 贡献者。

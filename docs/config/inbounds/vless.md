@@ -49,7 +49,7 @@ Vision 的随机填充参数（至少 4 个 `uint32`）。当用户的 `testseed
 
 > `decryption`: "none" | string
 
-[VLESS 加密](https://github.com/XTLS/Xray-core/pull/5067)（上游讨论）设置。不能留空，禁用需显式设置为 `"none"`，否则启动报错。
+`decryption` 必填。关闭 VLESS 加密时请显式填写 `"none"`。留空会导致启动失败。
 
 推荐大多数用户使用 `acore vlessenc` 自动生成该字段确保编写不会出错：它会输出两组配对的 `decryption`/`encryption`（X25519 认证与 ML-KEM-768 认证各一组），任选一组使用，不要混用。下方详细配置仅推荐高级用户阅读。
 
@@ -104,7 +104,7 @@ VLESS 的用户 ID，可以是任意不超过 30 字节的字符串, 也可以�
 - 写 `"id": "我爱🍉老师1314"`,
 - 或写 `"id": "5783a3e7-e373-51cd-8642-c83782b807c5"` (此 UUID 是 `我爱🍉老师1314` 的 UUID 映射)
 
-其映射标准在 [VLESS UUID 映射标准：将自定义字符串映射为一个 UUIDv5](https://github.com/XTLS/Xray-core/issues/158)（上游讨论）
+自定义字符串按 UUIDv5 规则映射。两端必须使用完全相同的字符串，或填写它对应的 UUID。
 
 你可以使用命令 `acore uuid -i "自定义字符串"` 生成自定义字符串所映射的的 UUID。
 

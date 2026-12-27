@@ -1,12 +1,13 @@
 # Quick Start
 
-> **This chapter shows you how to get Acore and start using it.**
+[Install Acore](./install.md) and [create your configuration](./config.md). Check the installed version and validate the file. Replace `config.json` with the path to your file.
 
-Acore is a network proxy core derived from upstream [XTLS/Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0, derivation baseline v25.12.8). On top of that base it adds unified routing destinations, a firewall, global sniffing, traffic observation, and more. Acore is independent of XTLS.
+```bash
+acore version
+acore run -test -c config.json
+```
 
-::: tip
-The commands, paths, and configuration in this chapter follow Acore. See [About Acore](/en/about/acore.md) for the main differences and [Configuration](/en/config/) for the fields.
-:::
+After validation, run `acore run -c config.json`. If a service already runs Acore, use the service commands in the installation guide to avoid binding the same port twice.
 
 ## Download and Install
 
@@ -48,6 +49,4 @@ Usage tips for advanced users.
 
 Click [Advanced Documentation](./level-2/) to view it.
 
-::: tip Acknowledgements
-Most of the tutorials in this chapter were originally written by the upstream Project X community; Acore has revised them to match its own code.
-:::
+[Licenses and credits](/en/about/acore.md#credits)

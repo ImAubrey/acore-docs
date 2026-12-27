@@ -139,8 +139,8 @@ export default defineConfig({
 
     footer: {
       message:
-        "文档根据 CC-BY-SA 4.0 许可协议授权，基于 Project X 社区的 Xray 文档修改",
-      copyright: "版权所有 © 2020-至今 Project X 社区，Acore 贡献者"
+        "Acore 文档 · CC BY-SA 4.0",
+      copyright: '<a href="/about/acore#credits">许可与致谢</a>'
     }
   },
 
@@ -219,9 +219,8 @@ export default defineConfig({
 
         footer: {
           message:
-            "Licensed under CC-BY-SA 4.0. Adapted from the Xray documentation by the Project X Community.",
-          copyright:
-            "Copyright © 2020-Present Project X Community, Acore contributors"
+            "Acore documentation · CC BY-SA 4.0",
+          copyright: '<a href="/en/about/acore#credits">Licenses and credits</a>'
         }
       }
     },
@@ -295,9 +294,8 @@ export default defineConfig({
 
         footer: {
           message:
-            "Лицензия CC-BY-SA 4.0. Основано на документации Xray сообщества Project X.",
-          copyright:
-            "Авторские права © 2020-настоящее время Сообщество Project X, участники Acore"
+            "Документация Acore · CC BY-SA 4.0",
+          copyright: '<a href="/ru/about/acore#credits">Лицензии и благодарности</a>'
         }
       }
     }

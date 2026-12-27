@@ -2,7 +2,7 @@
 
 本配置参考了[TProxy 透明代理的新 V2Ray 白话文教程](https://guide.v2fly.org/app/tproxy.html)，[透明代理（TProxy）配置教程](/document/level-2/tproxy#开始之前)以及[透明代理通过 gid 规避 Acore 流量](/document/level-2/iptables_gid)，加入了透明代理对 ipv6 的支持，并且使用 VLESS-RAW-XTLS-RPRX-Vision（TLS）方案对抗封锁。
 
-关于 Acore 的配置并不是本文重点，使用者可依实际情况进行修改。VLESS、Trojan 等标准协议的配置与上游 Xray-core 兼容，可以参考上游的[配置示例](https://github.com/XTLS/Xray-examples)或其他优秀示例，比如[@chika0801](https://github.com/chika0801/Xray-examples)，又如[@lxhao61](https://github.com/lxhao61/integrated-examples)。
+本节只介绍双栈透明代理。请按网络环境选择[入站](/config/inbounds/)和[出站](/config/outbounds/)，再核对监听端口、接口名和地址段。
 
 ::: warning 注意
 
@@ -15,7 +15,7 @@
 
 本文网络结构为单臂旁路由
 
-本文的原始配置在 Arch Linux (Kernel: 6.0.10) 环境下测试成功（原教程基于上游 Xray-core），如在其它环境中同理
+原示例使用 Arch Linux 和 Linux 6.0.10。在其他环境中，请先核对内核与防火墙功能。
 
 注意安装相应程序 `# sudo apt install iptables`（已包含 ip6tables）或 `# sudo apt install nftables`。
 

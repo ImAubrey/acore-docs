@@ -108,8 +108,8 @@ The names accepted in `services` and the corresponding full gRPC service names a
 | `MetricsService` (alias `MetricsGrpcService`) | `acore.app.metrics.MetricsService` | gRPC version of metrics |
 | `ReflectionService` | gRPC Server Reflection | Listing services |
 
-::: tip Compatibility with upstream clients
-`HandlerService`, `RoutingService`, `LoggerService` and `StatsService` are also registered under the legacy `v2ray.core.app.*` names. Acore does not register the `xray.app.*` service names of upstream Xray-core, so gRPC clients generated from the upstream `.proto` files must be regenerated from Acore's `.proto` files (`go-main/app/*/command/*.proto`).
+::: tip gRPC client compatibility
+Generate the client from `go-main/app/*/command/*.proto` and use the full service names listed above. `HandlerService`, `RoutingService`, `LoggerService` and `StatsService` also register their legacy `v2ray.core.app.*` names.
 :::
 
 ### HandlerService
@@ -193,4 +193,8 @@ The file arguments of `adi`, `ado`, `adu`, `adrules` (and of `rmi` and `rmo`) ca
 
 ## API Call Examples
 
-Call examples collected by the upstream community (written for upstream Xray-core; replace the service names as described above): [Xray-API-documents](https://github.com/XTLS/Xray-API-documents) (upstream).
+Enable `StatsService` in the example above, then read runtime statistics with the following command. Set `--server` to the address in `api.listen`.
+
+```bash
+acore api statssys --server=127.0.0.1:8080
+```

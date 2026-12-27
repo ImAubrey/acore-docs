@@ -68,7 +68,7 @@ graph LR;
 - 连接的【安全】: `tls`，SNI（`serverName`）填 `a-name.yourdomain.com`，不允许不安全证书（`"allowInsecure": false`）
 - 连接的【指纹】: `chrome`（可选，让 TLS 握手看起来像 Chrome 浏览器）
 
-Acore 服务器端的 VLESS、XTLS Vision、TLS 和上游 Xray-core 在线路上是互通的，所以**基于 Xray-core 的常见图形界面客户端都可以直接连接**你的 Acore 服务器，客户端里内置的仍然是上游 Xray-core，不需要替换。比如：
+本例使用 VLESS、XTLS Vision 和 TLS。选择支持这三项的客户端，填入上面列出的连接参数。
 
 - **v2rayN - 适用于 Windows、Linux、macOS**
   - 请从它的[GitHub 仓库 Release 页面](https://github.com/2dust/v2rayN/releases)获取最新版
@@ -80,14 +80,14 @@ Acore 服务器端的 VLESS、XTLS Vision、TLS 和上游 Xray-core 在线路上
 
 其他平台（比如 iOS）也有支持 `VLESS` + `XTLS Vision` 的客户端，本文不做具体推荐，认准“支持 VLESS 和 `xtls-rprx-vision` 流控”即可。每个客户端都有自己独特的配置界面，逐一截图展示并不现实，所以请你务必仔细阅读这些客户端的说明、然后把上述要素填入合适的地方即可。
 
-大多数客户端还支持【从剪贴板导入分享链接】，这样就不用一项一项手填了。把上面的要素按照[上游的分享链接提案](https://github.com/XTLS/Xray-core/issues/91)拼起来，就是下面这样一条链接（把 UUID 和域名换成你自己的，`#` 后面是你给这个节点起的名字）：
+大多数客户端还支持【从剪贴板导入分享链接】，这样就不用一项一项手填了。把上面的要素按照[分享链接格式](/development/protocols/vless.md#share-links)拼起来，就是下面这样一条链接（把 UUID 和域名换成你自己的，`#` 后面是你给这个节点起的名字）：
 
 ```
 vless://uuiduuid-uuid-uuid-uuid-uuiduuiduuid@a-name.yourdomain.com:443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=a-name.yourdomain.com&fp=chrome&type=tcp#my-vps
 ```
 
 :::warning 注意
-本教程用到的都是 VLESS、XTLS Vision、TLS 这些标准功能，所以客户端用上游 Xray-core 完全没问题。但 Acore 也有一些自己独有的功能（比如多路径传输 [AXPath](/config/transports/axpath.md)），这类功能要求**服务器端和客户端都是 Acore**，到时候就需要用下面附加题里的方法，在电脑上直接运行 `acore` 做客户端。
+使用 [AXPath](/config/transports/axpath.md) 时，客户端与服务端都要运行 Acore。下一节介绍如何在电脑上直接配置 `acore`。
 :::
 
 到这一步，你的全套配置就已经可以正常使用啦！
@@ -98,7 +98,7 @@ vless://uuiduuid-uuid-uuid-uuid-uuiduuiduuid@a-name.yourdomain.com:443?encryptio
 
 为了回答这个问题，我加入了附加题章节，有一点点超纲，有一点点麻烦，但费这个笔墨是因为这个方式有它的优势：
 
-- 可以用上 Acore 的全部功能，包括上游 Xray-core 没有的那些
+- 可以使用 AXPath 等需要两端配合的功能。
 
 - 灵活自由的路由配置能力，配置文件里能写的，你都能用上
 
@@ -265,7 +265,7 @@ vless://uuiduuid-uuid-uuid-uuid-uuiduuiduuid@a-name.yourdomain.com:443?encryptio
    ```
 
 :::tip 进阶
-如果你手里的配置文件不是自己写的，而是 v2rayN / v2rayNG 这类客户端按上游 Xray-core 26 的写法生成的，直接交给 `acore` 运行时，其中一部分写法 Acore 不认识，不认识的字段会被悄悄忽略，对应的功能也就没有生效。Acore 有一个环境变量 `ACORE_XRAY26_COMPAT=1`（取值 `1` 或 `true`），可以把这种 JSON 配置改写成自己能理解的形式，改写不了的部分直接报错或在日志里告警。不过按当前代码，它只对把配置直接交给内核的嵌入方式（比如移动端绑定）以及运行时订阅刷新生效；像本章这样用 `acore run -c config.json` 从命令行运行时，**设置了也不会改写**（这可能是代码缺陷，已另行报告）。所以手里只有这类配置时，请对照 [从 Xray-core 迁移](/about/migrate.md#xray-26-配置兼容) 手动修改，再用 `acore run -test -c config.json` 检查一遍。
+如果从 v2rayN 或 v2rayNG 导出 JSON，请先按[配置迁移](/about/migrate.md#client-json)核对字段。`acore run -c` 不会自动改写文件，配置检查通过后还需验证实际连接。
 :::
 
 ## 8.4 附加题 2：在 PC 端手工运行 `acore`

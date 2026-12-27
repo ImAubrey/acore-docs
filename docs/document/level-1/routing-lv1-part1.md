@@ -155,7 +155,7 @@
 本例中，我们只有一个入站，它的`"inboundTag" = "inbound-10808"`。我们也只有一个出站，它的 `[tag]="proxy-out-vless"`。所以根据上面这个路由规则，从唯一入站端口 `10808` 流入 `Acore` 的流量，`100%` 符合筛选条件、会被路由模块选中，然后转发给唯一的出站。
 
 ::: tip `destination` 与 `outboundTag`
-`destination` 是 Acore 中路由规则目标的规范写法，既可以填出站的 tag，也可以填负载均衡器（balancer）的 tag。上游 Xray-core 的 `outboundTag`、`balancerTag` 在 Acore 中仍然可用，与 `destination` 等价；同一条规则里同时写了几个且取值不同，启动时会报错。出站与负载均衡器共用一个 tag 命名空间，不能重名。
+规则用 [`destination`](/config/routing.md) 指向出站或负载均衡器，两者不能重名。旧字段 `outboundTag` 和 `balancerTag` 仍可使用。同一条规则中多个目标字段的值必须相同。
 :::
 
 至此，**入站**、**路由**、**出站** 三兄弟就已经可以携手工作了。当然，现在这个 100%转发的工作并没有什么特别的意义。那么接下来，我们就看看这种分工合作的机制可以带来什么好处。

@@ -131,7 +131,7 @@ Camouflage type. Optional values are:
 Used with the camouflage type `"dns"`. You can fill in any domain name. Default value is `"www.baidu.com"`.
 
 ::: tip
-Acore's mKCP does not have the `finalmask` of newer upstream Xray-core versions. When the environment variable `ACORE_XRAY26_COMPAT=1` is set, Xray 26 style `finalmask.udp` `mkcp-legacy` entries in outbounds are rewritten into the `header` or `seed` described here (`network` must be written as `kcp`; the alias `mkcp` is an error). In the current code, this only applies at entry points that hand the JSON to the core as a byte stream (embedded calls, the mobile binding and runtime subscription refreshes); loading files with `acore run -c` / `-confdir` does not rewrite them. See [Environment Variables](/en/config/features/env.md#xray-26-config-compatibility).
+Move `mkcp-legacy` settings from `finalmask.udp` into `header` or `seed`. For [embedded JSON conversion](/en/about/migrate.md#client-json), set `network` to `kcp`. The alias `mkcp` causes conversion to fail.
 :::
 
 ## Credits

@@ -140,7 +140,7 @@ When multiple attributes are specified, they must **all** be satisfied for the r
 
 A rule must contain at least one match condition (`requireRuleTag` counts; rules using the `vlessRoute` fast-target array are exempt). A rule that has only `destination` / `ruleTag` / `reLookup` and no condition makes the configuration fail to load. For a catch-all rule, use a condition that obviously matches all traffic, such as `"network": "tcp,udp"`.
 
-`"type": "field"` from upstream configurations is not an Acore field; it is ignored and can be omitted.
+Acore ignores `"type": "field"` in older configurations. You can omit it.
 
 > `domain`: \[string\]
 

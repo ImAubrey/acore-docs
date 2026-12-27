@@ -2,7 +2,7 @@
 
 XHTTP（旧名 SplitHTTP）把代理数据装进普通的 HTTP 请求和响应：下行是一个持续的响应体，上行按模式拆成多个 POST，或放进一个流式 POST。它可以走 HTTP/1.1、HTTP/2 和 HTTP/3，可以经过 CDN 和 Nginx、Caddy 等反向代理，也可以让上行和下行经过不同的线路（`downloadSettings`）。
 
-XHTTP 由上游 XTLS/Xray-core 设计，设计思路见上游讨论 [XHTTP: Beyond REALITY](https://github.com/XTLS/Xray-core/discussions/4113)。Acore 的 XHTTP 与上游 Xray-core 线协议兼容；本页按 Acore 的实现说明字段和行为。
+选择模式时，请同时检查客户端、服务端和中间代理支持的 HTTP 版本。
 
 `network` 取值 `xhttp`（别名 `splithttp`），配置项为 `xhttpSettings`（别名 `splithttpSettings`，两者同时出现时使用 `xhttpSettings`）。
 

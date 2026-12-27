@@ -34,13 +34,13 @@ SNI 的原理也很简单，它通过让客户端发送主机名作为 TLS 协�
 
 ## 思路
 
-![Acore 回落流程](./fallbacks-with-sni-resources/xray-fallbacks.svg)
+![Acore 回落流程](./fallbacks-with-sni-resources/acore-fallbacks.svg)
 
 从 443 端口接收到流量后，Acore 会把 TLS 解密后首包长度 < 18、协议版本无效或身份认证失败的流量通过对 name、path、alpn 的匹配转发到 dest 指定的地址。其中 `name` 匹配 TLS 握手中的 SNI（没有完全相同的 `name` 时，取被 SNI 包含的最长 `name`，都不匹配则用不填 `name` 的回落），`alpn` 匹配 TLS ALPN 协商结果，`path` 匹配首包中 HTTP 请求的路径。
 
 ## 添加 DNS 记录
 
-![DNS 记录](./fallbacks-with-sni-resources/xray-dns-records.webp)
+![DNS 记录](./fallbacks-with-sni-resources/acore-dns-records.webp)
 
 请按实际情况修改域名和 IP。
 

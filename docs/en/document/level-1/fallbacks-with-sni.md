@@ -34,13 +34,13 @@ The principle of SNI is simple: it solves this problem by having the client send
 
 ## The Logic
 
-![Acore Fallback Flow](./fallbacks-with-sni-resources/xray-fallbacks.svg)
+![Acore Fallback Flow](./fallbacks-with-sni-resources/acore-fallbacks.svg)
 
 After receiving traffic on port 443, Acore decrypts the TLS. If the first packet length is < 18, the protocol version is invalid, or authentication fails, the traffic is forwarded to the address specified in `dest` by matching `name`, `path`, and `alpn`. `name` matches the SNI in the TLS handshake (if no `name` is exactly the same, the longest `name` contained in the SNI is used; if none matches, the fallback without a `name` is used), `alpn` matches the TLS ALPN negotiation result, and `path` matches the path of the HTTP request in the first packet.
 
 ## Add DNS Records
 
-![DNS Records](./fallbacks-with-sni-resources/xray-dns-records.webp)
+![DNS Records](./fallbacks-with-sni-resources/acore-dns-records.webp)
 
 Please modify the domain name and IP according to your actual situation.
 

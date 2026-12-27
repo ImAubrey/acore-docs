@@ -1,8 +1,6 @@
 # XTLS 深度剖析
 
-> **XTLS 是上游 XTLS 项目提出的技术，Acore 保留了其中的 XTLS Vision 流控**
-
-XTLS Vision 用于“在 TLS 里再套一层 TLS”的场景（例如经代理访问 HTTPS 网站）：识别出内层 TLS 1.3 流量后，在合适的时机直接转发内层数据，不再对已经加密的内容重复加密，并对握手阶段的包长做填充，减少 TLS in TLS 的特征。设计背景见上游 [XTLS/Xray-core](https://github.com/XTLS/Xray-core) 的相关讨论。Acore 的 XTLS Vision 与上游 Xray-core 线协议兼容。
+XTLS Vision 是 VLESS 的流控模式。它识别内层 TLS 1.3 流量，在握手阶段填充数据包，在满足条件时直接转发已加密的数据，减少重复加密。
 
 ## 在 Acore 中使用
 

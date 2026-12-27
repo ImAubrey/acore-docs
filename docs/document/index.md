@@ -1,12 +1,13 @@
 # 快速入门
 
-> **这个章节告诉你如何获取 Acore，并开始使用 Acore。**
+先[安装 Acore](./install.md)，再按[配置运行](./config.md)创建配置文件。下列命令分别显示当前版本和检查配置。把 `config.json` 换成实际文件路径。
 
-Acore 是一个网络代理核心，派生自上游 [XTLS/Xray-core](https://github.com/XTLS/Xray-core)（MPL-2.0，派生基线 v25.12.8），在此基础上加入了统一的路由目标、防火墙、全局嗅探、流量观测等功能。Acore 是独立于 XTLS 的项目。
+```bash
+acore version
+acore run -test -c config.json
+```
 
-::: tip
-本章的命令、路径和配置以 Acore 为准。主要差异见 [关于 Acore](/about/acore.md)，配置字段见 [配置文件](/config/)。
-:::
+检查通过后，用 `acore run -c config.json` 启动。若已通过系统服务启动，请按安装页的说明管理服务，避免重复占用端口。
 
 ## 下载安装
 
@@ -48,6 +49,4 @@ Acore 提供运行与检查配置、配置格式转换、调用 API、生成密�
 
 点击 [进阶文档](./level-2/) 查看。
 
-::: tip 感谢
-本章的大部分教程最初由上游 Project X 社区撰写，Acore 在其基础上按自己的代码做了修订。
-:::
+[许可与致谢](/about/acore.md#credits)

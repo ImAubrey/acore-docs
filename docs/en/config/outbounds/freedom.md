@@ -159,12 +159,12 @@ It is an array where multiple noise packets to be sent can be defined. A single 
 
 `"applyTo"`: Optional. Decide which IP families this noise applies to: `"ip"` (default, both IPv4/IPv6; `"all"` is also accepted), `"ipv4"`, `"ipv6"`.
 
-::: tip finalmask from upstream Xray 26
-Upstream Xray-core 26 configures TCP fragmentation and UDP noise for any outbound in `streamSettings.finalmask`. Acore has no such field. Acore's `fragment` / `noises` only apply to connections that this Freedom outbound forwards itself (when routing hands the traffic directly to it).
+::: tip Scope of fragmentation and noise
+`fragment` and `noises` apply only to connections routed directly to this Freedom outbound. Acore ignores `streamSettings.finalmask`.
 
 When another outbound points `sockopt.dialerProxy` at a Freedom outbound, Acore only takes that Freedom outbound's `sockopt`, `sendThrough`, `targetStrategy`, `domainStrategy` and `redirect` and then dials directly, without running Freedom's forwarding path, so `fragment`, `noises` and `proxyProtocol` **have no effect** (see `dialerProxy` in [SockoptObject](/en/config/transport.md#sockoptobject)).
 
-With the environment variable `ACORE_XRAY26_COMPAT=1` set, the adapter rewrites finalmask fragmentation and noise into Freedom outbounds tagged `acore-fragment`, `acore-fragment-2`, ... and points the original outbound's `dialerProxy` at them. For the reason given in the previous paragraph, this rewrite does not produce any fragmentation or noise either. In addition, the rewrite only applies at entry points that hand the JSON to the core as a byte stream (embedded calls, the mobile binding and runtime subscription refreshes); `acore run -c` does not apply it when reading configuration files. See [Environment Variables](/en/config/features/env.md#xray-26-config-compatibility).
+[JSON conversion](/en/about/migrate.md#client-json) places these settings on a separate Freedom outbound. Referencing it only through `dialerProxy` does not apply fragmentation or noise.
 :::
 
 > `proxyProtocol`: number

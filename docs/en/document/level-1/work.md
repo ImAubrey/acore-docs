@@ -2,7 +2,7 @@
 
 ## Single Server Mode
 
-Like other network proxy tools, you need a server configured with Acore. Then install and configure a client on your own device (Acore, or a client based on upstream Xray-core) to access the Internet smoothly.
+Run Acore on the server and configure a compatible client on your device. The following example traces one connection through both ends.
 
 ```mermaid
 graph LR;

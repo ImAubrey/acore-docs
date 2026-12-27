@@ -155,7 +155,7 @@ We will put aside `domainStrategy` for now and briefly explain the latter ones:
 In this example, we have only one inbound, and its `"inboundTag" = "inbound-10808"`. We also have only one outbound, with `[tag]="proxy-out-vless"`. Therefore, according to this routing rule, traffic flowing into `Acore` from the sole inbound port `10808` matches the filtering condition `100%`, is selected by the routing module, and is then forwarded to the sole outbound.
 
 ::: tip `destination` and `outboundTag`
-`destination` is the canonical form of a routing rule's target in Acore; it accepts either an outbound tag or a balancer tag. The upstream Xray-core fields `outboundTag` and `balancerTag` still work in Acore and are equivalent to `destination`; if a single rule sets more than one of them with different values, startup fails with an error. Outbounds and balancers share one tag namespace, so their tags must not collide.
+Set [`destination`](/en/config/routing.md) to an outbound or balancer tag. Tags must be unique across both groups. The aliases `outboundTag` and `balancerTag` still work. All target fields in one rule must agree.
 :::
 
 Thus, the trio of **Inbound**, **Routing**, and **Outbound** can now work hand in hand. Of course, this 100% forwarding task doesn't have any special significance yet. Next, let's see what benefits this cooperative mechanism can bring.

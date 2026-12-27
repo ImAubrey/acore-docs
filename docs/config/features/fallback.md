@@ -1,12 +1,6 @@
 # Fallback 回落
 
-> **Fallback 可有效防止主动探测，并让常用端口在多种服务之间共享**
-
-fallback（回落）为 Acore 的 VLESS、Trojan 入站提供了高强度的防主动探测性，并且具有首包回落机制：不是本协议的合法请求时，把连接原样交给另一个服务处理，外部看来这个端口就是那个服务。该机制来自上游 Xray-core，Acore 保留了相同的配置写法。
-
-fallback 也可以将不同类型的流量根据 SNI、ALPN、path 进行分流，从而实现一个端口，多种服务共享。
-
-目前您可以在使用 VLESS 或者 Trojan 协议时，通过配置 fallbacks 来使用回落这一特性，并且创造出非常丰富的组合玩法。
+VLESS 和 Trojan 入站可通过 `fallbacks` 将符合回落条件的连接交给其他服务。例如，Acore 与网站可以共用一个端口，由 SNI、ALPN 或请求路径决定转发目标。
 
 ## fallbacks 配置
 

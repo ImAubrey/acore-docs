@@ -5,7 +5,7 @@ After you have [downloaded and installed](./install.md) Acore, you need to confi
 For demonstration purposes, only the simplest configuration is introduced here. To configure more complex features, please refer to the instructions in [Configuration](/en/config/).
 
 ::: tip
-Most of the upstream configuration template collection [XTLS/Xray-examples](https://github.com/XTLS/Xray-examples) can be used as a reference directly, but some of its examples use forms that Acore has removed (such as the `h2`/`http`/`quic` transports and the top-level `transport`). Those configurations fail with an error in Acore and need to be adjusted according to the configuration documentation on this site.
+When reusing a file, check `network` and `streamSettings` against the [migration guide](/en/about/migrate.md). The old `h2`, `http` and `quic` transport names prevent startup.
 :::
 
 ::: danger
@@ -97,7 +97,7 @@ On your PC (or mobile phone), run Acore with the following configuration:
 The only places you need to change in the above configuration are your server IP and user UUID, as noted in the configuration. The above configuration forwards all traffic to your server except for LAN traffic (e.g., accessing the router) and mainland China IP ranges (e.g., accessing Bilibili, AcFun).
 
 ::: tip
-In Acore, the target field of a routing rule is called `destination`, and it accepts either an outbound tag or a balancer tag. The upstream Xray-core fields `outboundTag` and `balancerTag` still work; all three are equivalent. See [Routing](/en/config/routing.md) for details.
+Set [`destination`](/en/config/routing.md) to an outbound or balancer tag. Tags must be unique across both groups. The aliases `outboundTag` and `balancerTag` still work. All target fields in one rule must agree.
 :::
 
 Configuration files may contain `//` comments. Besides JSON, they can also be written in YAML or TOML; see [Command Line Parameters](./command.md).

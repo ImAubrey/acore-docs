@@ -19,7 +19,7 @@ What needs to be done next is very simple:
 
 ## 7.2 Installing Acore
 
-Acore is a binary named `acore`, derived from upstream [XTLS/Xray-core](https://github.com/XTLS/Xray-core). It can run as a server or as a client, depending on its configuration.
+The server and client use the same `acore` executable. Their inbound and outbound settings determine their roles.
 
 Acore does **not** have an official one-click installation script, so we will install it manually. Don't worry: it's only about a dozen commands, and every one of them uses something you learned in the earlier chapters, so it doubles as a review. After installation, the files will live in the following locations (you will refer to them often when troubleshooting):
 

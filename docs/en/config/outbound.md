@@ -205,7 +205,7 @@ Enabled by default (omitted means `true`). TCP only.
 When `targetStrategy` is `UseIPv6v4` / `UseIPv4v6` (or the corresponding `Force` variants), it races the preferred family first and falls back to the other family if none succeeds before the timeout.
 
 ::: tip
-Acore does not have upstream Xray-core's `sockopt.happyEyeballs` (it is silently ignored if written); use `tcpConcurrent` / `tcpConcurrentTimeout` instead.
+Use `tcpConcurrent` and `tcpConcurrentTimeout` for parallel dialing. Acore ignores `sockopt.happyEyeballs`.
 :::
 
 > `tcpConcurrentTimeout`: number
@@ -220,7 +220,7 @@ Race timeout in milliseconds. Default `250` (omitted or `<=0` uses this value). 
 }
 ```
 
-Upstream's `proxySettings.tag` (handing this outbound's data to another outbound to send) has been removed in Acore: `tag` is ignored as an unknown field, and `transportLayer` is parsed but has no effect. The configuration does not fail, but nothing is forwarded either.
+The legacy `proxySettings.tag` setting (handing this outbound's data to another outbound to send) has been removed in Acore: `tag` is ignored as an unknown field, and `transportLayer` is parsed but has no effect. The configuration does not fail, but nothing is forwarded either.
 
 Use [SockOpt.dialerProxy](./transport.md#sockoptobject) instead: it goes through the underlying transport (REALITY/XHTTP/gRPC...) and can point to a balancer.
 

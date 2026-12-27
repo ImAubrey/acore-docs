@@ -2,7 +2,7 @@
 
 连接观测组件在后台周期性探测出站代理的连通性和延迟（HTTP 请求或 TCP 建连）。观测结果供 [负载均衡](/config/balancer.md)、[Metrics](/config/metrics.md)、面板和 gRPC `ObservatoryService` 使用。
 
-Acore 只有一个 `observatory`。上游 Xray-core 的 `burstObservatory` 在 Acore 中不存在：直接写在配置里会被忽略；`leastLoad` 等所有负载均衡策略都读取这一个 `observatory` 的结果。
+`leastPing` 和 `leastLoad` 等负载均衡策略共用顶层 `observatory` 的探测结果。请把旧的 `burstObservatory` 设置合并到这里。
 
 ## ObservatoryObject
 
@@ -66,16 +66,16 @@ Acore 只有一个 `observatory`。上游 Xray-core 的 `burstObservatory` 在 A
 配置了启用 observatory 集成的出站订阅、却没有顶层 `observatory` 时，Acore 会按默认值自动创建一个，并在日志中给出警告。
 :::
 
-## 从上游配置迁移
+## 合并旧版探测配置
 
-上游的 `burstObservatory` 可以按以下对应关系改写为 `observatory`：
+旧配置中的 `burstObservatory` 可以按以下对应关系改写为 `observatory`：
 
-| 上游 `burstObservatory` | Acore `observatory` |
+| 旧字段 `burstObservatory` | Acore `observatory` |
 | --- | --- |
 | `subjectSelector` | `subjectSelector`（与原有选择器合并） |
 | `pingConfig.destination` | `testUrl`（或别名 `probeURL`） |
 | `pingConfig.interval` | `interval`（或别名 `probeInterval`） |
 | `pingConfig.connectivity`、`timeout`、`sampling`、`httpMethod` | 无对应项；超时固定 5 秒，样本固定 10 个，HTTP 模式固定使用 `GET` |
-| 上游 `observatory.enableConcurrency` | 无对应项；Acore 始终并发探测 |
+| 旧字段 `observatory.enableConcurrency` | 无对应项；Acore 始终并发探测 |
 
-设置环境变量 `ACORE_XRAY26_COMPAT=1` 后，JSON 加载器会在解码前自动完成这一改写：把 `burstObservatory.subjectSelector` 合并进 `observatory.subjectSelector`，在未设置时把 `pingConfig.destination`、`pingConfig.interval` 写入 `probeURL`、`probeInterval`，删除 `enableConcurrency`，并在日志中给出警告。按当前代码，这只在把 JSON 以字节流交给内核的嵌入入口生效，`acore run -c` / `-confdir` 加载文件时不改写（可能是代码缺陷，已另行报告），此时请按上表手动修改。入口列表见 [环境变量](/config/features/env.md#xray-26-配置兼容)。
+嵌入式加载器可合并探测设置。使用 `acore run -c` 时请按上表手动调整，见[配置迁移](/about/migrate.md#client-json)。

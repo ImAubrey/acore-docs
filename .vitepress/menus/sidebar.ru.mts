@@ -311,7 +311,7 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
       collapsed: false,
       items: [
         { text: "Об Acore", link: "/ru/about/acore.md" },
-        { text: "Переход с Xray-core", link: "/ru/about/migrate.md" },
+        { text: "Перенос конфигурации", link: "/ru/about/migrate.md" },
         { text: "Выпуски", link: "/ru/about/news.md" }
       ]
     }

@@ -1,8 +1,6 @@
 # XTLS Deep Dive
 
-> **XTLS is a technology proposed by the upstream XTLS project; Acore keeps its XTLS Vision flow control.**
-
-XTLS Vision is meant for "TLS inside TLS" scenarios (for example, visiting HTTPS websites through the proxy): once it recognizes inner TLS 1.3 traffic, it forwards the inner data directly at the right moment instead of encrypting already encrypted content again, and pads packet lengths during the handshake to reduce the characteristics of TLS in TLS. For the design background, see the related discussions in upstream [XTLS/Xray-core](https://github.com/XTLS/Xray-core). Acore's XTLS Vision is wire-compatible with upstream Xray-core.
+XTLS Vision is a VLESS flow mode. It pads packets during the handshake and can forward inner TLS 1.3 traffic directly once it detects an encrypted stream, reducing redundant encryption.
 
 ## Using it in Acore
 

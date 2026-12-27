@@ -43,7 +43,7 @@ Acore 支持以下配置格式（`acore run -format auto|json|yaml|toml|protobuf
 ::: warning
 顶层 `transport`（全局传输配置）已移除，写了会报错。请改用 `inbounds[].streamSettings` / `outbounds[].streamSettings`（见 [传输方式](/config/transport.md)）。
 
-上游 Xray-core 的顶层 `burstObservatory` 在 Acore 中不存在，已并入唯一的 [`observatory`](/config/observatory.md)。
+使用 [`observatory`](/config/observatory.md) 配置探测。独立的 `burstObservatory` 字段会被忽略。
 :::
 
 ::: warning

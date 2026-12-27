@@ -3,7 +3,7 @@
 **This section is a [From Scratch] foundation course. Newcomers, please read and study carefully!**
 
 ::: tip
-This tutorial is adapted from the "Absolute Beginner's Plain Guide" in the upstream Project X documentation ([XTLS/Xray-docs-next](https://github.com/XTLS/Xray-docs-next)), originally written by [@ricuhkaen](https://github.com/ricuhkaen). It has since been rewritten for the Acore installation method and configuration fields.
+Adapted from the tutorial by [@ricuhkaen](https://github.com/ricuhkaen). Installation and examples have been updated for Acore. See [licenses and credits](/en/about/acore.md#credits).
 :::
 
 [[Chapter 1] Preface](./ch01-preface.md) - Commercial Provider or Self-Hosted? That Is the Question

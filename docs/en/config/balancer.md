@@ -136,7 +136,7 @@ The maximum acceptable probe latency, for example `"1s"`. No limit when omitted 
 
 > `tolerance`: float number
 
-Can be set, and the value is clamped to the range 0–1, but the current `leastLoad` implementation does not use it (upstream uses it to filter by the ratio of failed probes).
+Values are clamped to the range 0–1. The current `leastLoad` accepts this setting without using it to filter nodes.
 
 > `baselines`: \[string\]
 

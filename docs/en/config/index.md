@@ -43,7 +43,7 @@ The top-level structure is shown below (it matches the `Config` struct in `infra
 ::: warning
 The top-level `transport` (global transport settings) has been removed, and configuring it causes an error. Use `inbounds[].streamSettings` / `outbounds[].streamSettings` instead (see [Transport](/en/config/transport.md)).
 
-The top-level `burstObservatory` of upstream Xray-core does not exist in Acore; it has been merged into the single [`observatory`](/en/config/observatory.md).
+Configure probes in [`observatory`](/en/config/observatory.md). A separate `burstObservatory` field is ignored.
 :::
 
 ::: warning

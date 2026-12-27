@@ -2,8 +2,6 @@
 
 Acore 的发布按日期编号，tag 为 `vYYYY.MM.DD`，必要时带后缀（如 `v2026.11.21-mux.1`）。每次发布附带各平台的 `Acore-<平台>.zip` 与 `.dgst`（压缩包内含 `acore`、`geoip.dat`、`geosite.dat`、`README.md`、`LICENSE`）。版本变更摘要如下。
 
-上游 Xray-core 的历史发布见 [XTLS/Xray-core Releases](https://github.com/XTLS/Xray-core/releases)。
-
 ## 2026.11.29 <Badge text="v2026.11.29" />
 
 - **专用 UDP DNS 入站**：在专用 DNS 入站上设置 `"is-dns-inbound": true`，其 UDP 会话不再进入连接跟踪，不出现在连接列表、统计和依赖连接跟踪的访问历史中。默认 `false`。见 [入站代理](/config/inbound.md)。

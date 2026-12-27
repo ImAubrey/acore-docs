@@ -108,8 +108,8 @@
 | `MetricsService` (псевдоним `MetricsGrpcService`) | `acore.app.metrics.MetricsService` | gRPC-версия metrics |
 | `ReflectionService` | gRPC Server Reflection | Список сервисов |
 
-::: tip Совместимость с клиентами upstream
-`HandlerService`, `RoutingService`, `LoggerService` и `StatsService` дополнительно регистрируются под старыми именами `v2ray.core.app.*`. Имена сервисов `xray.app.*` из upstream Xray-core Acore не регистрирует, поэтому gRPC-клиенты, сгенерированные по `.proto` из upstream, нужно перегенерировать по `.proto` Acore (`go-main/app/*/command/*.proto`).
+::: tip Совместимость клиентов gRPC
+Создайте клиент из `go-main/app/*/command/*.proto` и используйте полные имена служб из таблицы. Для `HandlerService`, `RoutingService`, `LoggerService` и `StatsService` также зарегистрированы прежние имена `v2ray.core.app.*`.
 :::
 
 ### HandlerService
@@ -193,4 +193,8 @@ grpcurl -plaintext 127.0.0.1:8080 list
 
 ## Примеры вызова API
 
-Примеры вызовов, собранные сообществом upstream (для upstream Xray-core; имена сервисов нужно заменить, как описано выше): [Xray-API-documents](https://github.com/XTLS/Xray-API-documents) (upstream).
+Включите `StatsService` в примере выше и запросите статистику работы ядра. Значение `--server` должно совпадать с `api.listen`.
+
+```bash
+acore api statssys --server=127.0.0.1:8080
+```

@@ -240,7 +240,7 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
       collapsed: false,
       items: [
         { text: "关于 Acore", link: "/about/acore.md" },
-        { text: "从 Xray-core 迁移", link: "/about/migrate.md" },
+        { text: "配置迁移", link: "/about/migrate.md" },
         { text: "发布记录", link: "/about/news.md" }
       ]
     }

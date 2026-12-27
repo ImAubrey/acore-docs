@@ -51,7 +51,7 @@ There are several types of metadata. All types of metadata include ID and Opt it
 
 - ID: Unique identifier for the sub-connection
   - For general Mux sub-connections, the ID accumulates starting from 1.
-  - For Single XUDP as implemented by Acore (and upstream Xray-core), the ID is always 0.
+  - Acore uses ID `0` for Single XUDP.
 - Opt:
   - D(0x01): Has extra data
 

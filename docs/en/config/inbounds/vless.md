@@ -49,7 +49,7 @@ Vision padding parameters (at least 4 `uint32`). If a user's `testseed` length i
 
 > `decryption`: "none" | string
 
-[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067) (upstream discussion) settings. Cannot be left empty; to disable, explicitly set it to `"none"`, otherwise startup fails.
+`decryption` is required. Set it to `"none"` to disable VLESS encryption. An empty value prevents startup.
 
 It is recommended for most users to use `acore vlessenc` to generate this field automatically and avoid mistakes: it prints two paired `decryption`/`encryption` sets (one with X25519 authentication and one with ML-KEM-768 authentication). Pick one set and do not mix them. The detailed configuration below is recommended for advanced users only.
 
@@ -104,7 +104,7 @@ A custom string and its mapped UUID are equivalent, which means you can write th
 - Write `"id": "我爱🍉老师1314"`,
 - Or write `"id": "5783a3e7-e373-51cd-8642-c83782b807c5"` (This UUID is the UUID mapping of `我爱🍉老师1314`).
 
-The mapping standard is described in [VLESS UUID Mapping Standard: Mapping Custom Strings to a UUIDv5](https://github.com/XTLS/Xray-core/issues/158) (upstream discussion).
+Acore maps a custom string to a UUIDv5. Use the same string on both ends or supply its corresponding UUID.
 
 You can use the command `acore uuid -i "custom string"` to generate the UUID mapped from the custom string.
 

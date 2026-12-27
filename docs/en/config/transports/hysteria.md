@@ -182,6 +182,6 @@ Response headers returned by the `string` type.
 
 Status code returned by the `string` type. Default is `200`.
 
-## Compatibility with Xray 26 Style Configuration
+## Migrating QUIC settings
 
-Acore's configuration does not have the `finalmask` and `quicParams` of newer upstream Xray-core versions; writing them directly has no effect. When the environment variable `ACORE_XRAY26_COMPAT=1` is set, Xray 26 style `finalmask.quicParams` in outbounds (`congestion`, `brutalUp`, `brutalDown`, `udpHop`, QUIC windows and timeouts, and so on) and `salamander` in `finalmask.udp` are rewritten into the `hysteriaSettings` fields above; items that cannot be expressed produce an error or a warning. The adapter only recognizes `"network": "hysteria"`; with the aliases `hysteria2` or `hy2`, these two items are an error. In the current code, the rewrite only applies at entry points that hand the JSON to the core as a byte stream (embedded calls, the mobile binding and runtime subscription refreshes); loading files with `acore run -c` / `-confdir` does not rewrite them (this may be a bug in the code and has been reported separately). See [Environment Variables](/en/config/features/env.md#xray-26-config-compatibility).
+Move congestion control, port hopping, windows and timeouts from `finalmask.quicParams` and the `salamander` parameters from `finalmask.udp` into `hysteriaSettings`. [Embedded JSON conversion](/en/about/migrate.md#client-json) requires `"network": "hysteria"` for these fields. The aliases `hysteria2` and `hy2` cause conversion to fail.

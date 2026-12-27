@@ -103,7 +103,7 @@ The subscription content format:
 - `yaml` / `yml`: YAML (converted to JSON before parsing)
 - `share` / `sharelink` / `sharelinks` / `base64` / `b64` / `acore`: Standard share subscription (see below)
 
-Unrecognized values cause an error. The old value `xray` is no longer accepted; use `share` (or `acore`) instead.
+Unknown values cause an error. Use `share` or `acore` for share links.
 
 ::: warning
 Subscriptions do not support TOML yet. Even with a `.toml` extension, `format=auto` cannot parse it correctly.

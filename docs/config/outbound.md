@@ -205,7 +205,7 @@ Acore 另外接受以下等价写法（Freedom 的 `domainStrategy` 同样接受
 当 `targetStrategy` 使用 `UseIPv6v4` / `UseIPv4v6`（或对应 `Force` 版本）时，会先并发尝试首选地址族，未在超时内成功则进入回退族。
 
 ::: tip
-Acore 没有上游 Xray-core 的 `sockopt.happyEyeballs`（写了会被静默忽略），请使用 `tcpConcurrent` / `tcpConcurrentTimeout`。
+使用 `tcpConcurrent` 和 `tcpConcurrentTimeout` 控制并发拨号。Acore 会忽略 `sockopt.happyEyeballs`。
 :::
 
 > `tcpConcurrentTimeout`: number
@@ -220,7 +220,7 @@ Acore 没有上游 Xray-core 的 `sockopt.happyEyeballs`（写了会被静默忽
 }
 ```
 
-上游的 `proxySettings.tag`（把本出站的数据交给另一个出站发出）在 Acore 中已移除：`tag` 会被当作未知字段忽略，`transportLayer` 可以解析但不产生效果，配置不会报错，但也不会转发。
+旧字段 `proxySettings.tag`（把本出站的数据交给另一个出站发出）在 Acore 中已移除：`tag` 会被当作未知字段忽略，`transportLayer` 可以解析但不产生效果，配置不会报错，但也不会转发。
 
 请改用 [SockOpt.dialerProxy](./transport.md#sockoptobject)：它经过底层传输方式（REALITY/XHTTP/gRPC...），并且可以指向负载均衡。
 

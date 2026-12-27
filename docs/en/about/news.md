@@ -2,8 +2,6 @@
 
 Acore releases are numbered by date, with tags of the form `vYYYY.MM.DD` and a suffix when needed (such as `v2026.11.21-mux.1`). Each release ships `Acore-<platform>.zip` and `.dgst` for every platform (the archive contains `acore`, `geoip.dat`, `geosite.dat`, `README.md` and `LICENSE`). Summaries of the changes follow below.
 
-For the release history of upstream Xray-core, see [XTLS/Xray-core Releases](https://github.com/XTLS/Xray-core/releases).
-
 ## 2026.11.29 <Badge text="v2026.11.29" />
 
 - **Dedicated UDP DNS inbound**: set `"is-dns-inbound": true` on a dedicated DNS inbound, and its UDP sessions no longer enter connection tracking; they do not appear in the connection list, statistics, or the access history that depends on connection tracking. Defaults to `false`. See [Inbounds](/en/config/inbound.md).

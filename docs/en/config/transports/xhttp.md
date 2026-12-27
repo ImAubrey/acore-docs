@@ -2,7 +2,7 @@
 
 XHTTP (formerly SplitHTTP) carries proxy data in ordinary HTTP requests and responses: the downlink is one long-running response body, and the uplink is either split into multiple POSTs or carried in one streaming POST, depending on the mode. It can run over HTTP/1.1, HTTP/2, and HTTP/3, can pass through CDNs and reverse proxies such as Nginx and Caddy, and can send the uplink and downlink over different routes (`downloadSettings`).
 
-XHTTP was designed by upstream XTLS/Xray-core; see the upstream discussion [XHTTP: Beyond REALITY](https://github.com/XTLS/Xray-core/discussions/4113) for the design rationale. Acore's XHTTP is wire-compatible with upstream Xray-core; this page describes the fields and behavior as implemented in Acore.
+When choosing a mode, check which HTTP versions the client, server and any intermediate proxies support.
 
 The `network` value is `xhttp` (alias `splithttp`), and the settings item is `xhttpSettings` (alias `splithttpSettings`; when both are present, `xhttpSettings` is used).
 

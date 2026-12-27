@@ -2,7 +2,7 @@
 
 Компонент мониторинга подключений в фоне периодически проверяет доступность и задержку исходящих подключений (HTTP-запросом или установлением TCP-соединения). Результаты используются [балансировщиками нагрузки](/ru/config/balancer.md), [Metrics](/ru/config/metrics.md), панелью и gRPC-сервисом `ObservatoryService`.
 
-В Acore есть только один `observatory`. `burstObservatory` из upstream Xray-core в Acore отсутствует: если указать его в конфигурации, он будет проигнорирован; все стратегии балансировки, включая `leastLoad`, читают результаты этого единственного `observatory`.
+Стратегии балансировки `leastPing` и `leastLoad` используют результаты одного объекта `observatory` верхнего уровня. Перенесите в него настройки из `burstObservatory`.
 
 ## ObservatoryObject
 
@@ -66,16 +66,16 @@
 Если настроена подписка на исходящие подключения с включённой интеграцией observatory, но верхнеуровневого `observatory` нет, Acore автоматически создаёт его со значениями по умолчанию и выводит предупреждение в журнал.
 :::
 
-## Миграция с конфигурации upstream
+## Перенос настроек проверок
 
-`burstObservatory` из upstream можно переписать в `observatory` по следующему соответствию:
+`burstObservatory` можно переписать в `observatory` по следующему соответствию:
 
-| `burstObservatory` в upstream | `observatory` в Acore |
+| `burstObservatory` | `observatory` в Acore |
 | --- | --- |
 | `subjectSelector` | `subjectSelector` (объединяется с имеющимися селекторами) |
 | `pingConfig.destination` | `testUrl` (или псевдоним `probeURL`) |
 | `pingConfig.interval` | `interval` (или псевдоним `probeInterval`) |
 | `pingConfig.connectivity`, `timeout`, `sampling`, `httpMethod` | Нет соответствия; тайм-аут фиксирован (5 секунд), число выборок фиксировано (10), режим HTTP всегда использует `GET` |
-| `observatory.enableConcurrency` в upstream | Нет соответствия; Acore всегда проверяет параллельно |
+| `observatory.enableConcurrency` | Нет соответствия; Acore всегда проверяет параллельно |
 
-Если задать переменную окружения `ACORE_XRAY26_COMPAT=1`, загрузчик JSON выполнит это преобразование автоматически перед декодированием: объединит `burstObservatory.subjectSelector` с `observatory.subjectSelector`, запишет `pingConfig.destination` и `pingConfig.interval` в `probeURL` и `probeInterval` (если они не заданы), удалит `enableConcurrency` и выведет предупреждение в журнал. В текущем коде это действует только на встраивающих входах, где JSON передаётся ядру потоком байтов; при загрузке файлов через `acore run -c` / `-confdir` преобразования нет (возможно, это дефект кода; о нём сообщено отдельно) — в этом случае исправьте конфигурацию вручную по таблице выше. Список входов см. на странице [Переменные среды](/ru/config/features/env.md#совместимость-с-xray-26).
+Встроенный загрузчик может объединить параметры проверок. При запуске через `acore run -c` внесите изменения по таблице вручную. См. [перенос настроек](/ru/about/migrate.md#client-json).

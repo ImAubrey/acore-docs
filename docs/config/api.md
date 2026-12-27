@@ -108,8 +108,8 @@ gRPC API 本身没有鉴权（`MetricsService` 除外，见下文），只应监
 | `MetricsService`（别名 `MetricsGrpcService`） | `acore.app.metrics.MetricsService` | metrics 的 gRPC 版本 |
 | `ReflectionService` | gRPC Server Reflection | 列出服务 |
 
-::: tip 与上游客户端的兼容性
-`HandlerService`、`RoutingService`、`LoggerService`、`StatsService` 同时以 `v2ray.core.app.*` 旧名称注册。Acore 不注册上游 Xray-core 的 `xray.app.*` 服务名，按上游 `.proto` 生成的 gRPC 客户端需要改用 Acore 的 `.proto`（`go-main/app/*/command/*.proto`）重新生成。
+::: tip gRPC 客户端兼容性
+使用 `go-main/app/` 下对应服务的 `.proto` 文件生成客户端，按上表中的完整服务名调用。`HandlerService`、`RoutingService`、`LoggerService` 和 `StatsService` 同时注册了 `v2ray.core.app.*` 兼容名称。
 :::
 
 ### HandlerService
@@ -193,4 +193,8 @@ grpcurl -plaintext 127.0.0.1:8080 list
 
 ## API 调用示例
 
-上游社区整理的调用示例（针对上游 Xray-core，服务名需按上面的说明替换）：[Xray-API-documents](https://github.com/XTLS/Xray-API-documents)（上游）。
+在上面的配置中启用 `StatsService` 后，执行以下命令读取运行时统计。如果修改了 `api.listen`，请同步调整 `--server`。
+
+```bash
+acore api statssys --server=127.0.0.1:8080
+```

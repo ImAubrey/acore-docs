@@ -3,7 +3,7 @@
 **这个章节是【从零开始】的基础课，新来的同学好好看好好学哦**
 
 ::: tip
-本教程改编自上游 Project X 文档（[XTLS/Xray-docs-next](https://github.com/XTLS/Xray-docs-next)）中的《小小白白话文》，原作者 [@ricuhkaen](https://github.com/ricuhkaen)。现已按 Acore 的安装方式和配置字段改写。
+本教程由 [@ricuhkaen](https://github.com/ricuhkaen) 原作改编，安装步骤和配置示例已按 Acore 更新。见[许可与致谢](/about/acore.md#credits)。
 :::
 
 [【第 1 章】 前言罗嗦篇](./ch01-preface.md) - 机场还是自建？这是个问题

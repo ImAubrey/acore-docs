@@ -2,7 +2,7 @@
 
 This configuration is based on the [New V2Ray Plain English Guide for TProxy Transparent Proxy](https://guide.v2fly.org/app/tproxy.html), the [Transparent Proxy (TProxy) Configuration Tutorial](/en/document/level-2/tproxy#before-you-start), and [Bypassing Acore Traffic via GID](/en/document/level-2/iptables_gid). It adds support for IPv6 transparent proxying and uses the VLESS-RAW-XTLS-RPRX-Vision (TLS) scheme to counter blocking.
 
-The configuration of Acore itself is not the main focus of this article. Users should modify it according to their actual situation. The configuration of standard protocols such as VLESS and Trojan is compatible with upstream Xray-core, so you can refer to the upstream [configuration examples](https://github.com/XTLS/Xray-examples) or other excellent examples such as [@chika0801](https://github.com/chika0801/Xray-examples) and [@lxhao61](https://github.com/lxhao61/integrated-examples).
+This guide focuses on dual-stack transparent proxying. Choose [inbounds](/en/config/inbounds/) and [outbounds](/en/config/outbounds/) for your network, then check the ports, interfaces and subnets.
 
 ::: warning Note
 
@@ -15,7 +15,7 @@ This configuration aims to solve the problem where websites that default to IPv6
 
 The network structure in this article is a Single-Arm Router (Side Router).
 
-The original configuration in this article was successfully tested in an Arch Linux (Kernel: 6.0.10) environment (the original tutorial was based on upstream Xray-core). The logic is the same for other environments.
+The original example used Arch Linux with kernel 6.0.10. Check kernel and firewall support on other systems.
 
 Note that you need to install the corresponding programs: `# sudo apt install iptables` (which includes ip6tables) or `# sudo apt install nftables`.
 

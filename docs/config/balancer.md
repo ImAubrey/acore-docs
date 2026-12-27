@@ -136,7 +136,7 @@
 
 > `tolerance`: float number
 
-可以写，取值会被限制在 0～1 之间，但当前的 `leastLoad` 实现不使用它（上游用于过滤测速失败比例）。
+取值限制在 0 到 1 之间。当前的 `leastLoad` 接受该参数，但不使用它筛选节点。
 
 > `baselines`: \[string\]
 

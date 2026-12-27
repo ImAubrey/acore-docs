@@ -7,8 +7,8 @@ Acore 支持通过环境变量调整资源路径、配置加载行为，以及�
 - 点号形式：如 `acore.location.asset`
 - 大写下划线形式：如 `ACORE_LOCATION_ASSET`
 
-::: warning 旧的 XRAY_* 变量不再生效
-Acore 只读取 `acore.*` / `ACORE_*` 名字。上游 Xray-core 的 `xray.*` / `XRAY_*`（如 `XRAY_LOCATION_ASSET`、`XRAY_BROWSER_DIALER`）不会被读取，从上游迁移时请改名。
+::: warning 环境变量前缀
+使用 `acore.*` 或 `ACORE_*` 形式，例如 `ACORE_LOCATION_ASSET`。请同时检查服务管理器和容器传入的变量。
 :::
 
 | 变量（点号形式） | 大写下划线形式 | 默认 |
@@ -95,7 +95,7 @@ Windows 上只在上述目录中查找。
 - 名称：`acore.location.tool` 或 `ACORE_LOCATION_TOOL`
 - 默认值：Acore 可执行文件所在目录
 
-用于定位外部工具（如 `xctl`）：先在该目录下查找，找不到时再尝试系统 `PATH`。这是从上游保留的变量，目前 `acore` 自身的命令不调用外部工具。
+查找外部工具（如 `xctl`）时先检查此目录，再尝试系统 `PATH`。当前的 `acore` 命令不调用外部工具。
 
 ## 读写优化开关（readv / splice）
 
@@ -238,12 +238,14 @@ REALITY 服务端会把未通过验证的连接转发给 `target`。这两个变
 
 端口字段（如入站的 `port`）和地址字段（如入站的 `listen`、出站服务器的 `address`）可以写成 `"env:变量名"`，加载配置时读取该环境变量的值，变量名的点号形式和大写下划线形式都可以。细节见 [入站代理](../inbound.md)。
 
-## 上游 Xray-core 26 配置兼容 {:#xray-26-配置兼容}
+<span id="xray-26-配置兼容"></span>
+
+## 转换客户端生成的 JSON {:#client-json}
 
 - 名称：`ACORE_XRAY26_COMPAT`（只有这一种写法）
 - 默认值：未设置（不改写）
 
-设为 `1` 或 `true`（不区分大小写）时，Acore 的 JSON 加载器在解码前先把面向上游 Xray-core 26.x 的配置（v2rayN、v2rayNG 生成的写法）改写成 Acore 能表达的形式：能表达的直接改写，被丢弃或合并的项（如 `sockopt.happyEyeballs`、`burstObservatory`）打印告警，不能表达的（如 `masque`、`xdrive` 传输）直接报错。改写内容见 [从 Xray-core 迁移](/about/migrate.md#xray-26-配置兼容)。
+设为 `1` 或 `true`（不区分大小写）时，兼容加载器在解码前转换 v2rayN、v2rayNG 生成的 JSON。合并或丢弃字段时会输出警告。遇到无法转换的传输（如 `masque` 或 `xdrive`）会报错。
 
 ::: warning 作用范围：命令行加载文件时不生效
 适配器只在 `go-main/main/json/json.go` 注册的 JSON 加载器里调用。按当前代码，实际经过改写的只有把 JSON 以字节流（`io.Reader`）交给 `core.LoadConfig("json", …)` 的入口：
@@ -258,7 +260,7 @@ REALITY 服务端会把未通过验证的连接转发给 `target`。这两个变
 - [Metrics](../metrics.md) 触发的重载与重启、`acore api adi` / `ado` 等读取 JSON 的子命令、加载时模式的订阅；
 - YAML、TOML、protobuf 配置。
 
-命令行加载文件时不生效，这可能是代码缺陷，已另行报告。以 `acore run -c` 读取配置文件来启动内核的客户端因此得不到改写，请按 [从 Xray-core 迁移](/about/migrate.md#xray-26-配置兼容) 手动修改配置。
+使用 `acore run -c` 或 `-confdir` 加载文件时，请按[配置迁移](/about/migrate.md#client-json)手动调整。
 
 另外，即使改写生效，`finalmask` 中的 TCP 分片（`fragment`）与 UDP 噪声（`noise`）也只是被改写成“Freedom 出站 + `sockopt.dialerProxy`”。`dialerProxy` 指向 Freedom 出站时 Acore 直接拨号，不执行该出站的转发流程（见 [SockoptObject](../transport.md#sockoptobject) 的 `dialerProxy`），所以这些 `fragment` / `noises` 不会生效。
 :::

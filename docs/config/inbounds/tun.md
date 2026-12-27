@@ -125,7 +125,7 @@ macOS 上，`0.0.0.0/0`、`::/0` 不会替换系统默认路由，而是拆成 8
 
 ## 外部传入 TUN fd
 
-在 Linux、Android、macOS/iOS 上，可以由外部程序（例如 Android 的 VpnService、iOS 的 NetworkExtension、Linux 上预先创建好 TUN 的守护进程）打开 TUN 设备，再把文件描述符交给 Acore。启动 Acore 前设置环境变量 `acore.tun.fd`（等价写法 `ACORE_TUN_FD`）为该 fd 的编号即可（见 [环境变量](/config/features/env.md#tun-文件描述符)）。旧的 `xray.tun.fd` / `XRAY_TUN_FD` 不会被读取。
+在 Linux、Android、macOS/iOS 上，可以由外部程序（例如 Android 的 VpnService、iOS 的 NetworkExtension、Linux 上预先创建好 TUN 的守护进程）打开 TUN 设备，再把文件描述符交给 Acore。启动 Acore 前设置环境变量 `acore.tun.fd`（等价写法 `ACORE_TUN_FD`）为该 fd 的编号即可（见 [环境变量](/config/features/env.md#tun-文件描述符)）。
 
 - Android：必须通过该环境变量提供 fd，Acore 在 Android 上不会自行创建网卡。fd 由 VpnService 持有，Acore 只关闭自己复制出的描述符。
 - iOS / macOS：设置了该变量时直接使用传入的 utun fd，不再自行创建 utun，也不设置地址与系统路由。

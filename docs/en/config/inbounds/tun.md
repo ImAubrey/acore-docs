@@ -125,7 +125,7 @@ These three fields are meant for Windows (the Wintun adapter type, the adapter D
 
 ## External TUN fd
 
-On Linux, Android, and macOS/iOS, an external program (for example, Android's VpnService, iOS's NetworkExtension, or a daemon on Linux that creates the TUN in advance) can open the TUN device and hand the file descriptor to Acore. Set the environment variable `acore.tun.fd` (equivalently `ACORE_TUN_FD`) to the fd number before starting Acore (see [Environment Variables](/en/config/features/env.md#tun-file-descriptor)). The old `xray.tun.fd` / `XRAY_TUN_FD` are not read.
+On Linux, Android, and macOS/iOS, an external program (for example, Android's VpnService, iOS's NetworkExtension, or a daemon on Linux that creates the TUN in advance) can open the TUN device and hand the file descriptor to Acore. Set the environment variable `acore.tun.fd` (equivalently `ACORE_TUN_FD`) to the fd number before starting Acore (see [Environment Variables](/en/config/features/env.md#tun-file-descriptor)).
 
 - Android: the fd must be provided through this environment variable; Acore does not create the interface itself on Android. The fd is owned by VpnService, and Acore only closes the duplicate descriptor it made.
 - iOS / macOS: when the variable is set, the passed-in utun fd is used directly; Acore does not create a utun itself and does not set addresses or system routes.

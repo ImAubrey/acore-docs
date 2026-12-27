@@ -34,13 +34,13 @@ SNI решает эту проблему, позволяя клиенту отп
 
 ## Идея
 
-![Схема работы Acore Fallbacks](./fallbacks-with-sni-resources/xray-fallbacks.svg)
+![Схема работы Acore Fallbacks](./fallbacks-with-sni-resources/acore-fallbacks.svg)
 
 После получения трафика на порт 443 Acore расшифровывает TLS и перенаправляет трафик с длиной первого пакета менее 18 байт, неверной версией протокола или ошибкой аутентификации на адрес, указанный в `dest`, на основе совпадения `name`, `path` или `alpn`. При этом `name` сопоставляется с SNI из TLS-рукопожатия (если точно совпадающего `name` нет, берётся самое длинное `name`, содержащееся в SNI; если не подходит ни одно, используется fallback без `name`), `alpn` — с результатом согласования TLS ALPN, а `path` — с путём HTTP-запроса в первом пакете.
 
 ## Добавление DNS-записей
 
-![DNS-записи](./fallbacks-with-sni-resources/xray-dns-records.webp)
+![DNS-записи](./fallbacks-with-sni-resources/acore-dns-records.webp)
 
 Измените домен и IP-адрес в соответствии с вашей ситуацией.
 

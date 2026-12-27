@@ -2,7 +2,7 @@
 
 The observatory component periodically probes the connectivity and latency of outbounds in the background (HTTP requests or TCP connects). Its results are used by [load balancers](/en/config/balancer.md), [Metrics](/en/config/metrics.md), the dashboard and the gRPC `ObservatoryService`.
 
-Acore has only one `observatory`. The `burstObservatory` of upstream Xray-core does not exist in Acore: writing it directly in the configuration has no effect, and all load balancing strategies, including `leastLoad`, read the results of this single `observatory`.
+Balancing strategies such as `leastPing` and `leastLoad` share the results from the top-level `observatory`. Merge any legacy `burstObservatory` settings into it.
 
 ## ObservatoryObject
 
@@ -66,16 +66,16 @@ The results can be read through Metrics `GET /nodes`, the `observatory` variable
 When an outbound subscription with observatory integration enabled is configured but there is no top-level `observatory`, Acore creates one with the default values automatically and logs a warning.
 :::
 
-## Migrating from Upstream Configurations
+## Migrating probe settings
 
-An upstream `burstObservatory` can be rewritten as `observatory` using the following mapping:
+An existing `burstObservatory` can be rewritten as `observatory` using the following mapping:
 
-| Upstream `burstObservatory` | Acore `observatory` |
+| Legacy `burstObservatory` | Acore `observatory` |
 | --- | --- |
 | `subjectSelector` | `subjectSelector` (merged with the existing selectors) |
 | `pingConfig.destination` | `testUrl` (or the alias `probeURL`) |
 | `pingConfig.interval` | `interval` (or the alias `probeInterval`) |
 | `pingConfig.connectivity`, `timeout`, `sampling`, `httpMethod` | No equivalent; the timeout is fixed at 5 seconds, the sample count at 10, and HTTP mode always uses `GET` |
-| Upstream `observatory.enableConcurrency` | No equivalent; Acore always probes concurrently |
+| Legacy `observatory.enableConcurrency` | No equivalent; Acore always probes concurrently |
 
-With the environment variable `ACORE_XRAY26_COMPAT=1` set, the JSON loader performs this rewrite automatically before decoding: it merges `burstObservatory.subjectSelector` into `observatory.subjectSelector`, writes `pingConfig.destination` and `pingConfig.interval` into `probeURL` and `probeInterval` when those are not set, removes `enableConcurrency`, and logs a warning. In the current code, this only applies at embedded entry points that hand the JSON to the core as a byte stream; loading files with `acore run -c` / `-confdir` does not rewrite them (this may be a bug in the code and has been reported separately), so in that case change the configuration by hand according to the table above. For the list of entry points, see [Environment Variables](/en/config/features/env.md#xray-26-config-compatibility).
+The embedded loader can merge probe settings. When using `acore run -c`, apply the table above manually. See [configuration migration](/en/about/migrate.md#client-json).

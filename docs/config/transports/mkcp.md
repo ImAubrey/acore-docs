@@ -131,7 +131,7 @@ mKCP 走 UDP，请确定主机上的防火墙放行了对应的 UDP 端口。
 配合伪装类型 `"dns"` 使用，可随便填一个域名，默认值为 `"www.baidu.com"`。
 
 ::: tip
-Acore 的 mKCP 没有上游 Xray-core 新版的 `finalmask`。设置环境变量 `ACORE_XRAY26_COMPAT=1` 时，出站里 Xray 26 风格的 `finalmask.udp` `mkcp-legacy` 项会被改写为这里的 `header` 或 `seed`（`network` 须写作 `kcp`，写别名 `mkcp` 时报错）。按当前代码，这只在把 JSON 以字节流交给内核的入口（嵌入调用、移动端绑定和运行时订阅刷新）生效，`acore run -c` / `-confdir` 加载文件时不改写，见 [环境变量](/config/features/env.md#xray-26-配置兼容)。
+将 `finalmask.udp` 中的 `mkcp-legacy` 设置改写为 `header` 或 `seed`。使用[嵌入式 JSON 转换](/about/migrate.md#client-json)时，`network` 必须写 `kcp`，别名 `mkcp` 会导致转换失败。
 :::
 
 ## 鸣谢

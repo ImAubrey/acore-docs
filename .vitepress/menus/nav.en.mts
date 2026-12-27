@@ -30,7 +30,7 @@ export const nav: DefaultTheme.Config["nav"] = [
     text: "About",
     items: [
       { text: "About Acore", link: "/en/about/acore.md" },
-      { text: "Migrating from Xray-core", link: "/en/about/migrate.md" },
+      { text: "Migrate a configuration", link: "/en/about/migrate.md" },
       { text: "Releases", link: "/en/about/news.md" },
       {
         text: "Issues",

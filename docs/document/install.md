@@ -3,7 +3,7 @@
 使用发行方提供的预编译包或 Docker 镜像。已取得本地内核源码的读者也可以自行编译。
 
 ::: warning
-Acore 没有官方的一键安装脚本，也没有发布到 apt、Homebrew、AUR、Scoop 等包管理器。网上面向 Xray 的安装脚本、软件包和 Docker 镜像安装的是上游 Xray-core，不是 Acore。
+请使用发行方提供的安装包或镜像。安装完成后执行 `acore version`，核对程序名与版本。
 :::
 
 ## 平台支持
@@ -265,7 +265,7 @@ CGO_ENABLED=0 go build -o acore -trimpath -buildvcs=false -ldflags="-s -w -build
 
 ## 图形化客户端
 
-Acore 没有官方的图形化客户端。Acore 服务端的 VLESS、VMess、Trojan、Shadowsocks（包括 REALITY、XTLS Vision、XHTTP、WebSocket、gRPC 等标准传输）与上游 Xray-core 线协议兼容，可以用基于 Xray-core 的常见客户端连接，例如 [v2rayN](https://github.com/2dust/v2rayN)、[v2rayNG](https://github.com/2dust/v2rayNG)。
+选择客户端时，核对双方的协议、传输方式和安全设置。例如 [v2rayN](https://github.com/2dust/v2rayN) 和 [v2rayNG](https://github.com/2dust/v2rayNG) 可连接使用兼容配置的 Acore 服务端。
 
 AXPath 等 Acore 独有的特性需要客户端和服务端都运行 Acore。
 

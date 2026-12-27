@@ -4,7 +4,7 @@ VLESS is a stateless lightweight transport protocol. It consists of inbound and 
 
 Unlike [VMess](/en/config/outbounds/vmess.md), VLESS does not depend on system time. The authentication method is also UUID.
 
-Acore's VLESS (including XTLS Vision, REALITY, VLESS Encryption, and the standard transports) is wire-compatible with upstream Xray-core and interoperates with servers and clients built on the upstream implementation.
+Check the user ID, `flow`, encryption and transport settings against the [VLESS inbound](../inbounds/vless.md) on the server.
 
 ## OutboundConfigurationObject
 
@@ -40,7 +40,7 @@ A custom string and its mapped UUID are equivalent. This means you can identify 
 - Write `"id": "我爱🍉老师1314"`,
 - Or write `"id": "5783a3e7-e373-51cd-8642-c83782b807c5"` (This UUID is the UUID mapping of `我爱🍉老师1314`)
 
-The mapping standard is described in [VLESS UUID Mapping Standard: Mapping Custom Strings to UUIDv5](https://github.com/XTLS/Xray-core/issues/158) (upstream discussion).
+Acore maps a custom string to a UUIDv5. Use the same string on both ends or supply its corresponding UUID.
 
 You can use the command `acore uuid -i "custom string"` to generate the UUID mapped from a custom string, or use the command `acore uuid` to generate a random UUID.
 
@@ -48,7 +48,7 @@ The 7th and 8th bytes of the UUID are ignored by the server and used as the data
 
 > `encryption`: "none" | string
 
-[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067) (upstream discussion) settings. Cannot be left empty; to disable, explicitly set to `"none"`, otherwise startup fails.
+`encryption` is required. Set it to `"none"` to disable VLESS encryption. An empty value prevents startup.
 
 It is recommended for most users to use `acore vlessenc` to automatically generate this field to ensure no errors in writing. The detailed configuration below is recommended only for advanced users.
 

@@ -8,26 +8,19 @@ Acore is a network proxy core: it accepts connections on inbounds, processes the
 - Send documentation feedback to the [documentation issue tracker](https://github.com/ImAubrey/acore-docs/issues).
 - Contributing: see [Contributing and Feedback](/en/about/sponsor.md)
 
-## Relationship with upstream Xray-core
+## Versions and compatibility
 
-- **Base**: Acore is derived from [XTLS/Xray-core](https://github.com/XTLS/Xray-core) v25.12.8, or more precisely from the later upstream main commit `a54e1f2` (2025-12-31, 19 upstream commits after v25.12.8). The compatibility version in the code is still 25.12.8 (`Version_x/y/z` in `go-main/core/core.go`; the REALITY handshake sends these three bytes). For an item-by-item list of differences from this base, see `docs/reference/UPSTREAM_DIFF.md` in the repository.
-- **Upstream license**: files derived from Xray-core keep their original MPL-2.0 terms. See the third-party notices supplied with the source for dependency licenses.
-- **Project ownership**: Acore is an independent derivative of Xray-core. Report core issues through your software distribution channel.
-- **Interoperability**: VLESS, VMess, Trojan, Shadowsocks, and the standard transports such as REALITY, XTLS Vision, XHTTP, WebSocket and gRPC are wire-compatible with upstream Xray-core, so Acore can interconnect with upstream Xray-core and with clients built on it (v2rayN, v2rayNG and others). Acore-only features such as AXPath require Acore on both ends.
-- **Version numbers**: Acore versions are release dates such as `2026.11.29`; the release tag is `v2026.11.29` and the release name is "Acore v2026.11.29". Starting with v2026.11.29, `acore version` also prints the date version; earlier releases, and binaries built from older source that does not contain that change, print the compatibility version `25.12.8`. The version shown by `acore version` is what [`version.min` / `version.max`](/en/config/version.md) in the configuration are compared against. Do not describe Acore with Xray version numbers.
-- **This documentation**: this site is adapted from the Xray documentation by the Project X community (CC-BY-SA 4.0) and has been corrected against the Acore code.
+Match the protocol, security and transport settings on both ends. Clients that support those settings can connect over VLESS, VMess, Trojan or Shadowsocks. AXPath requires Acore on both ends.
 
-For the concrete steps to move from upstream, see [Migrating from Xray-core](/en/about/migrate.md).
+Run `acore version` to check the installed version. Since v2026.11.29, release numbers use the release date. [Version limits](/en/config/version.md) use this number. The REALITY handshake carries a separate compatibility version, `25.12.8`. For existing deployments, see [Migrate a configuration](/en/about/migrate.md).
 
-## Main differences
-
-The main changes relative to upstream Xray-core are listed below. For full field descriptions, see the individual configuration pages and `docs/reference/CONFIG_JSON.md` and `docs/reference/UPSTREAM_DIFF.md` in the repository.
+## Main features
 
 ### Routing
 
 See [Routing](/en/config/routing.md) and [Balancers](/en/config/balancer.md).
 
-- **Unified `destination`**: a rule points to an outbound or a balancer through a single `destination` field, written either as a string or as `{ "tag": ..., "vlessRoute": ... }`. The upstream `outboundTag` / `balancerTag` still work and are merged into `destination` internally; if any two of the three are set to different values, the configuration is rejected.
+- **Routing destinations**. Set `destination` to an outbound or balancer. You can [select a source IP per rule](/en/config/routing.md#route-source-mode). Legacy `outboundTag` and `balancerTag` values must agree with `destination`.
 - **Rule chains**: when a rule matches, its `ruleTag` is recorded on the traffic; a rule without a destination only adds the tag and matching continues with the next rule. `requireRuleTag` matches only traffic that carries the given tag (`!tag` excludes it); when a `ruleTag` starts with `+`, the matched traffic is marked and every later rule without `requireRuleTag` skips it. A rule without a destination must set `ruleTag`.
 - **`vlessRoute` fast destinations**: besides the port-list form, `vlessRoute` can be an array such as `["53:direct", "443,1000-2000:proxy"]`, which selects the outbound directly from the value of bytes 7 and 8 of the VLESS UUID; if nothing matches, matching continues down the rule chain. This form cannot be combined with `destination` / `outboundTag` / `balancerTag`.
 - **Shared namespace**: outbounds and balancers share one tag namespace; duplicate tags are rejected at startup.
@@ -52,7 +45,7 @@ See [Inbounds](/en/config/inbound.md).
 - **`is-dns-inbound`**: client UDP flows of a dedicated DNS inbound are not tracked as connections, so they do not appear in the connection list, access history or flowExport. Available since v2026.11.29.
 - **`udpIdleTimeout`**: an inbound can set the idle limit of its client UDP sessions, and the DNS outbound has its own limit (5 seconds by default); whichever is reached first ends the session. (Added after v2026.11.29.)
 - **VLESS `plainVision`**: a VLESS inbound fed by a trusted internal link can accept XTLS Vision on RAW plaintext connections, for the landing service behind a relay that terminates VLESS Encryption with the transparent shim. (Added after v2026.11.29.)
-- **[TUN inbound](/en/config/inbounds/tun.md)**: ported from `proxy/tun`, which upstream Xray-core added after the point Acore was derived from (upstream commit `0f127f9`). It creates or takes over a layer-3 virtual interface on Linux, macOS, Android and iOS, and through `acore.tun.fd` (`ACORE_TUN_FD`) can take over a TUN file descriptor handed over by Android VpnService or an iOS / macOS Network Extension, or a TUN device opened in advance on Linux. Available since v2026.11.21-mux.1.
+- **[TUN inbound](/en/config/inbounds/tun.md)** creates or takes over a layer 3 interface on Linux, macOS, Android and iOS. Pass an open file descriptor with `acore.tun.fd` (`ACORE_TUN_FD`). Available since v2026.11.21-mux.1.
 
 ### Transports
 
@@ -75,11 +68,11 @@ See [Inbounds](/en/config/inbound.md).
 
 - JSON/JSONC/YAML/TOML are supported, and multiple `-c` and `-confdir` are merged according to fixed rules; JSON and YAML fragments cannot be mixed in one `-confdir`.
 - [`subscription`](/en/config/subscription.md): fetches outbounds from external sources when the configuration is loaded, or subscribes to data files such as `geoip.dat` / `geosite.dat` / `ja4.db`.
-- There is only one [`observatory`](/en/config/observatory.md), which strategies such as `leastLoad` also use; the separate upstream `burstObservatory` does not exist.
+- Configure probe endpoints and intervals in [Observatory](/en/config/observatory.md). Both `leastLoad` and `leastPing` use the results.
 - [`packetTTL`](/en/config/packetttl.md): the TTL / Hop Limit policy (`system`, `copy`, `fixed`) for packets sent by the Freedom (`direct`) outbound.
 - [`ebpfTproxy`](/en/config/ebpftproxy.md): an eBPF TC fast path on Linux that sits in front of the nftables TPROXY rules. The design is described in `docs/design/EBPF_TPROXY.md`.
 - Environment variables use the `acore.*` / `ACORE_*` prefix; see [Environment Variables](/en/config/features/env.md).
-- With `ACORE_XRAY26_COMPAT=1`, the JSON loader first rewrites Xray 26-style JSON generated by v2rayN / v2rayNG into a form Acore can express. In the current code this only applies at entry points that hand the JSON to the core as a byte stream (embedded calls to `core.StartInstance("json", …)`, the mobile binding `go-main/mobile` since v2026.11.21-mux.1, and runtime subscription refreshes). Loading files with `acore run -c` / `-confdir` does not rewrite them; this may be a bug in the code and has been reported separately. See [Migrating from Xray-core](/en/about/migrate.md#xray-26-configuration-compatibility).
+- Embedded clients can convert JSON generated by v2rayN and v2rayNG. For `acore run -c` or `-confdir`, follow the [migration guide](/en/about/migrate.md) to update files manually.
 
 ## Repository layout
 
@@ -117,3 +110,9 @@ Design documents under `docs/design/` in the repository (dates and status of eac
 | `docs/design/TRANSPARENT_SHIM.md` | Transparent shim: terminating VLESS Encryption on a relay (library) |
 | `docs/design/USER_ROUTING.md` | Inbound user routing (`userTag`) |
 | `docs/design/NON_TLS_THREAT_INTEGRATION.md` | Assessment of non-TLS threat detection integration (not implemented) |
+
+## Licenses and credits {:#credits}
+
+Parts of Acore derive from [XTLS/Xray-core](https://github.com/XTLS/Xray-core) (base commit `a54e1f2`). Those files retain their [MPL-2.0](https://www.mozilla.org/MPL/2.0/) license. See the distribution for third-party notices.
+
+Acore contributors adapted the [Xray documentation](https://github.com/XTLS/Xray-docs-next) by the Project X community, revising the guides and configuration reference for Acore. The documentation remains under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). © 2020–present Project X community and Acore contributors.

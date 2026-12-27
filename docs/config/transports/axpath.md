@@ -1,6 +1,6 @@
 # AXPath
 
-> AXPath 是 Acore 独有的多路径层，两端都必须是 Acore，与上游 Xray-core 不互通。当前线协议为 HELLO v4，协议与资源契约见 [`docs/design/AXPATH_V4_CREDIT.md`](https://github.com/ImAubrey/acore/blob/main/docs/design/AXPATH_V4_CREDIT.md)。本页描述 v4 的行为；旧版（v2）机制只在“协议细节”末尾的历史说明中列出。
+> AXPath 是 Acore 独有的多路径层，两端都必须是 Acore。当前线协议为 HELLO v4，协议与资源契约见 [`docs/design/AXPATH_V4_CREDIT.md`](https://github.com/ImAubrey/acore/blob/main/docs/design/AXPATH_V4_CREDIT.md)。本页描述 v4 的行为；旧版（v2）机制只在“协议细节”末尾的历史说明中列出。
 
 AXPath 把一个逻辑连接承载在多条并行的 TCP 子连接（subflow）上。发送端在用户态把字节流切分为不超过 `chunkSize` 的数据段（segment），用连接级 Data Sequence Number（DSN，字节偏移）标记，按估计的到达时间把每个数据段交给最合适的子流；接收端按 DSN 重排并拼接回连续的字节流。
 

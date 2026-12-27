@@ -1,12 +1,6 @@
 # Fallback
 
-> **Fallback effectively prevents active probing and lets common ports be shared among multiple services.**
-
-Fallback provides Acore's VLESS and Trojan inbounds with strong resistance against active probing, using a first-packet fallback mechanism: when a request is not a valid request of this protocol, the connection is handed over unchanged to another service, so from the outside this port simply looks like that service. The mechanism comes from upstream Xray-core, and Acore keeps the same configuration syntax.
-
-Fallback can also split different types of traffic by SNI, ALPN and `path`, allowing a single port to be shared by multiple services.
-
-Currently, you can use the fallback feature by configuring `fallbacks` when using VLESS or Trojan protocols, allowing for very rich configuration combinations.
+VLESS and Trojan inbounds use `fallbacks` to pass matching connections to other services. Acore and a website can share a port, with SNI, ALPN or the request path determining where to forward a connection.
 
 ## Fallbacks Configuration
 

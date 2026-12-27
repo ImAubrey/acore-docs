@@ -242,6 +242,6 @@ systemctl start wg-quick@wg0
 
 ## 感谢
 
-上游 [XTLS/Xray-core](https://github.com/XTLS/Xray-core); [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core); [WireGuard](https://www.wireguard.com/); [@p3terx](https://p3terx.com/); @w; @Hiram; @Luminous; @Ln; @JackChou;
+[项目来源与许可](/about/acore.md#credits)、[v2fly/v2ray-core](https://github.com/v2fly/v2ray-core); [WireGuard](https://www.wireguard.com/); [@p3terx](https://p3terx.com/); @w; @Hiram; @Luminous; @Ln; @JackChou;
 
 <!--剩下几位大佬我实在找不到他们的地址或Github空间，请大家帮忙找吧-->

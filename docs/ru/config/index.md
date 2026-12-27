@@ -43,7 +43,7 @@ Acore поддерживает следующие форматы конфигу�
 ::: warning
 Верхнеуровневый `transport` (глобальные настройки транспорта) удалён: если он указан, загрузка завершится ошибкой. Используйте `inbounds[].streamSettings` / `outbounds[].streamSettings` (см. [Способы передачи](/ru/config/transport.md)).
 
-Верхнеуровневого `burstObservatory` из upstream Xray-core в Acore нет — он объединён с единственным [`observatory`](/ru/config/observatory.md).
+Настройте проверки в [`observatory`](/ru/config/observatory.md). Отдельное поле `burstObservatory` игнорируется.
 :::
 
 ::: warning

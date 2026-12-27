@@ -103,7 +103,7 @@
 - `yaml` / `yml`：YAML（先转换为 JSON 再解析）
 - `share` / `sharelink` / `sharelinks` / `base64` / `b64` / `acore`：标准 share 订阅（见下文）
 
-无法识别的取值会报错。旧写法 `xray` 已不再接受，请改用 `share`（或 `acore`）。
+无法识别的取值会报错。分享链接使用 `share` 或 `acore`。
 
 ::: warning
 订阅目前不支持 TOML。即使文件扩展名为 `.toml`，`format=auto` 也无法正确解析。

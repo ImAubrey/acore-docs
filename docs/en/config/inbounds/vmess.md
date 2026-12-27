@@ -51,7 +51,7 @@ A custom string and its mapped UUID are equivalent. This means you can identify 
 - Or write `"id": "5783a3e7-e373-51cd-8642-c83782b807c5"` (This UUID is the UUID mapping of `我爱🍉老师1314`)
 :::
 
-The mapping standard is described in [VLESS UUID Mapping Standard: Mapping Custom Strings to UUIDv5](https://github.com/XTLS/Xray-core/issues/158) (upstream discussion).
+Acore maps a custom string to a UUIDv5. Use the same string on both ends or supply its corresponding UUID.
 
 You can use the command `acore uuid -i "custom string"` to generate the UUID mapped from a custom string.
 You can also use the command `acore uuid` to generate a random UUID.

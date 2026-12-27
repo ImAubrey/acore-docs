@@ -159,12 +159,12 @@ UDP noise, 用于在发出UDP连接前发出一些随机数据作为“噪声”
 
 `"applyTo"`: 可选，决定该噪声包对哪些 IP 类型生效：`"ip"`（默认，含 IPv4/IPv6，也可写 `"all"`）、`"ipv4"`、`"ipv6"`。
 
-::: tip 来自上游 Xray 26 的 finalmask
-上游 Xray-core 26 在 `streamSettings.finalmask` 中为任意出站配置 TCP 分片与 UDP 噪声，Acore 没有该字段。Acore 的 `fragment` / `noises` 只作用于由这个 Freedom 出站自己转发的连接（路由直接把流量交给它时）。
+::: tip 分片与噪声的作用范围
+`fragment` 和 `noises` 仅处理路由直接交给该 Freedom 出站的连接。Acore 会忽略 `streamSettings.finalmask`。
 
 其他出站通过 `sockopt.dialerProxy` 指向 Freedom 出站时，Acore 只采用该 Freedom 出站的 `sockopt`、`sendThrough`、`targetStrategy`、`domainStrategy` 与 `redirect`，然后直接拨号，不执行 Freedom 的转发流程，所以 `fragment`、`noises`、`proxyProtocol` 都**不会生效**（见 [SockoptObject](/config/transport.md#sockoptobject) 的 `dialerProxy`）。
 
-设置环境变量 `ACORE_XRAY26_COMPAT=1` 后，适配器会把 finalmask 的分片与噪声改写成 tag 为 `acore-fragment`、`acore-fragment-2`…… 的 Freedom 出站，再让原出站的 `dialerProxy` 指向它。由于上一段的原因，这样改写后同样没有分片和噪声效果。另外，该改写只在把 JSON 以字节流交给内核的入口（嵌入调用、移动端绑定和运行时订阅刷新）生效，`acore run -c` 读取配置文件时不改写。见 [环境变量](/config/features/env.md#xray-26-配置兼容)。
+[JSON 兼容转换](/about/migrate.md#client-json)会将相关设置写入单独的 Freedom 出站。如果其他出站只通过 `dialerProxy` 引用它，分片与噪声不会生效。
 :::
 
 > `proxyProtocol`: number

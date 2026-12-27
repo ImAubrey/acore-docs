@@ -65,7 +65,7 @@ The masking formats of the three levels are:
 | `half` | `1.2.*.*` | `1234:5678::/32` |
 | `full` | `[Masked IPv4]` | `Masked IPv6` |
 
-Only these three values are supported. The custom prefix-length syntax from the upstream documentation (such as `/16+/32`) is not supported by Acore; writing it is the same as not masking at all.
+Only the three values above are supported. A custom prefix length such as `/16+/32` leaves addresses unmasked.
 
 ## Runtime Adjustments
 

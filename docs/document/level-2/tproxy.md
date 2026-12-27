@@ -2,13 +2,13 @@
 
 本配置基于[TProxy 透明代理的新 V2Ray 白话文教程](https://guide.v2fly.org/app/tproxy.html)，使用 VLESS + XTLS Vision（TLS）方案，并将旧教程中默认出站代理的分流方式改为默认出站直连，使用者请按照实际情况进行修改。
 
-本文的原始配置在 Raspberry Pi 2B、Ubuntu 20.04 环境下测试成功（原教程基于上游 Xray-core），如在其它环境中使用请自行调整配置。
+本文沿用 Raspberry Pi 2B 和 Ubuntu 20.04 的示例环境。其他设备请按实际情况调整。
 
 ## 开始之前
 
 请检查您的设备是否有可用的网络连接，且服务端已经配置成功，客户端已经安装完毕。
 
-需注意的是，目前很多透明代理教程都会将 Linux 系统的 IP 转发打开，但这样会导致 Splice 性能下降。详情请参考上游讨论[大案牍术破案纪实第三篇--我们是如何破解 Splice 性能下降甚至低于 Direct 之谜的](https://github.com/XTLS/Xray-core/discussions/59)。
+启用 Linux 的 IP 转发前，请确认当前拓扑是否需要转发。转发设置可能影响 `Splice` 的性能。
 
 这里我想要补充的是，很多透明代理教程会使用 Netfilter 进行分流，使直连流量直接发出而不经过 Acore，这时必须开启 IP 转发；也有的教程，如本文，会将所有流量导入 Acore 之中，由 Acore 的路由模块进行分流，这时无需开启 IP 转发。
 

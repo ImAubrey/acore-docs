@@ -2,13 +2,13 @@
 
 This configuration is based on the [New V2Ray Plain Guide for Transparent Proxy (TProxy)](https://guide.v2fly.org/app/tproxy.html) and uses the VLESS + XTLS Vision (TLS) scheme. Unlike the old tutorial which defaulted to proxying outbound traffic, this configuration defaults to direct connection for outbound traffic. Users should adjust this according to their actual needs.
 
-The original configuration in this article was successfully tested on Raspberry Pi 2B and Ubuntu 20.04 (the original tutorial was based on upstream Xray-core). If you are using a different environment, please adjust the configuration accordingly.
+The example uses a Raspberry Pi 2B with Ubuntu 20.04. Adjust the settings for your system.
 
 ## Before You Start
 
 Please check that your device has an active network connection, the server-side is successfully configured, and the client is installed.
 
-It is worth noting that many transparent proxy tutorials instruct you to enable IP Forwarding on Linux. However, doing so can degrade `Splice` performance. For details, please refer to the upstream discussion [Detective Story Part 3: How we solved the mystery of Splice performance dropping even below Direct](https://github.com/XTLS/Xray-core/discussions/59).
+Check whether the network topology requires Linux IP forwarding. Enabling it can affect `Splice` performance.
 
 I would like to add that many transparent proxy tutorials use Netfilter for traffic splitting (routing), allowing direct traffic to go out without passing through Acore. In that case, IP Forwarding must be enabled. However, some tutorials, like this one, direct _all_ traffic into Acore, and the routing module within Acore handles the splitting. In this scenario, IP Forwarding does **not** need to be enabled.
 

@@ -3,7 +3,7 @@
 Use a prebuilt package or Docker image supplied by the distributor. You can also build Acore from a local source checkout you already have.
 
 ::: warning
-Acore has no official one-click installation script and is not published to package managers such as apt, Homebrew, AUR, or Scoop. Installation scripts, packages, and Docker images for Xray found online install upstream Xray-core, not Acore.
+Use the package or image supplied by your distributor. Run `acore version` after installation to verify the executable and release.
 :::
 
 ## Platform Support
@@ -265,7 +265,7 @@ For more build instructions, see [Compiling Acore](/en/development/intro/compile
 
 ## Graphical Clients
 
-Acore has no official graphical client. The VLESS, VMess, Trojan, and Shadowsocks protocols of an Acore server (including standard transports and features such as REALITY, XTLS Vision, XHTTP, WebSocket, and gRPC) are wire-compatible with upstream Xray-core, so you can connect with common Xray-core-based clients such as [v2rayN](https://github.com/2dust/v2rayN) and [v2rayNG](https://github.com/2dust/v2rayNG).
+Match the protocol, transport and security settings on both ends. Clients such as [v2rayN](https://github.com/2dust/v2rayN) and [v2rayNG](https://github.com/2dust/v2rayNG) can connect to a compatible Acore server.
 
 Acore-specific features such as AXPath require both the client and the server to run Acore.
 

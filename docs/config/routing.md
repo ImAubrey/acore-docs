@@ -140,7 +140,7 @@ Acore 的路由模块按规则把每条入站连接交给指定的出站或负�
 
 规则至少要包含一个匹配条件（`requireRuleTag` 也算；使用 `vlessRoute` 快速目标数组的规则除外），只有 `destination` / `ruleTag` / `reLookup` 而没有任何条件的规则会使配置加载失败。需要兜底规则时，可写 `"network": "tcp,udp"` 等明显匹配全部流量的条件。
 
-上游配置中的 `"type": "field"` 不是 Acore 的字段，写了会被忽略，可以省略。
+旧配置中的 `"type": "field"` 会被忽略，可以省略。
 
 > `domain`: \[string\]
 

@@ -1,6 +1,6 @@
 # AXPath
 
-> AXPath is a multipath layer unique to Acore. Both ends must run Acore; it does not interoperate with upstream Xray-core. The current wire protocol is HELLO v4; see [`docs/design/AXPATH_V4_CREDIT.md`](https://github.com/ImAubrey/acore/blob/main/docs/design/AXPATH_V4_CREDIT.md) for the protocol and resource contract. This page describes v4 behavior; mechanisms of the old version (v2) are only listed in the historical note at the end of "Protocol Details".
+> AXPath is a multipath layer unique to Acore. Both ends must run Acore. The current wire protocol is HELLO v4; see [`docs/design/AXPATH_V4_CREDIT.md`](https://github.com/ImAubrey/acore/blob/main/docs/design/AXPATH_V4_CREDIT.md) for the protocol and resource contract. This page describes v4 behavior; mechanisms of the old version (v2) are only listed in the historical note at the end of "Protocol Details".
 
 AXPath carries one logical connection over multiple parallel TCP subconnections (subflows). The sender splits the byte stream in user space into segments of at most `chunkSize`, labels them with a connection-level Data Sequence Number (DSN, a byte offset), and hands each segment to the most suitable subflow based on its estimated arrival time; the receiver reorders by DSN and reassembles a continuous byte stream.
 

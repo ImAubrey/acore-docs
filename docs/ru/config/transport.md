@@ -61,7 +61,7 @@
 При использовании `grpc`, `ws`, `httpupgrade` в журнале запуска выводится предупреждение об устаревании с рекомендацией перейти на XHTTP; эти транспорты по-прежнему работают.
 
 ::: warning Удалённые транспорты
-Транспорты `h2`, `h3`, `http` (транспорт HTTP/2) и `quic` удалены: их указание в `network` приводит к ошибке конфигурации, используйте [XHTTP](./transports/xhttp.md) (stream-one, H2/H3). Транспортов `masque`, `xdrive` и других, добавленных в более новых версиях вышестоящего проекта, в Acore нет — для них выводится ошибка `unknown transport protocol`.
+Для старых конфигураций `h2`, `h3`, `http` и `quic` перейдите на [XHTTP](./transports/xhttp.md) в режиме `stream-one`. Значения `masque` и `xdrive` для `network` вызывают ошибку `unknown transport protocol`.
 :::
 
 > `security`: "none" | "tls" | "reality"
@@ -84,7 +84,7 @@
 
 > `realitySettings`: [RealityObject](#realityobject)
 
-Конфигурация REALITY. REALITY предложен вышестоящим проектом XTLS; он обеспечивает более высокий уровень безопасности, чем TLS, и настраивается похожим образом.
+Установите `security` в `"reality"` на клиенте и сервере. Параметры каждой стороны описаны ниже.
 
 ::: tip
 Снаружи трафик REALITY выглядит так же, как при обычном просмотре веб-страниц. Включение REALITY и настройка подходящего режима управления потоком XTLS Vision может повысить производительность в несколько раз или даже в десятки раз.
@@ -100,7 +100,7 @@
 
 > `xhttpSettings`: [XHTTP](./transports/xhttp.md)
 
-Конфигурация XHTTP для текущего соединения, действительна только если это соединение использует XHTTP. `splithttpSettings` — её псевдоним. Предпосылки см. в обсуждении вышестоящего проекта [XHTTP: Beyond REALITY](https://github.com/XTLS/Xray-core/discussions/4113).
+Настройки соединения для [XHTTP](./transports/xhttp.md). Допустимо также имя `splithttpSettings`.
 
 > `kcpSettings`: [KcpObject](./transports/mkcp.md)
 
@@ -132,8 +132,8 @@
 
 Низкоуровневые параметры сокета соединения, а также настройки прозрачного проксирования, цепочек прокси (`dialerProxy`) и т. п.
 
-::: tip Поля вышестоящего проекта, которых нет в Acore
-Полей `streamSettings.finalmask`, `sockopt.happyEyeballs` и некоторых других из вышестоящего Xray-core в Acore нет (транспорт Hysteria тоже не читает `finalmask`). Загрузчик молча игнорирует их как неизвестные поля: ошибки нет, но и эффекта тоже. Обфускация и параметры QUIC для Hysteria задаются в [hysteriaSettings](./transports/hysteria.md); параллельное подключение для исходящих подключений см. в `tcpConcurrent` в [OutboundObject](./outbound.md#outboundobject). О конфигурациях, сгенерированных v2rayN / v2rayNG, см. [Переход с Xray-core](/ru/about/migrate.md).
+::: tip Перенос настроек транспорта
+Acore игнорирует `streamSettings.finalmask` и `sockopt.happyEyeballs`. Укажите обфускацию Hysteria и параметры QUIC в [`hysteriaSettings`](./transports/hysteria.md). Для параллельного набора используйте `tcpConcurrent` в [исходящем подключении](./outbound.md).
 :::
 
 ### TLSObject
@@ -184,7 +184,7 @@
 
 > `verifyPeerCertByName`: string
 
-Запись `verifyPeerCertInNames` через запятую (используется в конфигурациях вышестоящего Xray-core 26 и в параметре `vcn` ссылок v2rayNG); перечисленные имена добавляются к `verifyPeerCertInNames`.
+Принимает имена сертификатов через запятую, как в параметре `vcn` ссылок v2rayNG. Acore добавляет их к `verifyPeerCertInNames`.
 
 Старое поле `serverNameToVerify` удалено и приводит к ошибке; используйте `verifyPeerCertInNames`.
 
@@ -295,8 +295,7 @@
 Список сертификатов, каждый элемент которого представляет собой сертификат (рекомендуется fullchain).
 
 ::: tip
-Если вам нужно получить оценку A/A+ в ssllibs или myssl,
-пожалуйста, обратитесь к [этому](https://github.com/XTLS/Xray-core/discussions/56#discussioncomment-215600) (обсуждение вышестоящего проекта).
+Убедитесь, что сервер отправляет всю цепочку промежуточных сертификатов.
 :::
 
 > `curvePreferences`: \[ string \]
@@ -389,7 +388,7 @@ X25519MLKEM768
 ```
 
 ::: tip
-Дополнительную информацию см. в вышестоящем проекте [REALITY](https://github.com/XTLS/REALITY). REALITY в Acore совместим на уровне протокола с вышестоящим Xray-core.
+Описание протокола см. в [REALITY](https://github.com/XTLS/REALITY).
 :::
 
 ::: tip
@@ -454,7 +453,7 @@ REALITY лишь модифицирует TLS, и для реализации н
 
 > `minClientVer` : string
 
-Необязательный параметр, минимально допустимая версия ядра клиента, формат: `x.y.z`. Клиент REALITY сообщает в рукопожатии совместимую версию ядра: клиент Acore сообщает `25.12.8` (базовая версия, от которой произведён Acore), клиент вышестоящего Xray-core — свою собственную версию.
+Минимальная версия клиента в формате `x.y.z`. При рукопожатии REALITY клиент Acore передаёт версию совместимости `25.12.8`. Не указывайте здесь дату выпуска.
 
 > `maxClientVer` : string
 

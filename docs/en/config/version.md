@@ -28,7 +28,7 @@ Both `min` and `max` are optional. Leaving them unset or empty means no restrict
 The comparison uses the core's own version number, which is the version shown on the first line of `acore version`:
 
 - **Releases from v2026.11.29 on**: the release date `YYYY.MM.DD`, for example `2026.11.29`. The date is written in the source (set by the release commit), so a binary you build yourself from the same source shows it too.
-- **v2026.11.25 and earlier releases**, and binaries built from older source that does not contain that change: the upstream baseline version `25.12.8`.
+- **v2026.11.25 and earlier** may report the compatibility version `25.12.8`.
 
 How versions are compared:
 
@@ -37,7 +37,7 @@ How versions are compared:
 
 Because the first segment of a date version (such as `2026`) is far larger than `25`:
 
-- On v2026.11.29 and later, a `min` written as an upstream Xray-core version (such as `"25.8.3"`) is always met, while a `max` written as an upstream version (such as `"25.12.8"`) makes Acore refuse to start. Before upgrading, remove such a `max` or change it to the date format.
+- On v2026.11.29 and later, `"max": "25.12.8"` prevents startup. Check both bounds against the output of `acore version` before upgrading.
 - A date lower bound such as `"min": "2026.11.29"` makes older versions whose version number is `25.12.8` refuse to start, so it can be used to require v2026.11.29 or later.
 
 The compatibility version reported in the REALITY handshake has a separate source: `Version_x`, `Version_y` and `Version_z` in `go-main/core/core.go` are still 25.12.8. From v2026.11.29 on they play no part in this comparison; earlier releases build `25.12.8` directly from these three numbers and compare against it.

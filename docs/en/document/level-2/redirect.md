@@ -241,6 +241,6 @@ The intention of this article is to avoid unnecessary waste of traffic by handin
 
 ## Acknowledgments
 
-Upstream [XTLS/Xray-core](https://github.com/XTLS/Xray-core); [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core); [WireGuard](https://www.wireguard.com/); [@p3terx](https://p3terx.com/); @w; @Hiram; @Luminous; @Ln; @JackChou;
+[Project credits](/en/about/acore.md#credits), [v2fly/v2ray-core](https://github.com/v2fly/v2ray-core); [WireGuard](https://www.wireguard.com/); [@p3terx](https://p3terx.com/); @w; @Hiram; @Luminous; @Ln; @JackChou;
 
 <!--剩下几位大佬我实在找不到他们的地址或Github空间，请大家帮忙找吧-->

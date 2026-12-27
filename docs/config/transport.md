@@ -61,7 +61,7 @@
 使用 `grpc`、`ws`、`httpupgrade` 时，启动日志会打印弃用提示，建议改用 XHTTP；这些传输仍可正常使用。
 
 ::: warning 已移除的传输
-`h2`、`h3`、`http`（HTTP/2 传输）和 `quic` 传输已移除，写在 `network` 中会使配置报错，请改用 [XHTTP](./transports/xhttp.md)（stream-one，H2/H3）。上游较新版本加入的 `masque`、`xdrive` 等传输 Acore 没有，会报 `unknown transport protocol`。
+旧传输 `h2`、`h3`、`http` 和 `quic` 已移除。请改用 [XHTTP](./transports/xhttp.md) 的 `stream-one` 模式。将 `network` 设为 `masque` 或 `xdrive` 会报 `unknown transport protocol`。
 :::
 
 > `security`: "none" | "tls" | "reality"
@@ -84,7 +84,7 @@ TLS 配置。TLS 由 Golang 提供，通常情况下 TLS 协商的结果为使�
 
 > `realitySettings`: [RealityObject](#realityobject)
 
-REALITY 配置。REALITY 由上游 XTLS 项目提出，安全性比 TLS 更高，配置方式也和 TLS 相近。
+使用 REALITY 时，客户端与服务端都需要将 `security` 设为 `"reality"`。下文分别列出两端的参数。
 
 ::: tip
 REALITY 外部看来流量类型和正常上网具有一致性。启用 REALITY 并且配置合适的 XTLS Vision 流控模式，可以达到数倍甚至十几倍的性能提升。
@@ -100,7 +100,7 @@ REALITY 外部看来流量类型和正常上网具有一致性。启用 REALITY 
 
 > `xhttpSettings`: [XHTTP](./transports/xhttp.md)
 
-当前连接的 XHTTP 配置，仅当此连接使用 XHTTP 时有效。`splithttpSettings` 是它的别名。设计背景见上游讨论 [XHTTP: Beyond REALITY](https://github.com/XTLS/Xray-core/discussions/4113)。
+[XHTTP](./transports/xhttp.md) 的连接设置。`splithttpSettings` 是此字段的别名。
 
 > `kcpSettings`: [KcpObject](./transports/mkcp.md)
 
@@ -132,8 +132,8 @@ REALITY 外部看来流量类型和正常上网具有一致性。启用 REALITY 
 
 连接的底层 socket 选项，以及透明代理、链式转发（`dialerProxy`）等相关配置。
 
-::: tip Acore 没有的上游字段
-上游 Xray-core 的 `streamSettings.finalmask`、`sockopt.happyEyeballs` 等字段 Acore 没有（Hysteria 传输也不读取 `finalmask`）。加载器会把它们当作未知字段静默忽略，不报错但不生效。Hysteria 的混淆与 QUIC 参数写在 [hysteriaSettings](./transports/hysteria.md) 中；出站的并发拨号见 [OutboundObject](./outbound.md#outboundobject) 的 `tcpConcurrent`。v2rayN / v2rayNG 生成的配置见 [从 Xray-core 迁移](/about/migrate.md)。
+::: tip 迁移传输设置
+Acore 会忽略 `streamSettings.finalmask` 和 `sockopt.happyEyeballs`。将 Hysteria 的混淆和 QUIC 参数写入 [`hysteriaSettings`](./transports/hysteria.md)。并发拨号使用[出站配置](./outbound.md)中的 `tcpConcurrent`。
 :::
 
 ### TLSObject
@@ -184,7 +184,7 @@ REALITY 外部看来流量类型和正常上网具有一致性。启用 REALITY 
 
 > `verifyPeerCertByName`: string
 
-`verifyPeerCertInNames` 的逗号分隔写法（上游 Xray-core 26 配置与 v2rayNG 分享链接 `vcn` 使用的写法），其中的名称会追加到 `verifyPeerCertInNames`。
+该字段接受以逗号分隔的证书名称列表，常见于 v2rayNG 分享链接中的 `vcn`。这些名称会追加到 `verifyPeerCertInNames`。
 
 旧字段 `serverNameToVerify` 已移除，填写会报错，请改用 `verifyPeerCertInNames`。
 
@@ -297,8 +297,7 @@ CipherSuites 用于配置受支持的密码套件列表，每个套件名称之�
 证书列表，其中每一项表示一个证书（建议 fullchain）。
 
 ::: tip
-如果要在 ssllibs 或者 myssl 获得 A/A+ 等级的评价,
-请参考 [这里](https://github.com/XTLS/Xray-core/discussions/56#discussioncomment-215600)（上游讨论）。
+请检查服务器是否发送了完整的中间证书链。
 :::
 
 > `curvePreferences`: \[ string \]
@@ -391,7 +390,7 @@ X25519MLKEM768
 ```
 
 ::: tip
-更多信息请参考上游 [REALITY 项目](https://github.com/XTLS/REALITY)。Acore 的 REALITY 与上游 Xray-core 线协议兼容。
+协议背景见 [REALITY](https://github.com/XTLS/REALITY)。
 :::
 
 ::: tip
@@ -456,7 +455,7 @@ Acore 另外提供两个进程级环境变量，限制向同一个 target 发起
 
 > `minClientVer` : string
 
-选填，允许的客户端核心最低版本，格式为 `x.y.z`。REALITY 客户端在握手中上报的是核心的兼容版本号：Acore 客户端上报 `25.12.8`（派生基线版本），上游 Xray-core 客户端上报其自身版本。
+允许的最低客户端版本，格式为 `x.y.z`。REALITY 握手使用兼容版本号。Acore 客户端上报 `25.12.8`，请勿在此处填写发布日期。
 
 > `maxClientVer` : string
 

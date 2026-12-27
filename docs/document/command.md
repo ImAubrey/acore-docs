@@ -163,7 +163,7 @@ Acore 按以下顺序确定要加载的配置：
 3. 否则，使用环境变量 `acore.location.config`（`ACORE_LOCATION_CONFIG`）指定目录下的 `config.json`；未设置该变量时为程序所在目录。
 4. 都没有时，从 STDIN 读取（等价于 `-c stdin:`，按 JSON 解析）。
 
-上游的 `xray.location.*` / `XRAY_*` 环境变量名不会被读取。更多环境变量见 [环境变量](/config/features/env.md)。
+资源路径和其他启动选项见[环境变量](/config/features/env.md)。
 :::
 
 ## acore version
@@ -183,7 +183,7 @@ Acore 2026.11.29 (Acore, Penetrates Everything.) <build> (<Go 版本> <os>/<arch
 A unified platform for anti-censorship.
 ```
 
-- 版本号：v2026.11.29 起是发布日期 `YYYY.MM.DD`，即发布 tag（`vYYYY.MM.DD`）中的日期。v2026.11.25 及更早的发布，以及用不含该改动的较早源码自行编译的程序，显示 Acore 派生时的上游 Xray-core 基线版本号 `25.12.8`。配置顶层 [`version`](/config/version.md) 对象的 `min`/`max` 与这里显示的版本号比较。
+- 从 v2026.11.29 起，`acore version` 显示发布日期 `YYYY.MM.DD`。较早的构建可能显示 `25.12.8`。设置 [`version`](/config/version.md) 时以当前程序的输出为准。
 - `<build>` 是编译时嵌入的提交号：Releases 中的包由 `git describe --always --dirty` 生成，自行编译未设置时显示为 `Custom`。
 
 ## acore api

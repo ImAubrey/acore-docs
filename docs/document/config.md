@@ -5,7 +5,7 @@
 为了演示，这里只介绍最简单的配置方式。如需配置更复杂的功能，请参考 [配置文件](/config/) 中的说明。
 
 ::: tip
-上游的配置模板集 [XTLS/Xray-examples](https://github.com/XTLS/Xray-examples) 大部分可以直接参考，但其中部分示例使用了 Acore 已移除的写法（如 `h2`/`http`/`quic` 传输、顶层 `transport`），这些配置在 Acore 中会报错，需要按本站的配置文档调整。
+沿用已有配置时，先按[迁移清单](/about/migrate.md)检查 `network` 和 `streamSettings`。旧的 `h2`、`http` 和 `quic` 传输名称会导致启动失败。
 :::
 
 ::: danger
@@ -97,7 +97,7 @@
 上述配置唯一要更改的地方是你的服务器 IP 和用户 UUID，配置中已注明。上述配置会把除局域网（比如访问路由器）和国内 IP 段（比如访问 bilibili、acfun）以外的所有流量转发至你的服务器。
 
 ::: tip
-路由规则的目标字段在 Acore 中叫 `destination`，可以填出站的 tag，也可以填负载均衡器的 tag。上游 Xray-core 的写法 `outboundTag`、`balancerTag` 仍然可用，三者等价。详见 [路由](/config/routing.md)。
+规则用 [`destination`](/config/routing.md) 指向出站或负载均衡器，两者不能重名。旧字段 `outboundTag` 和 `balancerTag` 仍可使用。同一条规则中多个目标字段的值必须相同。
 :::
 
 配置文件可以带 `//` 注释；除 JSON 外也可以写成 YAML 或 TOML，见 [命令参数](./command.md)。
