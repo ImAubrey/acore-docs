@@ -31,7 +31,7 @@ features:
     linkText: Configure AXPath
   - title: Choose an outbound
     details: Match a domain, source IP or process. Select a specific outbound or let a balancer choose one.
-    link: /en/config/routing.md
+    link: /en/config/rules/
     linkText: Routing rules
   - title: Limit connections and bandwidth
     details: Set connection or rate limits for clients, destinations and users. Find out which traffic triggered a firewall rule.

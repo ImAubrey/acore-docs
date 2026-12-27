@@ -33,12 +33,10 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
         { text: "订阅", link: "/config/subscription.md" },
         { text: "本地策略", link: "/config/policy.md" },
         { text: "反向代理", link: "/config/reverse.md" },
-        { text: "路由", link: "/config/routing.md" },
         { text: "Firewall", link: "/config/firewall.md" },
         { text: "动态规则（dynamicRules）", link: "/config/dynamicrules.md" },
         { text: "流量导出（flowExport）", link: "/config/flowexport.md" },
         { text: "访问历史（accessHistory）", link: "/config/accesshistory.md" },
-        { text: "负载均衡", link: "/config/balancer.md" },
         { text: "统计信息", link: "/config/stats.md" },
         {
           text: "传输方式（uTLS、REALITY）",
@@ -53,6 +51,21 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
           link: "/config/ebpftproxy.md"
         },
         { text: "版本限制", link: "/config/version.md" }
+      ]
+    },
+    {
+      text: "路由（rules）",
+      collapsed: false,
+      items: [
+        { text: "路由总览", link: "/config/routing.md" },
+        { text: "规则结构与匹配顺序", link: "/config/rules/" },
+        { text: "域名与 IP", link: "/config/rules/address.md" },
+        { text: "端口与网络", link: "/config/rules/network.md" },
+        { text: "来源、用户与进程", link: "/config/rules/source.md" },
+        { text: "协议与流量特征", link: "/config/rules/protocol.md" },
+        { text: "路由目标与出口选址", link: "/config/rules/destination.md" },
+        { text: "规则链与标记", link: "/config/rules/chain.md" },
+        { text: "负载均衡", link: "/config/balancer.md" }
       ]
     },
     {

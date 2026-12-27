@@ -44,7 +44,7 @@ VLESS 的用户 ID，可以是任意不超过 30 字节的字符串, 也可以�
 
 你可以使用命令 `acore uuid -i "自定义字符串"` 生成自定义字符串所映射的的 UUID，也可以使用命令 `acore uuid` 生成随机的 UUID。
 
-UUID 的第 7、8 个字节会被服务端忽略并作为路由条件 [`vlessRoute`](/config/routing.md#ruleobject) 的数据，客户端可以借此在不改变其他字段的情况下选择服务端路由。
+UUID 的第 7、8 个字节会被服务端忽略并作为路由条件 [`vlessRoute`](/config/rules/source.md#vlessroute) 的数据，客户端可以借此在不改变其他字段的情况下选择服务端路由。
 
 > `encryption`: "none" | string
 

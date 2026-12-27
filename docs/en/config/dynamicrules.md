@@ -114,7 +114,7 @@ Optional. Only `"enable": false` drops the entry at load time; a dropped entry i
 
 > `trigger`: object
 
-Required. The trigger condition, written like the match fields of [`routing.rules`](/en/config/routing.md#ruleobject), flat, without a wrapper. Usable fields include `domain` / `domains`, `ip`, `port`, `network`, `ttl` / `hopLimit`, `tcp-first-length`, `source` / `sourceIP`, `sourcePort`, `user`, `vlessRoute`, `inboundTag`, `protocol` (including `alpn:…` and `unknown`), `alpn`, `attrs`, `localIP`, `localPort`, `process` and `requireRuleTag`.
+Required. The trigger condition, written like the match fields of [`routing.rules`](/en/config/rules/#ruleobject), flat, without a wrapper. Usable fields include `domain` / `domains`, `ip`, `port`, `network`, `ttl` / `hopLimit`, `tcp-first-length`, `source` / `sourceIP`, `sourcePort`, `user`, `vlessRoute`, `inboundTag`, `protocol` (including `alpn:…` and `unknown`), `alpn`, `attrs`, `localIP`, `localPort`, `process` and `requireRuleTag`.
 
 - It must not be empty: an empty condition would match every connection, so loading fails.
 - It must not set `outboundTag`, `balancerTag`, `destination`, `ruleTag`, `"reLookup": true`, `tcpConcurrent` or a `vlessRoute` quick-target array. The trigger only selects connections.
@@ -140,7 +140,7 @@ Insert the rule. This is currently the only value and the default. `insert` is a
 
 The template of the inserted rule.
 
-With `target: "routing"`, write it as a [routing rule](/en/config/routing.md#ruleobject):
+With `target: "routing"`, write it as a [routing rule](/en/config/rules/#ruleobject):
 
 - it must name a target with `outboundTag`, `balancerTag` or `destination`, and may point to a balancer. A `vlessRoute` quick-target array alone is not enough;
 - match fields, `requireRuleTag` and `+` mark chains, balancers, the DNS second pass (`IPIfNonMatch`) and the `ruleTag` reported for connections all behave as for a static routing rule at the same position.

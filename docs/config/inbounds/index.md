@@ -14,7 +14,7 @@ Acore 支持以下入站协议。`protocol` 取值不区分大小写，同一行
 - [TUN](/config/inbounds/tun.md)：`tun`
 
 ::: tip 用户标识（userTag）
-VLESS、VMess、Trojan、Shadowsocks 的 `clients`，SOCKS、HTTP 的 `accounts`，以及 WireGuard 的 `peers` 都可以写 `userTag`。路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)）。旧字段 `email` 仍作为 `userTag` 的兼容别名（WireGuard 除外）；两者同时写时去掉首尾空白后必须相同。
+VLESS、VMess、Trojan、Shadowsocks 的 `clients`，SOCKS、HTTP 的 `accounts`，以及 WireGuard 的 `peers` 都可以写 `userTag`。路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)）。旧字段 `email` 仍作为 `userTag` 的兼容别名（WireGuard 除外）；两者同时写时去掉首尾空白后必须相同。
 
 未写 `userTag` 时，Acore 在得知入站 `tag` 后生成稳定的默认标识（入站没有 `tag` 时前缀为 `inbound`），不含密码、UUID 或完整公钥：
 

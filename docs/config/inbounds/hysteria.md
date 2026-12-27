@@ -82,7 +82,7 @@ Hysteria 版本，写 `2`。入站 `settings` 不校验该值；`hysteriaSetting
 
 该用户的认证密码，客户端在 `hysteriaSettings.auth` 中填写同样的值。
 
-若 `auth` 是一个合法的 UUID，它的第 7、8 个字节会作为路由条件 [`vlessRoute`](/config/routing.md#ruleobject) 的数据，用法与 VLESS 相同。
+若 `auth` 是一个合法的 UUID，它的第 7、8 个字节会作为路由条件 [`vlessRoute`](/config/rules/source.md#vlessroute) 的数据，用法与 VLESS 相同。
 
 > `level`: number
 

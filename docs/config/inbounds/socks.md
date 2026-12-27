@@ -86,6 +86,6 @@ userLevel 的值, 对应 [policy](/config/policy.md#policyobject) 中 `level` �
 
 > `userTag`: string
 
-该帐号的用户标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)）。可选；不填写时为 `<入站tag>:account:<用户名>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
+该帐号的用户标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)）。可选；不填写时为 `<入站tag>:account:<用户名>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
 
 匿名（`noauth`）连接没有用户标识。

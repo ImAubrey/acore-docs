@@ -138,7 +138,7 @@ Acore 忽略入站 `settings` 中的 `email`，并在启动日志中给出警告
 
 > `userTag`: string
 
-该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)）。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
+该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)）。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
 
 > `address`: address
 

@@ -95,7 +95,7 @@
 
 ### 协议为空（`unknown`）与连接展示
 
-规则中的 [`protocol: ["unknown"]`](/config/routing.md#protocol-unknown) 是“判定时协议为空”的
+规则中的 [`protocol: ["unknown"]`](/config/rules/protocol.md#protocol-unknown) 是“判定时协议为空”的
 保留条件，不是可配置的嗅探器。它不启动嗅探、不增加读取或等待，也不向协议字段写入
 `unknown`；嗅探关闭、未启用相应协议、超时或载荷不足时同样可能满足该条件。
 不得将 `unknown` / `!unknown` 放入 `sniffer.protocols` 或 `sniffer.excludeProtocols`。
@@ -361,7 +361,7 @@ observer 不会触发新配置规则。
 
 对于嗅探超时且仍无协议的受跟踪 TCP 连接，出站转发时可以追加一次有界的识别过程，适用于所有端口。只观察正常转发已有的上行数据，最多 32 次读取、32767 字节。首段之后最多在 2 秒内继续判断，不额外阻塞转发。后续识别结果在连接面板标为 `late`，不会重新选路、改变已执行的防火墙决定或改写既有目标地址。完全没有应用数据时无法判断具体协议。
 
-首次选路前预算用完或连接结束仍未识别时，协议留空（规则中可用 [`unknown`](/config/routing.md#protocol-unknown) 匹配），已读取的数据原样交给出站。
+首次选路前预算用完或连接结束仍未识别时，协议留空（规则中可用 [`unknown`](/config/rules/protocol.md#protocol-unknown) 匹配），已读取的数据原样交给出站。
 
 ## 5. 输出与路由影响
 
@@ -384,7 +384,7 @@ observer 不会触发新配置规则。
 | `ja4_tag` | `ja4.db` 标签查询 | 指纹对应的标签，供展示和 `attrs` 匹配 |
 | `:method` `:path` + headers | HTTP 嗅探（仅 HTTP/1.x），或 HTTP 入站的非 CONNECT 请求 | `routing.rules.attrs` 匹配；头名为小写 |
 
-`attrs` 字段定义见 [`routing.rules.attrs`](/config/routing.md#routing-attrs-field)。
+`attrs` 字段定义见 [`routing.rules.attrs`](/config/rules/protocol.md#attrs)。
 
 ### 关键协议产出字段（TLS / HTTP / QUIC）
 
@@ -407,7 +407,7 @@ observer 不会触发新配置规则。
 
 - 写法：`protocol: ["alpn:h2"]`
 - 可用反向：`!alpn:h2`
-- 字段定义：[`routing.rules.protocol`](/config/routing.md#protocol-string)；也可用规则的 `alpn` 字段简写（`"alpn": ["h2"]`）
+- 字段定义：[`routing.rules.protocol`](/config/rules/protocol.md#protocol)；也可用规则的 `alpn` 字段简写（`"alpn": ["h2"]`）
 - iroh 示例：`protocol: ["alpn:iroh-qad/0"]`。该规则匹配 QUIC/TLS ClientHello 已提取到的 ALPN；没有捕获 Initial 的 QUIC short-header 无法可靠提供 ALPN。
 
 ### `destOverride` / `routeOnly`

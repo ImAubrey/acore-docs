@@ -2,7 +2,7 @@
 
 `firewall` 是一个独立于 `routing` 的顶层模块，用于在路由已经选出出站之后，继续对连接做准入控制、连接数限制和实时流量拦截。
 
-它复用大部分 [路由规则](/config/routing.md#ruleobject) 的字段匹配语法，但规则结果不再是“选择哪个出站”，而是执行 `mark`、`allow`、`block`、`limit`、`speed`、`trigger` 这几类防火墙动作。
+它复用大部分 [路由规则](/config/rules/#ruleobject) 的字段匹配语法，但规则结果不再是“选择哪个出站”，而是执行 `mark`、`allow`、`block`、`limit`、`speed`、`trigger` 这几类防火墙动作。
 
 即使配置中没有 `firewall`，内核也会安装一个空的防火墙运行时，因此之后可以通过 Metrics 的 `/core/hotreload`（目标 `firewall`）直接加载规则。
 
@@ -149,7 +149,7 @@
 - `ip` 规则只匹配当前上下文里已经存在的目标 IP
 - `firewall` 不会为了规则匹配再主动做一轮 DNS 解析
 
-`ruleTag` 与 `requireRuleTag` 的链式匹配语义与 [routing](/config/routing.md#规则链示例-ruletag-requireruletag) 一致：
+`ruleTag` 与 `requireRuleTag` 的链式匹配语义与 [routing](/config/rules/chain.md#example) 一致：
 
 - 普通 `ruleTag` 会记录该标记，供后续 `requireRuleTag` 使用。
 - 以 `+` 开头的 `ruleTag`（例如 `+mark-cn`）命中后，会进入“只继续评估带 `requireRuleTag` 的规则”模式。
@@ -360,7 +360,7 @@
 
 ### 动态路由规则（dynamicRule）
 
-连接数触发器可以在触发时临时启用一条路由规则，而不是封禁流量。`dynamicRule` 是一条完整的路由字段规则（写法同 [`routing.rules`](/config/routing.md#ruleobject)），必须带非空 `ruleTag`，并且必须有 `outboundTag` 或 `balancerTag` 目标（可以指向负载均衡器）。
+连接数触发器可以在触发时临时启用一条路由规则，而不是封禁流量。`dynamicRule` 是一条完整的路由字段规则（写法同 [`routing.rules`](/config/rules/#ruleobject)），必须带非空 `ruleTag`，并且必须有 `outboundTag` 或 `balancerTag` 目标（可以指向负载均衡器）。
 
 - 只支持连接数触发器（不能与 `metric: "bandwidth"` 同用），且 `key` 必须是 `ruleWide`。
 - 触发后，动态规则在 `blockSeconds` / `blockMinutes` 指定的时长内生效，优先于所有静态路由规则（包括 DNS 二次匹配）；生效期间触发器本身不阻断流量。
@@ -554,7 +554,7 @@
 
 也可以填写已启用的[自定义协议名称](/config/protocol-definitions.md)。匹配沿用路由的前缀和反选规则；`custom` 是嗅探器的分组选择名，不是所有自定义协议的通配匹配。协议定义不包含 `block` 等动作，动作仍写在防火墙规则中。
 
-还支持 routing 共用的 [`unknown` / `!unknown`](/config/routing.md#protocol-unknown) 保留条件，
+还支持 routing 共用的 [`unknown` / `!unknown`](/config/rules/protocol.md#protocol-unknown) 保留条件，
 分别匹配本次判定时协议字段为空 / 非空。它们不是 `flow:` 检测器，不启动嗅探或双向观察，
 也不会改写原始协议字段。嗅探关闭、超时或载荷不足也可能满足 `unknown`；
 正常准入时即可据此执行 `block`，不要求 eBPF 或计时触发器。

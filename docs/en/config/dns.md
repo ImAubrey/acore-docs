@@ -122,7 +122,7 @@ A list of static IPs. The value is a series of `"domain": "address"` or `"domain
 - If the first value in the address is a hash followed by a number (e.g., `#3`), and the request comes through a DNS outbound, the core returns an empty response with the rcode given by that number to reject the request. If the request comes from an internal query, it is simply treated as a failure.
 - When the resolved domain matches multiple domains in the list, all associated IPs are returned.
 
-The matching formats (`domain:`, `full:`, `keyword:`, `regexp:`, `dotless:`, `geosite:`, `ext:`, etc.) are the same as for `domain` in the commonly used [Routing System](/en/config/routing.md#ruleobject). The difference is that without a prefix, `full:` is assumed here (similar to the common hosts file syntax). `geosite:` / `ext:` entries in `hosts` are expanded into domain lists at startup, and `!` negation is not supported.
+The matching formats (`domain:`, `full:`, `keyword:`, `regexp:`, `dotless:`, `geosite:`, `ext:`, etc.) are the same as for `domain` in the commonly used [Routing System](/en/config/rules/address.md#domain). The difference is that without a prefix, `full:` is assumed here (similar to the common hosts file syntax). `geosite:` / `ext:` entries in `hosts` are expanded into domain lists at startup, and `!` negation is not supported.
 
 > `servers`: \[string | [DnsServerObject](#dnsserverobject) \]
 
@@ -362,13 +362,13 @@ DNS server port, e.g., `53`. Defaults to `53` if omitted. It only applies to UDP
 
 > `domains`: \[string\]
 
-A list of domains. Domains included in this list will prioritize using this server for queries. The domain format is the same as in [Routing Configuration](/en/config/routing.md#ruleobject). `geosite:` conditions share the GeoSite classification index with routing instead of being expanded entry by entry; the negation of `geosite:!xxx` is ignored here (it is treated as the positive category).
+A list of domains. Domains included in this list will prioritize using this server for queries. The domain format is the same as in [Routing Configuration](/en/config/rules/address.md#domain). `geosite:` conditions share the GeoSite classification index with routing instead of being expanded entry by entry; the negation of `geosite:!xxx` is ignored here (it is treated as the positive category).
 
 Alias: `domain` (if both are written, they are merged).
 
 > `expectedIPs`:\[string\]
 
-A list of IP ranges. The format is the same as `ip` in [Routing Configuration](/en/config/routing.md#ruleobject).
+A list of IP ranges. The format is the same as `ip` in [Routing Configuration](/en/config/rules/address.md#ip).
 
 When configured, Acore DNS will verify the returned IPs and only return addresses included in the `expectedIPs` list.
 

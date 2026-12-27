@@ -31,7 +31,7 @@ features:
     linkText: 配置 AXPath
   - title: 选择出口
     details: 按域名、来源 IP 或进程匹配规则。可指定一个出口，也可以让负载均衡器从多个出口中选择。
-    link: /config/routing.md
+    link: /config/rules/
     linkText: 路由规则
   - title: 控制连接与带宽
     details: 按来源、目标或用户限制并发连接数和速率，查看哪些流量触发了防火墙规则。

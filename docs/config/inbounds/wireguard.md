@@ -110,7 +110,7 @@ peers 服务器列表，其中每一项是一个服务器配置。不同 peer �
 
 > `userTag`: string
 
-该 peer 的用户标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)）。可选；不填写时为 `<入站tag>:peer:<公钥指纹>`。WireGuard peer 没有 `email` 别名。格式限制见 [入站协议列表](/config/inbounds/)。
+该 peer 的用户标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)）。可选；不填写时为 `<入站tag>:peer:<公钥指纹>`。WireGuard peer 没有 `email` 别名。格式限制见 [入站协议列表](/config/inbounds/)。
 
 Acore 按连接的源 IP 选出 `allowedIPs` 中前缀最长的匹配 peer，作为该连接的用户。`/0` 默认路由不参与匹配；只有默认路由的 peer，或者同样长度的前缀匹配到不同 peer 时，连接保持匿名，不会被随意归给某个 peer。
 

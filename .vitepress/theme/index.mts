@@ -19,16 +19,37 @@ export default {
 
   setup() {
     const route = useRoute()
+    // Keep bookmarks from the former single-page routing reference working.
+    const followRuleBookmark = () => {
+      if (!location.hash || !/\/config\/routing(?:\.html)?\/?$/.test(location.pathname)) return
+      let id: string
+      try {
+        id = decodeURIComponent(location.hash.slice(1))
+      } catch {
+        return
+      }
+      const links = document.querySelectorAll<HTMLAnchorElement>("main a[data-rule-link]")
+      for (const link of links) {
+        if (link.id === id || link.dataset.previousId === id) {
+          location.replace(link.href)
+          return
+        }
+      }
+    }
     const initZoom = () => {
       // mediumZoom('[data-zoomable]', { background: 'var(--vp-c-bg)' }); // default
       mediumZoom(".main img", { background: "var(--vp-c-bg)" }) // Enable this feature for all images unless {data-zoomable} is explicitly added.
     }
     onMounted(() => {
+      followRuleBookmark()
       initZoom()
     })
     watch(
       () => route.path,
-      () => nextTick(() => initZoom())
+      () => nextTick(() => {
+        followRuleBookmark()
+        initZoom()
+      })
     )
   },
 

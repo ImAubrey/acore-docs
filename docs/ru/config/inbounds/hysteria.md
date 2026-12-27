@@ -82,7 +82,7 @@ Hysteria работает поверх QUIC, поэтому фактически
 
 Пароль аутентификации этого пользователя; клиент указывает то же значение в `hysteriaSettings.auth`.
 
-Если `auth` является корректным UUID, его 7-й и 8-й байты используются как данные для условия маршрутизации [`vlessRoute`](/ru/config/routing.md#ruleobject) — так же, как в VLESS.
+Если `auth` является корректным UUID, его 7-й и 8-й байты используются как данные для условия маршрутизации [`vlessRoute`](/ru/config/rules/source.md#vlessroute) — так же, как в VLESS.
 
 > `level`: number
 

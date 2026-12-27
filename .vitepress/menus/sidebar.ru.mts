@@ -47,7 +47,6 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
         { text: "Подписка", link: "/ru/config/subscription.md" },
         { text: "Локальные политики", link: "/ru/config/policy.md" },
         { text: "Обратный прокси", link: "/ru/config/reverse.md" },
-        { text: "Маршрутизация", link: "/ru/config/routing.md" },
         { text: "Брандмауэр (Firewall)", link: "/ru/config/firewall.md" },
         { text: "Динамические правила (Dynamic Rules)", link: "/ru/config/dynamicrules.md" },
         {
@@ -58,7 +57,6 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
           text: "История доступа (accessHistory)",
           link: "/ru/config/accesshistory.md"
         },
-        { text: "Балансировка нагрузки", link: "/ru/config/balancer.md" },
         { text: "Статистика", link: "/ru/config/stats.md" },
         {
           text: "Способы передачи",
@@ -79,6 +77,21 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
           link: "/ru/config/ebpftproxy.md"
         },
         { text: "Ограничение версии", link: "/ru/config/version.md" }
+      ]
+    },
+    {
+      text: "Маршрутизация (rules)",
+      collapsed: false,
+      items: [
+        { text: "Обзор маршрутизации", link: "/ru/config/routing.md" },
+        { text: "Структура и порядок правил", link: "/ru/config/rules/" },
+        { text: "Домены и IP-адреса", link: "/ru/config/rules/address.md" },
+        { text: "Порты и сети", link: "/ru/config/rules/network.md" },
+        { text: "Источники, пользователи и процессы", link: "/ru/config/rules/source.md" },
+        { text: "Протоколы и признаки трафика", link: "/ru/config/rules/protocol.md" },
+        { text: "Цель и исходный IP", link: "/ru/config/rules/destination.md" },
+        { text: "Цепочки правил и метки", link: "/ru/config/rules/chain.md" },
+        { text: "Балансировка нагрузки", link: "/ru/config/balancer.md" }
       ]
     },
     {

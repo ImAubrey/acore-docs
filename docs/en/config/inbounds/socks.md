@@ -86,6 +86,6 @@ Password, string type. Required.
 
 > `userTag`: string
 
-The user identifier of this account; the `user` condition of routing rules matches against it (see [Routing](/en/config/routing.md#ruleobject)). Optional; when omitted it is `<inbound tag>:account:<username>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
+The user identifier of this account; the `user` condition of routing rules matches against it (see [Routing](/en/config/rules/source.md#user)). Optional; when omitted it is `<inbound tag>:account:<username>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
 
 Anonymous (`noauth`) connections have no user identifier.

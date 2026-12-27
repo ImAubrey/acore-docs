@@ -114,7 +114,7 @@
 
 > `trigger`: object
 
-Обязательно. Условие срабатывания, записывается как поля сопоставления [`routing.rules`](/ru/config/routing.md#ruleobject), плоско, без обёртки. Допустимы, в частности: `domain` / `domains`, `ip`, `port`, `network`, `ttl` / `hopLimit`, `tcp-first-length`, `source` / `sourceIP`, `sourcePort`, `user`, `vlessRoute`, `inboundTag`, `protocol` (включая `alpn:…` и `unknown`), `alpn`, `attrs`, `localIP`, `localPort`, `process`, `requireRuleTag`.
+Обязательно. Условие срабатывания, записывается как поля сопоставления [`routing.rules`](/ru/config/rules/#ruleobject), плоско, без обёртки. Допустимы, в частности: `domain` / `domains`, `ip`, `port`, `network`, `ttl` / `hopLimit`, `tcp-first-length`, `source` / `sourceIP`, `sourcePort`, `user`, `vlessRoute`, `inboundTag`, `protocol` (включая `alpn:…` и `unknown`), `alpn`, `attrs`, `localIP`, `localPort`, `process`, `requireRuleTag`.
 
 - Не может быть пустым: пустое условие совпало бы с каждым соединением, поэтому загрузка завершается ошибкой.
 - Нельзя задавать `outboundTag`, `balancerTag`, `destination`, `ruleTag`, `"reLookup": true`, `tcpConcurrent` и массив быстрых целей `vlessRoute`. Условие только отбирает соединения.
@@ -140,7 +140,7 @@
 
 Шаблон вставляемого правила.
 
-При `target: "routing"` пишется как [правило маршрутизации](/ru/config/routing.md#ruleobject):
+При `target: "routing"` пишется как [правило маршрутизации](/ru/config/rules/#ruleobject):
 
 - цель обязательна: `outboundTag`, `balancerTag` или `destination`; можно указать балансировщик. Одного массива быстрых целей `vlessRoute` недостаточно;
 - поля сопоставления, `requireRuleTag` и цепочки меток `+`, балансировщики, повторное сопоставление после DNS (`IPIfNonMatch`) и `ruleTag` в сведениях о соединении работают так же, как у статического правила маршрутизации на той же позиции.

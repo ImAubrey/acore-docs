@@ -110,7 +110,7 @@ VLESS 的用户 ID，可以是任意不超过 30 字节的字符串, 也可以�
 
 > 也可以使用命令 `acore uuid` 生成随机的 UUID.
 
-UUID 的第 7、8 个字节可以被客户端改写，服务端认证时忽略这两个字节，并把它们作为路由条件 [`vlessRoute`](/config/routing.md#ruleobject) 的数据。
+UUID 的第 7、8 个字节可以被客户端改写，服务端认证时忽略这两个字节，并把它们作为路由条件 [`vlessRoute`](/config/rules/source.md#vlessroute) 的数据。
 
 > `level`: number
 
@@ -120,7 +120,7 @@ level 的值, 对应 [policy](/config/policy.md#policyobject) 中 `level` 的值
 
 > `userTag`: string
 
-该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)），也会体现在日志、统计和用户管理 API 中。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
+该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)），也会体现在日志、统计和用户管理 API 中。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
 
 ::: danger
 同一个入站内，各用户的 `userTag`（或 `email`）不可以重复（不区分大小写），否则启动失败。

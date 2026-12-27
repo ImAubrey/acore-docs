@@ -82,7 +82,7 @@ The list of users. When `clients` is not empty, clients are authenticated by eac
 
 The authentication password of this user. The client puts the same value in its `hysteriaSettings.auth`.
 
-If `auth` is a valid UUID, its 7th and 8th bytes are used as the data for the routing condition [`vlessRoute`](/en/config/routing.md#ruleobject), in the same way as VLESS.
+If `auth` is a valid UUID, its 7th and 8th bytes are used as the data for the routing condition [`vlessRoute`](/en/config/rules/source.md#vlessroute), in the same way as VLESS.
 
 > `level`: number
 

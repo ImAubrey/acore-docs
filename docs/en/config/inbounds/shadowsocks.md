@@ -138,7 +138,7 @@ User level, with the same meaning as above. Default is 0.
 
 > `userTag`: string
 
-The identifier of this user; the `user` condition of routing rules matches against it (see [Routing](/en/config/routing.md#ruleobject)). Optional; when omitted it is `<inbound tag>:client:<fingerprint>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
+The identifier of this user; the `user` condition of routing rules matches against it (see [Routing](/en/config/rules/source.md#user)). Optional; when omitted it is `<inbound tag>:client:<fingerprint>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
 
 > `address`: address
 

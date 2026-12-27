@@ -105,6 +105,8 @@ Global protocol detection: decides centrally which protocol sniffers and attribu
 
 Routing. Assigns connections to outbounds or load balancers ([Balancer](/en/config/balancer.md)) according to rules.
 
+[Routing rules](./rules/) select an outbound for each connection. Browse match conditions, destinations and rule chains.
+
 > `dns`: [DnsObject](/en/config/dns.md)
 
 Built-in DNS server. When it is not configured, the system DNS is used.

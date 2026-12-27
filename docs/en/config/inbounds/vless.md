@@ -110,7 +110,7 @@ You can use the command `acore uuid -i "custom string"` to generate the UUID map
 
 > You can also use the command `acore uuid` to generate a random UUID.
 
-The 7th and 8th bytes of the UUID may be rewritten by the client. The server ignores these two bytes during authentication and uses them as the data for the routing condition [`vlessRoute`](/en/config/routing.md#ruleobject).
+The 7th and 8th bytes of the UUID may be rewritten by the client. The server ignores these two bytes during authentication and uses them as the data for the routing condition [`vlessRoute`](/en/config/rules/source.md#vlessroute).
 
 > `level`: number
 
@@ -120,7 +120,7 @@ The value of `level` corresponds to the `level` value in [policy](/en/config/pol
 
 > `userTag`: string
 
-The identifier of this user; the `user` condition of routing rules matches against it (see [Routing](/en/config/routing.md#ruleobject)), and it also appears in logs, statistics, and the user management API. Optional; when omitted it is `<inbound tag>:client:<fingerprint>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
+The identifier of this user; the `user` condition of routing rules matches against it (see [Routing](/en/config/rules/source.md#user)), and it also appears in logs, statistics, and the user management API. Optional; when omitted it is `<inbound tag>:client:<fingerprint>`. `email` is a compatibility alias; if both are set, they must be identical. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
 
 ::: danger
 Within one inbound, users' `userTag` (or `email`) values must not be duplicated (case-insensitive), otherwise startup fails.

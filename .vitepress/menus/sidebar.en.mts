@@ -38,7 +38,6 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
         { text: "Subscription", link: "/en/config/subscription.md" },
         { text: "Local Policy", link: "/en/config/policy.md" },
         { text: "Reverse Proxy", link: "/en/config/reverse.md" },
-        { text: "Routing", link: "/en/config/routing.md" },
         { text: "Firewall", link: "/en/config/firewall.md" },
         { text: "Dynamic Rules", link: "/en/config/dynamicrules.md" },
         {
@@ -49,7 +48,6 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
           text: "Access History (accessHistory)",
           link: "/en/config/accesshistory.md"
         },
-        { text: "Load Balancing", link: "/en/config/balancer.md" },
         { text: "Statistics", link: "/en/config/stats.md" },
         {
           text: "Transport (uTLS, REALITY)",
@@ -64,6 +62,21 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
           link: "/en/config/ebpftproxy.md"
         },
         { text: "Version Restriction", link: "/en/config/version.md" }
+      ]
+    },
+    {
+      text: "Routing (rules)",
+      collapsed: false,
+      items: [
+        { text: "Routing overview", link: "/en/config/routing.md" },
+        { text: "Rule structure and order", link: "/en/config/rules/" },
+        { text: "Domains and IPs", link: "/en/config/rules/address.md" },
+        { text: "Ports and networks", link: "/en/config/rules/network.md" },
+        { text: "Sources, users and processes", link: "/en/config/rules/source.md" },
+        { text: "Protocols and traffic attributes", link: "/en/config/rules/protocol.md" },
+        { text: "Destinations and source IPs", link: "/en/config/rules/destination.md" },
+        { text: "Rule chains and tags", link: "/en/config/rules/chain.md" },
+        { text: "Load balancing", link: "/en/config/balancer.md" }
       ]
     },
     {

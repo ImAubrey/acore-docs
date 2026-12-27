@@ -64,7 +64,7 @@ level 的值, 对应 [policy](/config/policy.md#policyobject) 中 `level` 的值
 
 > `userTag`: string
 
-该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/routing.md#ruleobject)），也用于统计与用户管理 API。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
+该用户的标识，路由规则的 `user` 条件按它匹配（见 [路由](/config/rules/source.md#user)），也用于统计与用户管理 API。可选；不填写时为 `<入站tag>:client:<指纹>`。`email` 是它的兼容别名，两者同时写时必须相同。格式限制见 [入站协议列表](/config/inbounds/)。
 
 ::: danger
 同一个入站内，各用户的 `userTag`（或 `email`）不可以重复（不区分大小写），否则启动失败。

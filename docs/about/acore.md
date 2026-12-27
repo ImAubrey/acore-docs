@@ -20,7 +20,7 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 
 详见 [路由](/config/routing.md)、[负载均衡](/config/balancer.md)。
 
-- **路由目标**。用 `destination` 指定出站或负载均衡器。可以为单条规则[选择出口源地址](/config/routing.md#route-source-mode)。保留旧字段 `outboundTag` 或 `balancerTag` 时，各字段的值必须一致。
+- **路由目标**。用 `destination` 指定出站或负载均衡器。可以为单条规则[选择出口源地址](/config/rules/destination.md#route-source-mode)。保留旧字段 `outboundTag` 或 `balancerTag` 时，各字段的值必须一致。
 - **规则链**：规则命中时，其 `ruleTag` 会记到这条流量上；没有目标的规则只打标签，然后继续向下匹配。`requireRuleTag` 只匹配带指定标签（`!tag` 表示排除）的流量；`ruleTag` 以 `+` 开头时，命中的流量会被标记，之后没有 `requireRuleTag` 的规则都会跳过它。没有目标的规则必须设置 `ruleTag`。
 - **`vlessRoute` 快速目标**：除了端口列表写法，还可以写成数组，如 `["53:direct", "443,1000-2000:proxy"]`，按 VLESS UUID 第 7、8 字节的值直接选出站；未命中时继续沿规则链匹配。这种写法不能与 `destination` / `outboundTag` / `balancerTag` 同时使用。
 - **共享命名空间**：出站和负载均衡共用一个标签命名空间，重名会在启动时报错。

@@ -61,7 +61,7 @@ enables no parsing, and no longer produces `attrs.ech` / `tls_outer_sni`; see [`
 
 ### Empty Protocol (`unknown`) and Connection Display
 
-[`protocol: ["unknown"]`](/en/config/routing.md#protocol-unknown) in rules is a reserved condition meaning "the protocol is empty at evaluation time",
+[`protocol: ["unknown"]`](/en/config/rules/protocol.md#protocol-unknown) in rules is a reserved condition meaning "the protocol is empty at evaluation time",
 not a configurable sniffer. It does not start sniffing, does not add reads or waiting, and does not write
 `unknown` into the protocol field; it can also be satisfied when sniffing is off, the protocol is not enabled, sniffing times out or the payload is insufficient.
 Do not put `unknown` / `!unknown` in `sniffer.protocols` or `sniffer.excludeProtocols`.
@@ -309,7 +309,7 @@ Use it only in `firewall.rules`, for example:
 | Sample limit | 32767 bytes; exceeding it ends as unidentified |
 | An earlier context deadline | The deadline wins |
 
-If the budget runs out or the connection ends without identification, the protocol is left empty (rules can match it with [`unknown`](/en/config/routing.md#protocol-unknown)), and the data already read is passed to the outbound unchanged.
+If the budget runs out or the connection ends without identification, the protocol is left empty (rules can match it with [`unknown`](/en/config/rules/protocol.md#protocol-unknown)), and the data already read is passed to the outbound unchanged.
 
 ## 5. Output and Routing Impact
 
@@ -332,7 +332,7 @@ If the budget runs out or the connection ends without identification, the protoc
 | `ja4_tag` | `ja4.db` tag lookup | The tag of the fingerprint, for display and `attrs` matching |
 | `:method` `:path` + headers | HTTP sniffing (HTTP/1.x only), or non-CONNECT requests on the HTTP inbound | `routing.rules.attrs` matching; header names are lowercase |
 
-For the definition of the `attrs` field, see [`routing.rules.attrs`](/en/config/routing.md#routing-attrs-field).
+For the definition of the `attrs` field, see [`routing.rules.attrs`](/en/config/rules/protocol.md#attrs).
 
 ### Key Protocol Output Fields (TLS / HTTP / QUIC)
 
@@ -355,7 +355,7 @@ When `ja4_tag(label)` is written (code path: `maybeSetJA4TagFromDB` in `app/disp
 
 - Syntax: `protocol: ["alpn:h2"]`
 - Negation is available: `!alpn:h2`
-- Field definition: [`routing.rules.protocol`](/en/config/routing.md#protocol-string); the rule's `alpn` field can also be used as shorthand (`"alpn": ["h2"]`)
+- Field definition: [`routing.rules.protocol`](/en/config/rules/protocol.md#protocol); the rule's `alpn` field can also be used as shorthand (`"alpn": ["h2"]`)
 - iroh example: `protocol: ["alpn:iroh-qad/0"]`. This rule matches the ALPN already extracted from a QUIC/TLS ClientHello; QUIC short-header traffic whose Initial was not captured cannot reliably provide ALPN.
 
 ### `destOverride` / `routeOnly`

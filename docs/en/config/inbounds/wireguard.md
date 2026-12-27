@@ -110,7 +110,7 @@ Keepalive interval in seconds. Default is 0 (disabled).
 
 > `userTag`: string
 
-The user identifier of this peer; the `user` condition of routing rules matches against it (see [Routing](/en/config/routing.md#ruleobject)). Optional; when omitted it is `<inbound tag>:peer:<public key fingerprint>`. WireGuard peers have no `email` alias. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
+The user identifier of this peer; the `user` condition of routing rules matches against it (see [Routing](/en/config/rules/source.md#user)). Optional; when omitted it is `<inbound tag>:peer:<public key fingerprint>`. WireGuard peers have no `email` alias. For format restrictions, see [Inbound Protocols](/en/config/inbounds/).
 
 Acore uses the source IP of a connection to pick the peer whose `allowedIPs` entry gives the longest prefix match, and treats that peer as the connection's user. `/0` default routes do not take part in matching; if only a default-route peer matches, or prefixes of the same length match different peers, the connection stays anonymous instead of being assigned to an arbitrary peer.
 

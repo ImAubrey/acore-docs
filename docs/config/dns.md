@@ -122,7 +122,7 @@ flowchart TD
 - 当地址中的第一个值为井号后加数字(如 `#3`)时，如果在使用 DNS 出站，核心会返回空的响应以及该数字编号对应的 rcode 以拒绝请求，如果请求来自内部查询则会单纯视为失败。
 - 当被解析域名匹配列表中多个域名时，所有关联的 IP 都会被返回。
 
-其匹配格式（`domain:` `full:` `keyword:` `regexp:` `dotless:` `geosite:` `ext:` 等）同常用的 [路由系统](/config/routing.md#ruleobject) 中的 domain. 不同的是无前缀时此处默认使用 `full:` 前缀（类似常见的 hosts 文件写法）。`hosts` 中的 `geosite:` / `ext:` 会在启动时展开成域名列表，不支持 `!` 反选。
+其匹配格式（`domain:` `full:` `keyword:` `regexp:` `dotless:` `geosite:` `ext:` 等）同常用的 [路由系统](/config/rules/address.md#domain) 中的 domain. 不同的是无前缀时此处默认使用 `full:` 前缀（类似常见的 hosts 文件写法）。`hosts` 中的 `geosite:` / `ext:` 会在启动时展开成域名列表，不支持 `!` 反选。
 
 > `servers`: \[string | [DnsServerObject](#dnsserverobject) \]
 
@@ -362,13 +362,13 @@ DNS 服务器端口，如 `53`。此项缺省时默认为 `53`。只对 IP / 域
 
 > `domains`: \[string\]
 
-一个域名列表，此列表包含的域名，将优先使用此服务器进行查询。域名格式和 [路由配置](/config/routing.md#ruleobject) 中相同。`geosite:` 条件与路由共用 GeoSite 分类索引，不再逐条展开；这里会忽略 `geosite:!xxx` 的反选含义（按正向分类处理）。
+一个域名列表，此列表包含的域名，将优先使用此服务器进行查询。域名格式和 [路由配置](/config/rules/address.md#domain) 中相同。`geosite:` 条件与路由共用 GeoSite 分类索引，不再逐条展开；这里会忽略 `geosite:!xxx` 的反选含义（按正向分类处理）。
 
 别名：`domain`（两者同时写时合并）。
 
 > `expectedIPs`:\[string\]
 
-一个 IP 范围列表，格式和 [路由配置](/config/routing.md#ruleobject) 中的 `ip` 相同。
+一个 IP 范围列表，格式和 [路由配置](/config/rules/address.md#ip) 中的 `ip` 相同。
 
 当配置此项时，Acore DNS 会对返回的 IP 进行校验，只返回包含 expectedIPs 列表中的地址。
 

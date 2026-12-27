@@ -7,6 +7,7 @@ export const nav: DefaultTheme.Config["nav"] = [
     items: [
       { text: "Обзор", link: "/ru/config/features/" },
       { text: "Базовая конфигурация", link: "/ru/config/" },
+      { text: "Маршрутизация (rules)", link: "/ru/config/rules/" },
       { text: "Сервер из трёх компонентов", link: "/ru/document/level-2/three-stage-relay.md" },
       { text: "Входящие подключения", link: "/ru/config/inbounds/" },
       { text: "Исходящие подключения", link: "/ru/config/outbounds/" },

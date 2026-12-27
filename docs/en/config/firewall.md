@@ -2,7 +2,7 @@
 
 `firewall` is a top-level module separate from `routing`. After routing has selected an outbound, it applies further admission control, connection limits and real-time traffic interception to the connection.
 
-It reuses most of the field-matching syntax of [routing rules](/en/config/routing.md#ruleobject), but the result of a rule is no longer "which outbound to choose". Instead, it performs one of the firewall actions `mark`, `allow`, `block`, `limit`, `speed` and `trigger`.
+It reuses most of the field-matching syntax of [routing rules](/en/config/rules/#ruleobject), but the result of a rule is no longer "which outbound to choose". Instead, it performs one of the firewall actions `mark`, `allow`, `block`, `limit`, `speed` and `trigger`.
 
 Even when the configuration has no `firewall`, the core installs an empty firewall runtime, so rules can later be loaded directly through `/core/hotreload` of Metrics (target `firewall`).
 
@@ -147,7 +147,7 @@ However, `firewall` has no `domainStrategy` of its own. It only decides based on
 - `ip` rules only match a destination IP that already exists in the current context
 - `firewall` never performs an additional DNS resolution for rule matching
 
-The chained matching semantics of `ruleTag` and `requireRuleTag` are the same as in [routing](/en/config/routing.md#rule-chain-example-ruletag-requireruletag):
+The chained matching semantics of `ruleTag` and `requireRuleTag` are the same as in [routing](/en/config/rules/chain.md#example):
 
 - A plain `ruleTag` records the tag for later `requireRuleTag` rules.
 - When a `ruleTag` starting with `+` (for example `+mark-cn`) matches, evaluation switches to a mode that only continues with rules that have `requireRuleTag`.
@@ -358,7 +358,7 @@ When a bucketed trigger fires, the runtime only interrupts connections that were
 
 ### Dynamic Routing Rules (dynamicRule)
 
-Instead of blocking traffic, a connection-count trigger can temporarily enable a routing rule when it fires. `dynamicRule` is a complete routing field rule (written the same way as [`routing.rules`](/en/config/routing.md#ruleobject)); it must have a non-empty `ruleTag` and an `outboundTag` or `balancerTag` target (which can point to a load balancer).
+Instead of blocking traffic, a connection-count trigger can temporarily enable a routing rule when it fires. `dynamicRule` is a complete routing field rule (written the same way as [`routing.rules`](/en/config/rules/#ruleobject)); it must have a non-empty `ruleTag` and an `outboundTag` or `balancerTag` target (which can point to a load balancer).
 
 - Only connection-count triggers are supported (it cannot be used with `metric: "bandwidth"`), and `key` must be `ruleWide`.
 - Once triggered, the dynamic rule is in effect for the duration given by `blockSeconds` / `blockMinutes` and takes precedence over all static routing rules (including the DNS second-pass match); while it is in effect, the trigger itself does not block traffic.
@@ -544,7 +544,7 @@ Bandwidth triggers do not accept the connection-count-only fields `mode`, `maxCo
 - `alpn`
 - `alpn:h2`
 
-The reserved conditions [`unknown` / `!unknown`](/en/config/routing.md#protocol-unknown) shared with routing are also supported; they match an empty / non-empty protocol field at the time of evaluation. They are not `flow:` detectors: they do not start sniffing or bidirectional observation, and they do not rewrite the original protocol field. Sniffing being disabled, timing out or having too little payload can also satisfy `unknown`. A `block` can be applied on this basis during normal admission, without eBPF or timed triggers.
+The reserved conditions [`unknown` / `!unknown`](/en/config/rules/protocol.md#protocol-unknown) shared with routing are also supported; they match an empty / non-empty protocol field at the time of evaluation. They are not `flow:` detectors: they do not start sniffing or bidirectional observation, and they do not rewrite the original protocol field. Sniffing being disabled, timing out or having too little payload can also satisfy `unknown`. A `block` can be applied on this basis during normal admission, without eBPF or timed triggers.
 
 In addition, `firewall` supports the following bidirectional flow detection protocols:
 

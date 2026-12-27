@@ -105,6 +105,8 @@ Acore 支持以下配置格式（`acore run -format auto|json|yaml|toml|protobuf
 
 路由功能。按规则把连接分配到出站或负载均衡器（[Balancer](/config/balancer.md)）。
 
+[路由规则](./rules/)决定连接使用哪个出站。页面按匹配字段、路由目标和规则链分类。
+
 > `dns`: [DnsObject](/config/dns.md)
 
 内置的 DNS 服务器。未配置时使用系统 DNS。

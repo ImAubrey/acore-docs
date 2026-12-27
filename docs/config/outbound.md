@@ -37,7 +37,7 @@
 
 #### 地址池选址与引用 {:#source-selection}
 
-`sendThrough` 和 `sendThrough6` 都支持 `模式:CIDR`，例如 `src-root-hash:2001:db8::/64`。也可以在[路由目标](./routing.md#route-source-mode)中用同一模式覆盖单条规则的选址方式。
+`sendThrough` 和 `sendThrough6` 都支持 `模式:CIDR`，例如 `src-root-hash:2001:db8::/64`。也可以在[路由目标](./rules/destination.md#route-source-mode)中用同一模式覆盖单条规则的选址方式。
 
 | 模式 | 如何选择源 IP |
 | --- | --- |

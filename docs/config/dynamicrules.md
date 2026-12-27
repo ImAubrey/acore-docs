@@ -114,7 +114,7 @@
 
 > `trigger`: object
 
-必填，触发条件。写法与 [`routing.rules`](/config/routing.md#ruleobject) 的匹配字段相同，平铺书写，不需要包装层。可用字段包括：`domain` / `domains`、`ip`、`port`、`network`、`ttl` / `hopLimit`、`tcp-first-length`、`source` / `sourceIP`、`sourcePort`、`user`、`vlessRoute`、`inboundTag`、`protocol`（含 `alpn:…`、`unknown`）、`alpn`、`attrs`、`localIP`、`localPort`、`process`、`requireRuleTag`。
+必填，触发条件。写法与 [`routing.rules`](/config/rules/#ruleobject) 的匹配字段相同，平铺书写，不需要包装层。可用字段包括：`domain` / `domains`、`ip`、`port`、`network`、`ttl` / `hopLimit`、`tcp-first-length`、`source` / `sourceIP`、`sourcePort`、`user`、`vlessRoute`、`inboundTag`、`protocol`（含 `alpn:…`、`unknown`）、`alpn`、`attrs`、`localIP`、`localPort`、`process`、`requireRuleTag`。
 
 - 不能为空：空条件会匹配所有连接，加载时报错。
 - 不能写 `outboundTag`、`balancerTag`、`destination`、`ruleTag`、`"reLookup": true`、`tcpConcurrent` 和 `vlessRoute` 快速目标数组。触发条件只负责挑选连接。
@@ -140,7 +140,7 @@
 
 插入的规则模板。
 
-`target` 为 `routing` 时，按 [路由规则](/config/routing.md#ruleobject) 书写：
+`target` 为 `routing` 时，按 [路由规则](/config/rules/#ruleobject) 书写：
 
 - 必须用 `outboundTag`、`balancerTag` 或 `destination` 指定目标，可以指向负载均衡器。只有 `vlessRoute` 快速目标数组不行。
 - 匹配字段、`requireRuleTag` 与 `+` 标记链、负载均衡、DNS 二次匹配（`IPIfNonMatch`）、连接上报的 `ruleTag`，都与同一位置上的静态路由规则相同。

@@ -20,7 +20,7 @@ Run `acore version` to check the installed version. Since v2026.11.29, release n
 
 See [Routing](/en/config/routing.md) and [Balancers](/en/config/balancer.md).
 
-- **Routing destinations**. Set `destination` to an outbound or balancer. You can [select a source IP per rule](/en/config/routing.md#route-source-mode). Legacy `outboundTag` and `balancerTag` values must agree with `destination`.
+- **Routing destinations**. Set `destination` to an outbound or balancer. You can [select a source IP per rule](/en/config/rules/destination.md#route-source-mode). Legacy `outboundTag` and `balancerTag` values must agree with `destination`.
 - **Rule chains**: when a rule matches, its `ruleTag` is recorded on the traffic; a rule without a destination only adds the tag and matching continues with the next rule. `requireRuleTag` matches only traffic that carries the given tag (`!tag` excludes it); when a `ruleTag` starts with `+`, the matched traffic is marked and every later rule without `requireRuleTag` skips it. A rule without a destination must set `ruleTag`.
 - **`vlessRoute` fast destinations**: besides the port-list form, `vlessRoute` can be an array such as `["53:direct", "443,1000-2000:proxy"]`, which selects the outbound directly from the value of bytes 7 and 8 of the VLESS UUID; if nothing matches, matching continues down the rule chain. This form cannot be combined with `destination` / `outboundTag` / `balancerTag`.
 - **Shared namespace**: outbounds and balancers share one tag namespace; duplicate tags are rejected at startup.

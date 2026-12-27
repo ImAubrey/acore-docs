@@ -14,7 +14,7 @@ Acore supports the following inbound protocols. `protocol` values are case-insen
 - [TUN](/en/config/inbounds/tun.md): `tun`
 
 ::: tip User identifier (userTag)
-The `clients` of VLESS, VMess, Trojan, and Shadowsocks, the `accounts` of SOCKS and HTTP, and the `peers` of WireGuard can all set `userTag`. The `user` condition of a routing rule matches against it (see [Routing](/en/config/routing.md#ruleobject)). The legacy field `email` is still accepted as a compatibility alias of `userTag` (except for WireGuard); if both are set, they must be identical after trimming leading and trailing whitespace.
+The `clients` of VLESS, VMess, Trojan, and Shadowsocks, the `accounts` of SOCKS and HTTP, and the `peers` of WireGuard can all set `userTag`. The `user` condition of a routing rule matches against it (see [Routing](/en/config/rules/source.md#user)). The legacy field `email` is still accepted as a compatibility alias of `userTag` (except for WireGuard); if both are set, they must be identical after trimming leading and trailing whitespace.
 
 When `userTag` is omitted, Acore generates a stable default identifier once the inbound `tag` is known (if the inbound has no `tag`, the prefix is `inbound`). The default never contains a password, UUID, or full public key:
 

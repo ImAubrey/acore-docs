@@ -44,7 +44,7 @@ Acore maps a custom string to a UUIDv5. Use the same string on both ends or supp
 
 You can use the command `acore uuid -i "custom string"` to generate the UUID mapped from a custom string, or use the command `acore uuid` to generate a random UUID.
 
-The 7th and 8th bytes of the UUID are ignored by the server and used as the data for the routing condition [`vlessRoute`](/en/config/routing.md#ruleobject), so the client can select a server-side route without changing any other field.
+The 7th and 8th bytes of the UUID are ignored by the server and used as the data for the routing condition [`vlessRoute`](/en/config/rules/source.md#vlessroute), so the client can select a server-side route without changing any other field.
 
 > `encryption`: "none" | string
 

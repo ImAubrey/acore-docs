@@ -37,7 +37,7 @@ You need to correctly configure the network access method, routing table, and ke
 
 #### Source address selection and pool references {:#source-selection}
 
-Both `sendThrough` and `sendThrough6` accept `mode:CIDR`, for example `src-root-hash:2001:db8::/64`. You can also set the mode on a [routing destination](./routing.md#route-source-mode) for a single rule.
+Both `sendThrough` and `sendThrough6` accept `mode:CIDR`, for example `src-root-hash:2001:db8::/64`. You can also set the mode on a [routing destination](./rules/destination.md#route-source-mode) for a single rule.
 
 | Mode | How the source IP is chosen |
 | --- | --- |
