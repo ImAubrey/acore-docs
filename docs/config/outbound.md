@@ -35,12 +35,35 @@
 允许在其中填入 CIDR 块（如 `114:514:1919:810::/64`），Acore 将会使用地址块中随机的 IP 地址对外发起连接。
 需要正确配置网络接入方式、路由表以及内核参数，以允许 Acore bind 至地址块内的任意 IP。
 
-支持哈希稳定映射语法：
+#### 地址池选址与引用 {:#source-selection}
 
-- `hash:IP/前缀`（例如 `hash:114.5.14.0/24`、`hash:2001:db8::/64`）：按目标地址（domain/IP）进行稳定映射，同一个目标会命中同一个出站源 IP。
-- `src-hash:IP/前缀`：哈希键同时包含目标地址和入站来源 IP，同一来源访问同一目标时命中同一个出站源 IP。
+`sendThrough` 和 `sendThrough6` 都支持 `模式:CIDR`，例如 `src-root-hash:2001:db8::/64`。也可以在[路由目标](./routing.md#route-source-mode)中用同一模式覆盖单条规则的选址方式。
 
-`hash:` / `src-hash:` 必须与 CIDR 一起使用，且仅适用于 IP 地址，不支持 `origin` / `srcip`。
+| 模式 | 如何选择源 IP |
+| --- | --- |
+| `random:` | 每次从地址池随机选择，直接写 CIDR 时也使用此模式 |
+| `src:` | 只按入站来源 IP 映射 |
+| `hash:` | 按完整目标域名或目标 IP 映射 |
+| `src-hash:` | 按入站来源 IP 和完整目标域名或目标 IP 映射 |
+| `root-hash:` | 按可注册域名（eTLD+1）映射 |
+| `src-root-hash:` | 按入站来源 IP 和可注册域名映射，也可写作 `srcroothash:` |
+
+例如 `api.example.co.uk` 和 `cdn.example.co.uk` 的可注册域名都是 `example.co.uk`。没有域名时，两个根域名模式改用目标 IP。直接给地址加模式前缀时必须写 CIDR，不能给 `origin`、`srcip` 或接口模式加前缀。
+
+多个出站可以引用同一地址池。下例在 `sendThrough` 数组展开后，让 `game` 继承 `pool` 的固定 IPv4，在同一 IPv6 地址池内改用 `src-root-hash`。
+
+```json
+{
+  "tag": "pool",
+  "protocol": "freedom",
+  "sendThrough": [
+    { "tag": "pool", "v4": "192.0.2.10", "v6": "2001:db8::/64" },
+    { "tag": "game", "v4": "pool", "v6": "src-root-hash:pool" }
+  ]
+}
+```
+
+普通出站的 `sendThrough` 和 `sendThrough6` 同样可以直接写 `pool` 或 `模式:pool`。引用按地址族读取对应字段的 IP 或 CIDR，不会从被引用的出站引入协议、接口或其他设置。允许多层引用，循环、缺失的地址池或地址族不匹配会导致配置加载失败。路由指定的模式优先于出站指定的模式，最后才用被引用地址池的默认模式。只需改变某条规则的选址时，直接用 `destination` 即可，无需展开额外出站。
 
 对于使用 ndp 接入的网络，不建议设置小于 /120 的子网，否则可能会造成 NDP flood 导致路由器邻居缓存被占满等一系列问题。
 
@@ -90,7 +113,7 @@
 - 接受 IPv6 地址、`srcip`、`interface`、`interface-prefix` 或 `interface-prefix-pd`（不支持 `origin`）。
 - 当设置 `sendThrough6` 时，必须同时设置 `sendThrough`，且 `sendThrough` 必须为 IPv4 或特殊值（`origin` / `srcip` / `interface-prefix`）。
 - 支持 IPv6 CIDR，如 `2001:db8::/64`。
-- 支持哈希稳定映射 CIDR，如 `hash:2001:db8::/64`（同目标稳定命中同一源 IP）、`src-hash:2001:db8::/64`。
+- 支持上述[选址模式和地址池引用](#source-selection)，例如 `src-root-hash:2001:db8::/64`、`random:pool`。
 - `interface`：不绑定固定 IPv6 源地址，由 `streamSettings.sockopt.interface` 指定的接口选择当前有效地址。该模式必须配置 `sockopt.interface`，适合 DHCPv6/StarLink 等前缀会变化，或委派前缀不能直接作为 WAN 源地址的链路；不支持 CIDR/哈希组合。
 - `interface-prefix`：读取指定接口上当前全局 IPv6 地址的前缀，并在其中随机选择源地址。
 - `interface-prefix-pd`：Linux 专用的 IPv6 模式，从指定接口的 source-specific 路由自动发现 DHCPv6-PD；存在多个候选时优先选择最宽的委派前缀，并在整个 PD 中随机选择源地址。例如接口路由为 `from 2406:2d40:308d:1b00::/56` 时，随机范围就是完整 `/56`。

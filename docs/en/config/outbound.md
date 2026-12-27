@@ -35,12 +35,35 @@ The IP address used to send data. This is effective when the host has multiple I
 You can enter a CIDR block (e.g., `114:514:1919:810::/64`), and Acore will use a random IP address from the address block to initiate external connections.
 You need to correctly configure the network access method, routing table, and kernel parameters to allow Acore to bind to any IP within the address block.
 
-Hash-stable mapping syntax is also supported:
+#### Source address selection and pool references {:#source-selection}
 
-- `hash:IP/prefix` (e.g. `hash:114.5.14.0/24`, `hash:2001:db8::/64`): source IP selection is deterministic by destination (domain/IP); the same destination always maps to the same outbound source IP.
-- `src-hash:IP/prefix`: the hash key includes both the destination and the inbound source IP; the same source visiting the same destination always maps to the same outbound source IP.
+Both `sendThrough` and `sendThrough6` accept `mode:CIDR`, for example `src-root-hash:2001:db8::/64`. You can also set the mode on a [routing destination](./routing.md#route-source-mode) for a single rule.
 
-`hash:` / `src-hash:` must be used with CIDR, and only with IP addresses (not `origin` / `srcip`).
+| Mode | How the source IP is chosen |
+| --- | --- |
+| `random:` | Pick a random address on each dial. A plain CIDR uses this mode |
+| `src:` | Map by client IP alone |
+| `hash:` | Map by full destination hostname or destination IP |
+| `src-hash:` | Map by client IP and full destination hostname or destination IP |
+| `root-hash:` | Map by registrable domain (eTLD+1) |
+| `src-root-hash:` | Map by client IP and registrable domain. Alias `srcroothash:` |
+
+Both `api.example.co.uk` and `cdn.example.co.uk` have the registrable domain `example.co.uk`. Without a hostname, both root modes use the destination IP. When setting a mode directly on an address, specify a CIDR. The prefixes cannot be applied to `origin`, `srcip` or interface modes.
+
+Outbounds can share a pool. When the `sendThrough` array below expands, `game` inherits the fixed IPv4 address of `pool` and selects an address from the same IPv6 pool using `src-root-hash`.
+
+```json
+{
+  "tag": "pool",
+  "protocol": "freedom",
+  "sendThrough": [
+    { "tag": "pool", "v4": "192.0.2.10", "v6": "2001:db8::/64" },
+    { "tag": "game", "v4": "pool", "v6": "src-root-hash:pool" }
+  ]
+}
+```
+
+A regular outbound can also use `pool` or `mode:pool` in `sendThrough` and `sendThrough6`. References take only the corresponding IP or CIDR for that family. Protocol and interface settings stay local. References may form chains. A cycle, a missing pool or an address family mismatch fails configuration loading. A route override takes precedence over the outbound mode, which takes precedence over the referenced pool's default. If only one routing rule needs a different mode, use `destination` to avoid creating an extra outbound.
 
 For networks using NDP access, it is not recommended to set a subnet smaller than `/120`. Otherwise, it may cause issues such as NDP flooding, leading to the router's neighbor cache becoming full.
 
@@ -90,7 +113,7 @@ IPv6 source address for dual-stack scenarios (used together with `sendThrough`).
 - Accepts IPv6 addresses, `srcip`, `interface`, `interface-prefix`, or `interface-prefix-pd` (does not support `origin`).
 - When `sendThrough6` is set, `sendThrough` must also be set, and `sendThrough` must be IPv4 or a special value (`origin` / `srcip` / `interface-prefix`).
 - Supports IPv6 CIDR, e.g. `2001:db8::/64`.
-- Supports hash-stable CIDR mapping, e.g. `hash:2001:db8::/64` (same destination -> same source IP) and `src-hash:2001:db8::/64`.
+- Supports [selection modes and pool references](#source-selection), including `src-root-hash:2001:db8::/64` and `random:pool`.
 - `interface`: Do not bind a fixed IPv6 source address; let the interface selected by `streamSettings.sockopt.interface` choose its current usable address. This mode requires `sockopt.interface`, is intended for dynamic DHCPv6/StarLink links or delegated prefixes that cannot be used directly as WAN source addresses, and cannot be combined with CIDR/hash selection.
 - `interface-prefix`: Read the current global IPv6 address prefix on the selected interface and choose a random source address inside it.
 - `interface-prefix-pd`: Linux-only IPv6 mode. Discover DHCPv6-PD from source-specific routes on the selected interface, prefer the broadest delegated candidate, and randomize across the entire PD. For example, a route sourced from `2406:2d40:308d:1b00::/56` yields that complete `/56` as the random range.

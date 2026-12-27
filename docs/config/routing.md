@@ -478,6 +478,25 @@ ALPN 条件的简写。每一项会自动补上 `alpn:` 前缀（已写成 `alpn
 
 如果三者均未设置（且没有使用 `vlessRoute` 快速目标数组），则必须填写 `ruleTag`（用于规则链标记）。
 
+#### 按路由选择出口源地址 {:#route-source-mode}
+
+`destination` 支持 `模式:tag`。例如，要让所有来源访问 VRChat 时按来源 IP 和可注册域名固定出口，把下面的规则放在 `geosite:category-games` 等更宽泛的规则之前。将 `w_idc_lb` 换成已有的出站或负载均衡器标签，确认 `geosite.dat` 包含 `vrchat` 分类。
+
+```json
+{
+  "ruleTag": "vrchat-src-root",
+  "domain": ["geosite:vrchat"],
+  "destination": "src-root-hash:w_idc_lb",
+  "reLookup": true
+}
+```
+
+省略 `sourceIP` 表示所有来源都可以匹配。`src-root-hash` 仍把来源 IP 计入哈希，因此每个来源独立选址。对于同一来源，`api.vrchat.cloud` 和 `pipeline.vrchat.cloud` 在同一地址池中选出相同的出口 IP。`vrchat.com` 是另一个可注册域名，单独计算。同一设备切换 IPv4 和 IPv6 来源时也会重新计算。
+
+`"destination": "random:w_idc_lb"` 可让另一条规则在同一地址池中逐连接随机选址。只写 `"destination": "w_idc_lb"` 则继承出站配置。`reLookup` 单独控制拨号前是否重新解析目标域名。
+
+加载时优先查找完整标签，包括含冒号的标签。若未找到，才解析[选址模式](./outbound.md#source-selection)。已识别的模式必须引用存在的目标。负载均衡器照常选择出站，只有最终选中 `freedom` / `direct` 时才对该连接的 CIDR 地址池应用覆盖。其他协议忽略覆盖。固定 IP 保持不变。切换地址池或出口地址族后，原映射可能改变。
+
 > `ruleTag`: string
 
 可选，用于标识这条规则的名字，并可在规则链中被 `requireRuleTag` 依赖。
