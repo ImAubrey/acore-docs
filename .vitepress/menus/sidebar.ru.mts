@@ -41,6 +41,10 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
         { text: "Входящие подключения", link: "/ru/config/inbound.md" },
         { text: "Sniffing", link: "/ru/config/sniffing.md" },
         {
+          text: "Распознавание пользовательских протоколов",
+          link: "/ru/config/protocol-definitions.md"
+        },
+        {
           text: "Исходящие подключения",
           link: "/ru/config/outbound.md"
         },

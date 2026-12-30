@@ -1,23 +1,11 @@
-import { execSync } from "node:child_process"
-import fs from "node:fs"
 import path from "node:path"
 import crypto from "node:crypto"
+import { gitLog, walkMarkdown, writeGenerated } from "./docs-files.mjs"
 
 const ROOT = process.cwd()
 const DOCS_DIR = path.resolve(ROOT, "docs")
 const OUT_DIR = path.resolve(ROOT, ".vitepress/.generated")
 const OUT_FILE = path.join(OUT_DIR, "contributors.json")
-
-function walk(dir) {
-  const out = []
-  for (const name of fs.readdirSync(dir)) {
-    const p = path.join(dir, name)
-    const st = fs.statSync(p)
-    if (st.isDirectory()) out.push(...walk(p))
-    else if (p.endsWith(".md")) out.push(p)
-  }
-  return out
-}
 
 function md5(s) {
   return crypto
@@ -48,14 +36,9 @@ function avatarUrlFor(email = "") {
 }
 
 function gitContributors(fileAbsPath) {
-  const rel = path
-    .relative(process.cwd(), fileAbsPath)
-    .replaceAll("\\", "/")
   let raw = ""
   try {
-    raw = execSync(`git log --follow --format="%aN|%aE" -- "${rel}"`, {
-      encoding: "utf8"
-    })
+    raw = gitLog(fileAbsPath, "--follow", "--format=%aN|%aE")
   } catch {
     return []
   }
@@ -84,18 +67,17 @@ function gitContributors(fileAbsPath) {
   return [...map.values()].sort((a, b) => b.commits - a.commits)
 }
 
-const files = walk(DOCS_DIR)
+const files = walkMarkdown(DOCS_DIR)
 const data = {}
 
 for (const abs of files) {
-  const relToDocs = path.relative(DOCS_DIR, abs).replaceAll("\\", "/")
+  const relToDocs = path.relative(DOCS_DIR, abs).replaceAll(path.sep, "/")
   let route = "/" + relToDocs.replace(/\.md$/, "")
   route = route.replace(/\/index$/, "/") // docs/a/index.md -> /a/
   data[route] = gitContributors(abs)
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true })
-fs.writeFileSync(OUT_FILE, JSON.stringify(data, null, 2), "utf8")
+writeGenerated(OUT_FILE, data)
 console.log(
   `Generated contributors for ${files.length} pages -> ${OUT_FILE}`
 )

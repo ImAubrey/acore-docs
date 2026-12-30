@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import path from "node:path"
-import { execSync } from "node:child_process"
+import { createPlaceholder, gitLog, walkMarkdown, writeGenerated } from "./docs-files.mjs"
 
 const ROOT = process.cwd()
 const DOCS_DIR = path.resolve(ROOT, "docs")
@@ -11,7 +11,8 @@ const LOCALES = ["en", "ru"]
 
 function isEmptyMarkdown(fileAbsPath) {
   try {
-    const st = fs.statSync(fileAbsPath)
+    const st = fs.lstatSync(fileAbsPath)
+    if (!st.isFile()) return true
     if (st.size === 0) return true
     // Cheap check to treat whitespace-only placeholder files as empty.
     if (st.size <= 64) {
@@ -22,23 +23,9 @@ function isEmptyMarkdown(fileAbsPath) {
   return false
 }
 
-function walk(dir) {
-  const out = []
-  for (const name of fs.readdirSync(dir)) {
-    const p = path.join(dir, name)
-    const st = fs.statSync(p)
-    if (st.isDirectory()) out.push(...walk(p))
-    else if (p.endsWith(".md")) out.push(p)
-  }
-  return out
-}
-
 function gitLastCommitISO(fileAbsPath) {
-  const rel = path.relative(ROOT, fileAbsPath).replaceAll("\\", "/")
   try {
-    const iso = execSync(`git log -1 --format=%cI -- "${rel}"`, {
-      encoding: "utf8"
-    }).trim()
+    const iso = gitLog(fileAbsPath, "-1", "--format=%cI").trim()
     return iso || null
   } catch {
     return null
@@ -51,34 +38,20 @@ function toRouteFromDocsRel(relToDocs) {
   return route
 }
 
-function ensureEmptyPlaceholder(locale, relNoLocale) {
-  const tAbs = path.join(DOCS_DIR, locale, relNoLocale) // docs/en/xxx.md
-  if (fs.existsSync(tAbs)) return
-
-  fs.mkdirSync(path.dirname(tAbs), { recursive: true })
-  fs.writeFileSync(tAbs, "", "utf8")
-}
-
-const zhFiles = walk(DOCS_DIR).filter((p) => {
-  const rel = path.relative(DOCS_DIR, p).replaceAll("\\", "/")
-  return !LOCALES.some((l) => rel.startsWith(l + "/"))
-})
-
+const files = walkMarkdown(DOCS_DIR)
 const zhByRel = new Map() // relToDocs -> abs
-for (const abs of zhFiles) {
-  const relToDocs = path.relative(DOCS_DIR, abs).replaceAll("\\", "/")
+for (const abs of files) {
+  const relToDocs = path.relative(DOCS_DIR, abs).replaceAll(path.sep, "/")
+  if (LOCALES.some((locale) => relToDocs.startsWith(locale + "/"))) continue
   zhByRel.set(relToDocs, abs)
 }
 
 const data = {}
 for (const locale of LOCALES) {
-  const localeDir = path.join(DOCS_DIR, locale)
-  if (!fs.existsSync(localeDir)) continue
-
-  const tFiles = walk(localeDir)
-  for (const tAbs of tFiles) {
-    const relToDocs = path.relative(DOCS_DIR, tAbs).replaceAll("\\", "/") // en/config/log.md
-    const relNoLocale = relToDocs.replace(new RegExp(`^${locale}/`), "") // config/log.md
+  for (const tAbs of files) {
+    const relToDocs = path.relative(DOCS_DIR, tAbs).replaceAll(path.sep, "/") // en/config/log.md
+    if (!relToDocs.startsWith(locale + "/")) continue
+    const relNoLocale = relToDocs.slice(locale.length + 1) // config/log.md
     const zhAbs = zhByRel.get(relNoLocale)
 
     const tRoute = toRouteFromDocsRel(relToDocs) // /en/config/log
@@ -120,11 +93,10 @@ for (const [zhRel, zhAbs] of zhByRel.entries()) {
         tLastUpdated: null,
         zhLastUpdated: zhISO
       }
-      ensureEmptyPlaceholder(locale, zhRel)
+      createPlaceholder(DOCS_DIR, locale, zhRel)
     }
   }
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true })
-fs.writeFileSync(OUT_FILE, JSON.stringify(data, null, 2), "utf8")
+writeGenerated(OUT_FILE, data)
 console.log(`Generated i18n status -> ${OUT_FILE}`)

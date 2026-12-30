@@ -335,6 +335,18 @@ Common fields of the connection metadata (`metadata`):
 
 ### Configuration Read/Write (JSON/JSONC)
 
+#### Custom protocol definitions
+
+These endpoints use the usual Metrics authentication and cross-origin settings.
+
+- `GET /config/protocols` returns the definitions on disk, the built-in catalog and runtime status.
+- `POST /config/protocols/validate` checks the full set in `{ "version": "<version from GET>", "definitions": [...] }` and reports the expected `active` names without applying changes.
+- `PUT /config/protocols` accepts the same body, validates the set, writes it and applies it immediately. An empty array clears all custom definitions. On `409`, fetch the latest version and merge your edits before retrying.
+
+See [Custom Protocol Detection](/en/config/protocol-definitions.md) for response fields, file locations and examples.
+
+#### Main configuration
+
 The following interfaces read and write the configuration files used at startup (JSON, JSONC or YAML). `GET` accepts `?path=` to select the file, and the `POST` request body accepts a `"path"` field; when omitted, the file that contains the corresponding section is selected automatically.
 
 - `GET /config/routing` / `POST /config/routing`: Read/write `routing`. The request body can be `{ "routing": { ... } }` or the routing object itself; `rules` and `balancers` must be arrays.
@@ -350,7 +362,7 @@ The following interfaces read and write the configuration files used at startup 
 - `GET /config/access-history` / `POST /config/access-history`: Read/write the standalone access history configuration file. See [Access History](/en/config/accesshistory.md).
 
 ::: tip
-The `/config/*` write interfaces above only write to disk; they do not change the running instance immediately. After a change, call `/core/hotreload` or `/core/restart` to apply it.
+The main configuration endpoints above write changes to disk. Call `/core/hotreload` or `/core/restart` to apply them. A successful `PUT /config/protocols` switches detection plans immediately.
 :::
 
 ### Startup Information

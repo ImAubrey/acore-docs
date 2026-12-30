@@ -10,6 +10,8 @@ The protocol type usually comes from traffic sniffing. Protocol detection is con
 
 For the supported protocol values, enablement conditions, and the sniffing process and code paths of each protocol, see [Sniffing](/en/config/sniffing.md).
 
+You can also match the `protocol` name from a [custom definition](/en/config/protocol-definitions.md). The same prefix rules apply. If you set an explicit `sniffer.protocols` list, include `custom` to enable these detectors.
+
 Extra syntax:
 
 - Matching uses a prefix strategy (case-sensitive): for example, `http` matches `http1` / `http2`, and `postgres` matches `postgres+ssl`;

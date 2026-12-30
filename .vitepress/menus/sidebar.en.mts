@@ -34,6 +34,10 @@ export const sidebar: DefaultTheme.Config["sidebar"] = {
         { text: "FakeDNS", link: "/en/config/fakedns.md" },
         { text: "Inbounds", link: "/en/config/inbound.md" },
         { text: "Sniffing (Traffic Detection)", link: "/en/config/sniffing.md" },
+        {
+          text: "Custom Protocol Detection",
+          link: "/en/config/protocol-definitions.md"
+        },
         { text: "Outbounds (Mux, XUDP)", link: "/en/config/outbound.md" },
         { text: "Subscription", link: "/en/config/subscription.md" },
         { text: "Local Policy", link: "/en/config/policy.md" },

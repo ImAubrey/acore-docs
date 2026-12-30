@@ -534,6 +534,8 @@ Bandwidth triggers do not accept the connection-count-only fields `mode`, `maxCo
 
 ## protocol
 
+Use the name of an enabled [custom protocol](/en/config/protocol-definitions.md) with the usual prefix and negation rules. The `custom` sniffer group does not act as a wildcard. Specify actions such as `block` in the firewall rule.
+
 `firewall.rules.protocol` supports the same protocol values as [Sniffing](/en/config/sniffing.md), for example:
 
 - `http`

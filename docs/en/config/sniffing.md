@@ -56,6 +56,8 @@ The configurable protocol names are: `bittorrent`, `dns`, `dot`, `dtls`, `ech`, 
 `wireguard`, `zerotier`. The output values `http1/http2` and `socks4/socks5` are controlled by
 the corresponding `http` and `socks` protocol groups.
 
+The `custom` group enables [custom protocol detection](/en/config/protocol-definitions.md) by default. If you list protocols explicitly, include `custom` to keep the group enabled. Excluding it disables the group and preserves the definitions. Use individual names only in routing and firewall rules.
+
 Of these, `ech` is not a detector and is kept only for old configurations: ECH sniffing is disabled. It loads whether written in `protocols` or `excludeProtocols`, but is always removed at compile time,
 enables no parsing, and no longer produces `attrs.ech` / `tls_outer_sni`; see [`ech`](#ech).
 

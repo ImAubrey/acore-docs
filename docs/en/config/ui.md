@@ -15,7 +15,7 @@ Data flow:
 2. Enter the metrics address (for example `http://127.0.0.1:11111`) and the access key on the page;
 3. The browser calls the metrics interfaces directly with the `X-Access-Key` request header. metrics responses carry `Access-Control-Allow-Origin: *`, so the dashboard can be served from a different origin than the core.
 
-The address, key, refresh interval, unsaved rule drafts and other values entered on the page are kept in the browser's local storage and only apply to the current browser.
+The browser can save the dashboard address, refresh interval and rule drafts locally. Both the bundled and standalone versions of acore-dash keep the access key only in page memory. Neither writes it to browser storage or cookies. Enter the key again after refreshing or reopening the page.
 
 ::: warning
 The access history interfaces have stricter cross-origin rules: when `access_key` is not set, they only accept same-origin requests from a loopback address. To use the dashboard's history page remotely, set `access_key`.
@@ -36,6 +36,10 @@ npm run dev       # listens on 0.0.0.0:5173
 ```
 
 By default, the build output treats the API address as the same origin as the page (suitable for serving the dashboard and metrics under one site behind a reverse proxy); you can also enter any metrics address on the page. At build time, the environment variable `VITE_API_BASE` sets the default API address. In development mode, the frontend requests `/api` on the same origin by default, and Vite strips the `/api` prefix and proxies `/api/*` to `VITE_API_PROXY_TARGET` (default `http://localhost:5100`).
+
+## Custom Protocol Detection
+
+On the rules page, open **Protocol definitions** to inspect built-in definitions or edit and validate your own. **Save & apply** replaces the entire set for new connections. Configure routing and firewall actions separately. See [Custom Protocol Detection](/en/config/protocol-definitions.md) for examples and compatibility requirements.
 
 ## Core-Side UI File
 
