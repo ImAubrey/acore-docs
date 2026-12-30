@@ -11,10 +11,10 @@
   "packageManager": "pnpm@10.26.2",
   "devDependencies": {
     "medium-zoom": "^1.1.0",
-    "mermaid": "^11.12.2",
+    "mermaid": "^11.17.2",
     "svg-pan-zoom": "^3.6.2",
     "vitepress": "2.0.0-alpha.15",
-    "vitepress-plugin-llms": "^1.10.0",
+    "vitepress-plugin-llms": "^1.16.0",
     "vitepress-plugin-mermaid": "^2.0.17"
   },
   "scripts": {
@@ -23,6 +23,9 @@
     "docs:preview": "node scripts/gen-i18n-stale.mjs && node scripts/gen-contributors.mjs && vitepress preview"
   },
   "pnpm": {
+    "overrides": {
+      "mermaid@11>katex@<0.18.2": "0.18.4"
+    },
     "onlyBuiltDependencies": [
       "esbuild"
     ]
