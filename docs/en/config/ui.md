@@ -15,7 +15,7 @@ Data flow:
 2. Enter the metrics address (for example `http://127.0.0.1:11111`) and the access key on the page;
 3. The browser calls the metrics interfaces directly with the `X-Access-Key` request header. metrics responses carry `Access-Control-Allow-Origin: *`, so the dashboard can be served from a different origin than the core.
 
-The browser can save the dashboard address, refresh interval and rule drafts locally. Both the bundled and standalone versions of acore-dash keep the access key only in page memory. Neither writes it to browser storage or cookies. Enter the key again after refreshing or reopening the page.
+Both the bundled and standalone versions of acore-dash save each panel’s access key and refresh interval in the browser’s `localStorage`. The browser also stores the dashboard address and rule drafts locally. After a successful connection, acore-dash saves the address, key and refresh interval in the panel history cookie. When you reload the page or switch to a saved panel, acore-dash uses that panel’s key automatically. If the saved key has been cleared, enter it and save it again.
 
 ::: warning
 The access history interfaces have stricter cross-origin rules: when `access_key` is not set, they only accept same-origin requests from a loopback address. To use the dashboard's history page remotely, set `access_key`.
