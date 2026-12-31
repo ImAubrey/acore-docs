@@ -34,7 +34,7 @@ If none of the three is set (and the `vlessRoute` fast-target array is not used)
 
 Omitting `sourceIP` lets the rule match every client. The `src-root-hash` key still includes the client's source IP. For one client IP and one pool, `api.vrchat.cloud` and `pipeline.vrchat.cloud` use the same source address. A different registrable domain such as `vrchat.com` gets a separate mapping. Switching between IPv4 and IPv6 client addresses also changes the key.
 
-Use `"destination": "random:w_idc_lb"` on another rule to pick a random address per connection from the same pool. A plain `"destination": "w_idc_lb"` inherits the outbound setting. `reLookup` independently controls whether the outbound resolves the target name again before dialing.
+Use `"destination": "random:w_idc_lb"` on another rule to pick a random address per connection from the same pool. A plain `"destination": "w_idc_lb"` inherits the outbound setting. To map by inbound user instead of client IP, use [`user:`, `user-hash:` or `user-root-hash:`](../outbound.md#source-by-user). `reLookup` independently controls whether the outbound resolves the target name again before dialing.
 
 At load time, a literal tag takes precedence, even if it contains a colon. Otherwise, a recognized [selection mode](../outbound.md#source-selection) must point to an existing target. Balancers choose an outbound as usual. The override applies to CIDR pools only when the final outbound is `freedom` or `direct`. Other protocols ignore it. Fixed IPs stay fixed. Changing the pool or egress address family can change the mapping.
 

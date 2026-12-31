@@ -34,7 +34,7 @@
 
 省略 `sourceIP` 表示所有来源都可以匹配。`src-root-hash` 仍把来源 IP 计入哈希，因此每个来源独立选址。对于同一来源，`api.vrchat.cloud` 和 `pipeline.vrchat.cloud` 在同一地址池中选出相同的出口 IP。`vrchat.com` 是另一个可注册域名，单独计算。同一设备切换 IPv4 和 IPv6 来源时也会重新计算。
 
-`"destination": "random:w_idc_lb"` 可让另一条规则在同一地址池中逐连接随机选址。只写 `"destination": "w_idc_lb"` 则继承出站配置。`reLookup` 单独控制拨号前是否重新解析目标域名。
+`"destination": "random:w_idc_lb"` 可让另一条规则在同一地址池中逐连接随机选址。只写 `"destination": "w_idc_lb"` 则继承出站配置。要按入站用户而不是来源 IP 固定出口，使用 [`user:`、`user-hash:` 或 `user-root-hash:`](../outbound.md#source-by-user)。`reLookup` 单独控制拨号前是否重新解析目标域名。
 
 加载时优先查找完整标签，包括含冒号的标签。若未找到，才解析[选址模式](../outbound.md#source-selection)。已识别的模式必须引用存在的目标。负载均衡器照常选择出站，只有最终选中 `freedom` / `direct` 时才对该连接的 CIDR 地址池应用覆盖。其他协议忽略覆盖。固定 IP 保持不变。切换地址池或出口地址族后，原映射可能改变。
 

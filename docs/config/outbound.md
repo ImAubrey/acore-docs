@@ -47,8 +47,11 @@
 | `src-hash:` | 按入站来源 IP 和完整目标域名或目标 IP 映射 |
 | `root-hash:` | 按可注册域名（eTLD+1）映射 |
 | `src-root-hash:` | 按入站来源 IP 和可注册域名映射，也可写作 `srcroothash:` |
+| `user:` | 只按入站认证的用户映射 |
+| `user-hash:` | 按用户和完整目标域名或目标 IP 映射 |
+| `user-root-hash:` | 按用户和可注册域名映射 |
 
-例如 `api.example.co.uk` 和 `cdn.example.co.uk` 的可注册域名都是 `example.co.uk`。没有域名时，两个根域名模式改用目标 IP。直接给地址加模式前缀时必须写 CIDR，不能给 `origin`、`srcip` 或接口模式加前缀。
+例如 `api.example.co.uk` 和 `cdn.example.co.uk` 的可注册域名都是 `example.co.uk`。没有域名时，根域名模式改用目标 IP。直接给地址加模式前缀时必须写 CIDR，不能给 `origin`、`srcip` 或接口模式加前缀。
 
 多个出站可以引用同一地址池。下例在 `sendThrough` 数组展开后，让 `game` 继承 `pool` 的固定 IPv4，在同一 IPv6 地址池内改用 `src-root-hash`。
 
@@ -64,6 +67,27 @@
 ```
 
 普通出站的 `sendThrough` 和 `sendThrough6` 同样可以直接写 `pool` 或 `模式:pool`。引用按地址族读取对应字段的 IP 或 CIDR，不会从被引用的出站引入协议、接口或其他设置。允许多层引用，循环、缺失的地址池或地址族不匹配会导致配置加载失败。路由指定的模式优先于出站指定的模式，最后才用被引用地址池的默认模式。只需改变某条规则的选址时，直接用 `destination` 即可，无需展开额外出站。
+
+#### 按用户固定出口 {:#source-by-user}
+
+`user:` 让每个用户固定使用地址池中的一个 IP。用户更换网络或设备后，出口不变。同一 NAT 后的不同用户各自计算。
+
+```json
+{
+  "tag": "direct",
+  "protocol": "freedom",
+  "sendThrough": "user:203.0.113.0/28",
+  "sendThrough6": "user:2001:db8::/64"
+}
+```
+
+- 用户由入站的 [`userTag` 或 `email`](./rules/source.md#user) 识别，适用于 VLESS、VMess、Trojan、Shadowsocks 等能认证用户的入站。两项都没写时使用默认标识，更换 UUID 或密码后默认标识会变，出口也随之改变。
+- 没有用户的连接（例如未认证的 SOCKS、HTTP 或透明代理）按对应的 `src:`、`src-hash:`、`src-root-hash:` 选择。
+- 映射是固定的，但不独占。地址较少时，不同用户可能得到同一个 IP。需要独享时，用路由规则的 `user` 把用户指向固定 IP 的出站，或使用 IPv6 `/64`。
+- IPv4 地址池中的每个地址都可能被选中，包括第一个和最后一个。
+- 代理出站开启 Mux，或使用 gRPC 等复用连接的传输时，多个用户可能共用一条连接，源 IP 由建立这条连接的流量决定。
+
+这三个模式需要 v2026.12.12 之后的版本。v2026.12.12 及更早的版本会在加载配置时报错。
 
 对于使用 ndp 接入的网络，不建议设置小于 /120 的子网，否则可能会造成 NDP flood 导致路由器邻居缓存被占满等一系列问题。
 

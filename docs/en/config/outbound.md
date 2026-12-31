@@ -47,8 +47,11 @@ Both `sendThrough` and `sendThrough6` accept `mode:CIDR`, for example `src-root-
 | `src-hash:` | Map by client IP and full destination hostname or destination IP |
 | `root-hash:` | Map by registrable domain (eTLD+1) |
 | `src-root-hash:` | Map by client IP and registrable domain. Alias `srcroothash:` |
+| `user:` | Map by the authenticated inbound user alone |
+| `user-hash:` | Map by user and full destination hostname or destination IP |
+| `user-root-hash:` | Map by user and registrable domain |
 
-Both `api.example.co.uk` and `cdn.example.co.uk` have the registrable domain `example.co.uk`. Without a hostname, both root modes use the destination IP. When setting a mode directly on an address, specify a CIDR. The prefixes cannot be applied to `origin`, `srcip` or interface modes.
+Both `api.example.co.uk` and `cdn.example.co.uk` have the registrable domain `example.co.uk`. Without a hostname, the root modes use the destination IP. When setting a mode directly on an address, specify a CIDR. The prefixes cannot be applied to `origin`, `srcip` or interface modes.
 
 Outbounds can share a pool. When the `sendThrough` array below expands, `game` inherits the fixed IPv4 address of `pool` and selects an address from the same IPv6 pool using `src-root-hash`.
 
@@ -64,6 +67,27 @@ Outbounds can share a pool. When the `sendThrough` array below expands, `game` i
 ```
 
 A regular outbound can also use `pool` or `mode:pool` in `sendThrough` and `sendThrough6`. References take only the corresponding IP or CIDR for that family. Protocol and interface settings stay local. References may form chains. A cycle, a missing pool or an address family mismatch fails configuration loading. A route override takes precedence over the outbound mode, which takes precedence over the referenced pool's default. If only one routing rule needs a different mode, use `destination` to avoid creating an extra outbound.
+
+#### A fixed source address per user {:#source-by-user}
+
+`user:` gives each user one IP from the pool. It stays the same when the user changes networks or devices. Users behind the same NAT are mapped separately.
+
+```json
+{
+  "tag": "direct",
+  "protocol": "freedom",
+  "sendThrough": "user:203.0.113.0/28",
+  "sendThrough6": "user:2001:db8::/64"
+}
+```
+
+- Users are identified by the inbound's [`userTag` or `email`](./rules/source.md#user). This works for inbounds that authenticate users, such as VLESS, VMess, Trojan and Shadowsocks. If neither is set, a default tag is used. That tag changes with the UUID or password, and so does the source address.
+- Connections without a user, such as unauthenticated SOCKS or HTTP and transparent proxying, use the matching `src:`, `src-hash:` or `src-root-hash:` mode.
+- The mapping is stable but not exclusive. In a small pool, several users can get the same IP. For a dedicated IP, use a routing rule with `user` to send that user to an outbound with a fixed address, or use an IPv6 `/64`.
+- Every address of an IPv4 pool can be chosen, including the first and the last.
+- If a proxy outbound uses Mux or a transport that reuses connections, such as gRPC, several users can share a connection. Its source IP is decided by the traffic that opened it.
+
+These three modes require a version later than v2026.12.12. v2026.12.12 and earlier report an error when loading the configuration.
 
 For networks using NDP access, it is not recommended to set a subnet smaller than `/120`. Otherwise, it may cause issues such as NDP flooding, leading to the router's neighbor cache becoming full.
 
