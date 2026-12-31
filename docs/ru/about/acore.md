@@ -79,7 +79,6 @@ Acore — сетевое прокси-ядро: оно принимает сое
 | Путь | Содержимое |
 | --- | --- |
 | `go-main/` | исходный код ядра, тесты и ресурсы |
-| `ui/` | `ui/web/` — фронтенд на React, `ui/dash/acore-dash/` — фронтенд панели |
 | `tools/acore-flowd/` | Сборщик IPFIX |
 | `plugins/` | Плагин OpenWrt LuCI `luci-app-acore-metrics`, а также `sendthrough-updater`, который обновляет `sendThrough` / `sendThrough6` исходящих подключений и запускает горячую перезагрузку |
 | `docs/site/` | Этот сайт (VitePress) |

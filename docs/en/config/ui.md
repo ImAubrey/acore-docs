@@ -4,10 +4,8 @@ The Acore dashboard, **acore-dash**, is a purely static web frontend for viewing
 
 ## Components and Data Flow
 
-- Frontend source: `ui/dash/acore-dash` in the repository (React + Vite), released as `acore-dash.zip`.
+- Frontend source: its own repository, [acore-dash](https://github.com/ImAubrey/acore-dash) (Astro + React), released as `acore-dash.zip`. The core binary does not contain the dashboard.
 - Backend: the core's `metrics` module. Enable [`metrics`](/en/config/metrics.md) in the configuration (setting `access_key` as well is recommended).
-
-The `ui/web` directory in the repository is an older single-file frontend that is not included in the release packages; this page only describes acore-dash.
 
 Data flow:
 
@@ -15,7 +13,7 @@ Data flow:
 2. Enter the metrics address (for example `http://127.0.0.1:11111`) and the access key on the page;
 3. The browser calls the metrics interfaces directly with the `X-Access-Key` request header. metrics responses carry `Access-Control-Allow-Origin: *`, so the dashboard can be served from a different origin than the core.
 
-Both the bundled and standalone versions of acore-dash save each panel’s access key and refresh interval in the browser’s `localStorage`. The browser also stores the dashboard address and rule drafts locally. After a successful connection, acore-dash saves the address, key and refresh interval in the panel history cookie. When you reload the page or switch to a saved panel, acore-dash uses that panel’s key automatically. If the saved key has been cleared, enter it and save it again.
+acore-dash saves each panel’s access key and refresh interval in the browser’s `localStorage`. The browser also stores the dashboard address and rule drafts locally. After a successful connection, acore-dash saves the address, key and refresh interval in the panel history cookie. When you reload the page or switch to a saved panel, acore-dash uses that panel’s key automatically. If the saved key has been cleared, enter it and save it again.
 
 ::: warning
 The access history interfaces have stricter cross-origin rules: when `access_key` is not set, they only accept same-origin requests from a loopback address. To use the dashboard's history page remotely, set `access_key`.
@@ -24,7 +22,8 @@ The access history interfaces have stricter cross-origin rules: when `access_key
 ## Starting and Building
 
 ```bash
-cd ui/dash/acore-dash
+git clone https://github.com/ImAubrey/acore-dash.git
+cd acore-dash
 npm ci
 npm run build     # output in dist/
 ```

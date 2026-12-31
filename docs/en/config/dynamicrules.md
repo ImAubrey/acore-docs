@@ -547,9 +547,9 @@ Below is part of a `GET /rules/runtime` response from a local run, with addresse
 
 The **Dynamic rules** card of the dashboard (acore-dash) sits on the Firewall page (and on the combined Rules and Firewall page when the window is wide enough) and polls `GET /rules/runtime` every two seconds:
 
-- **Configured** has one row per family: an enable toggle, `routing` / `firewall`, instance count and cap, and its target or action, `keepTime` and `position`; a `degraded` or **detached** family shows a warning with the reason.
-- **Runtime** lists live instances together with firewall trigger rules. A family instance shows its bound values, target, `keepTime`, `hits`, and creation and expiry times. A follow-the-connection instance reads **Held · N flows** while held and counts down as **Linger** after its holders have closed; timed instances show the time left. When more than 500 instances exist, the header shows how many were not listed.
-- The card can also add, edit and delete families. Changes are written to `/config/dynamicRules` and take effect after a hot reload.
+- The upper part has one row per family: an enable toggle, `routing` / `firewall`, instance count and cap, and its target or action, `keepTime` and `position`; a `degraded` or **detached** family shows a warning with the reason. A family that is gone from the config but still runs in the core is marked **not in config**.
+- **Active now** lists live instances together with firewall trigger rules. A family instance shows its bound values, target, `keepTime`, `hits`, and creation and expiry times. A follow-the-connection instance reads **Held · N flows** while held and counts down as **Linger** after its holders have closed; timed instances show the time left. When more than 500 instances exist, the header shows how many were not listed.
+- The card can also add, edit, disable, reorder (by dragging) and delete families. Changes are kept in the browser as a draft; a hot reload writes them to `/config/dynamicRules` and applies them, and **Undo** discards them.
 - In the routing rule list on the Rules page and the rule list on the Firewall page, each family appears as a **dynamic** row at the place it is spliced in, with its instance count; detached families, and all families while a search is active, are not shown there.
 
 The dashboard's display follows its own releases. For the complete fields, read the raw `/rules/runtime` output, or expand **Runtime rule JSON**.

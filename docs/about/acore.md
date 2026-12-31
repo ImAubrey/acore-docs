@@ -79,7 +79,6 @@ Acore 是一个网络代理内核：从入站接收连接，按路由规则和�
 | 路径 | 内容 |
 | --- | --- |
 | `go-main/` | 内核源码、测试与资源 |
-| `ui/` | `ui/web/` React 前端，`ui/dash/acore-dash/` 面板前端 |
 | `tools/acore-flowd/` | IPFIX 采集器 |
 | `plugins/` | OpenWrt LuCI 插件 `luci-app-acore-metrics`，以及更新出站 `sendThrough` / `sendThrough6` 并触发热重载的 `sendthrough-updater` |
 | `docs/site/` | 本站（VitePress） |

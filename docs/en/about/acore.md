@@ -79,7 +79,6 @@ See [Inbounds](/en/config/inbound.md).
 | Path | Contents |
 | --- | --- |
 | `go-main/` | core source code, tests and resources |
-| `ui/` | `ui/web/` React frontend, `ui/dash/acore-dash/` dashboard frontend |
 | `tools/acore-flowd/` | IPFIX collector |
 | `plugins/` | OpenWrt LuCI plugin `luci-app-acore-metrics`, and `sendthrough-updater`, which updates outbound `sendThrough` / `sendThrough6` and triggers a hot reload |
 | `docs/site/` | This site (VitePress) |

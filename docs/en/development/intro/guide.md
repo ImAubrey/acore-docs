@@ -9,7 +9,6 @@ These directories describe a local Acore source checkout. See [Contributing to t
 | Directory | Contents |
 | --- | --- |
 | `go-main/` | The core |
-| `ui/` | `ui/web/` React frontend, `ui/dash/acore-dash/` dashboard frontend |
 | `tools/acore-flowd/` | IPFIX collector (separate Go module) |
 | `plugins/` | OpenWrt LuCI plugin `luci-app-acore-metrics`, `sendthrough-updater` (each built separately) |
 | `docs/site/` | This documentation site (VitePress) |

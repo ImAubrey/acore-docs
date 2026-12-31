@@ -9,7 +9,6 @@
 | Каталог | Содержимое |
 | --- | --- |
 | `go-main/` | Ядро |
-| `ui/` | `ui/web/` — фронтенд на React, `ui/dash/acore-dash/` — фронтенд панели |
 | `tools/acore-flowd/` | Сборщик IPFIX (отдельный Go-модуль) |
 | `plugins/` | Плагин OpenWrt LuCI `luci-app-acore-metrics`, `sendthrough-updater` (каждый собирается отдельно) |
 | `docs/site/` | Этот сайт документации (VitePress) |

@@ -9,7 +9,6 @@
 | 目录 | 内容 |
 | --- | --- |
 | `go-main/` | 内核 |
-| `ui/` | `ui/web/` React 前端、`ui/dash/acore-dash/` 面板前端 |
 | `tools/acore-flowd/` | IPFIX 采集器（独立 Go 模块） |
 | `plugins/` | OpenWrt LuCI 插件 `luci-app-acore-metrics`、`sendthrough-updater`（各自独立构建） |
 | `docs/site/` | 本文档站点（VitePress） |

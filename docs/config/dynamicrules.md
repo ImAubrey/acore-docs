@@ -547,9 +547,9 @@ IP 简写（包括写在 IP 字段里的 `current`）可以带前缀长度，把
 
 面板（acore-dash）的 **Dynamic rules** 卡片在防火墙页（窗口足够宽、规则与防火墙并排显示时也在同一页），每两秒轮询一次 `GET /rules/runtime`：
 
-- **Configured** 部分每个规则族一行：启用开关、`routing` / `firewall`、实例数与上限，以及目标或动作、`keepTime`、`position`；规则族 `degraded` 或脱开（**detached**）时显示警告和原因。
-- **Runtime** 部分列出生效中的实例和防火墙触发器的规则。规则族实例显示绑定值、目标、`keepTime`、`hits`、创建和到期时间。跟随连接的实例在被持有时显示 **Held · N flows**，持有者全部关闭后显示 **Linger** 倒计时；定时实例显示剩余时间。实例超过 500 条时，标题旁显示没有列出的数量。
-- 卡片也可以新增、编辑和删除规则族。修改写入 `/config/dynamicRules`，需要再点热重载才会生效。
+- 上半部分每个规则族一行：启用开关、`routing` / `firewall`、实例数与上限，以及目标或动作、`keepTime`、`position`；规则族 `degraded` 或脱开（**detached**）时显示警告和原因。配置里已经删除、内核还在运行的规则族标为 **not in config**。
+- **Active now** 部分列出生效中的实例和防火墙触发器的规则。规则族实例显示绑定值、目标、`keepTime`、`hits`、创建和到期时间。跟随连接的实例在被持有时显示 **Held · N flows**，持有者全部关闭后显示 **Linger** 倒计时；定时实例显示剩余时间。实例超过 500 条时，标题旁显示没有列出的数量。
+- 卡片也可以新增、编辑、停用、拖动排序和删除规则族。修改先作为草稿保存在浏览器里，点热重载时才写入 `/config/dynamicRules` 并生效；**Undo** 放弃草稿。
 - 规则页的路由规则列表和防火墙页的规则列表里，规则族以 **dynamic** 标记显示在它实际插入的位置，并带实例数；脱开的规则族和搜索时不显示。
 
 面板的显示随 acore-dash 版本更新。需要完整字段时，以 `/rules/runtime` 的原始输出为准；展开 **Runtime rule JSON** 也能看到。

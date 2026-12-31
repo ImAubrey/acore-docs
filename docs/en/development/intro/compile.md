@@ -19,7 +19,7 @@ cd go-main
 go mod download
 ```
 
-The Go module lives in `go-main/`, and its `go.mod` declares the module path. The root also contains directories such as `ui/`, `tools/`, `plugins/` and `docs/`.
+The Go module lives in `go-main/`, and its `go.mod` declares the module path. The root also contains directories such as `tools/`, `plugins/` and `docs/`.
 
 Note: In network environments where Google cannot be accessed normally, dependencies cannot be pulled correctly. You need to set `GOPROXY` first:
 
@@ -121,7 +121,7 @@ The release build steps are defined in `.github/workflows/release.yml` in the re
 - **Checksum files**: each zip has a `.dgst` file containing MD5, SHA1, SHA256 and SHA512 digests. Recent releases also include `SHA256SUMS`, which lists the SHA256 of every asset.
 - **Windows 7**: `.github/workflows/release-win7.yml` builds the `win7-64` and `win7-32` packages with the patched toolchain from upstream [XTLS/go-win7](https://github.com/XTLS/go-win7). Current releases do not include these two packages.
 
-The `acore-flowd` collector and `acore-dash` dashboard archives are built separately and are not part of `release.yml`.
+The `acore-flowd` collector archive is built separately and is not part of `release.yml`. `acore-dash.zip` holds the built `dist/` of the [dashboard repository](https://github.com/ImAubrey/acore-dash).
 
 ## Reproducible Build
 

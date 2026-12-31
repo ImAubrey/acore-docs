@@ -19,7 +19,7 @@ cd go-main
 go mod download
 ```
 
-Go 模块位于内核源码的 `go-main/` 目录，模块路径由其中的 `go.mod` 声明。根目录还有 `ui/`、`tools/`、`plugins/`、`docs/` 等目录。
+Go 模块位于内核源码的 `go-main/` 目录，模块路径由其中的 `go.mod` 声明。根目录还有 `tools/`、`plugins/`、`docs/` 等目录。
 
 注意：在无法正常访问 Google 的网络环境，依赖无法被正常拉取，需要先设置 `GOPROXY`：
 
@@ -121,7 +121,7 @@ CGO_ENABLED=1 GOOS=android GOARCH=arm64 \
 - **校验文件**：每个 zip 配一个 `.dgst`，内含 MD5、SHA1、SHA256、SHA512 摘要。近期的发布另附 `SHA256SUMS`，列出所有附件的 SHA256。
 - **Windows 7**：`.github/workflows/release-win7.yml` 用上游的 [XTLS/go-win7](https://github.com/XTLS/go-win7) 补丁版工具链构建 `win7-64`、`win7-32` 包。目前的发布没有附带这两个包。
 
-`acore-flowd` 采集器与 `acore-dash` 面板的压缩包另行构建，不在 `release.yml` 中。
+`acore-flowd` 采集器的压缩包另行构建，不在 `release.yml` 中。`acore-dash.zip` 是[面板仓库](https://github.com/ImAubrey/acore-dash)已构建好的 `dist/`。
 
 ## 可复现构建：
 

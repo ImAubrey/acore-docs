@@ -4,10 +4,8 @@ Acore 的面板 **acore-dash** 是一个纯静态的网页前端，用于查看�
 
 ## 组成与数据流
 
-- 前端源码：仓库 `ui/dash/acore-dash`（React + Vite），发布包为 `acore-dash.zip`。
+- 前端源码：独立仓库 [acore-dash](https://github.com/ImAubrey/acore-dash)（Astro + React），发布包为 `acore-dash.zip`。内核程序不内嵌面板。
 - 后端：内核的 `metrics` 模块，需要在配置中启用 [`metrics`](/config/metrics.md)（建议同时设置 `access_key`）。
-
-仓库中的 `ui/web` 是较早的单文件前端，发布包不包含它；本页只描述 acore-dash。
 
 数据流：
 
@@ -15,7 +13,7 @@ Acore 的面板 **acore-dash** 是一个纯静态的网页前端，用于查看�
 2. 在页面中填写 metrics 地址（例如 `http://127.0.0.1:11111`）和访问密钥；
 3. 浏览器带着 `X-Access-Key` 请求头直接访问 metrics 接口。metrics 响应带 `Access-Control-Allow-Origin: *`，因此面板可以部署在与内核不同的源上。
 
-内置版和独立版 acore-dash 都在浏览器的 `localStorage` 中按面板保存访问密钥和刷新间隔。面板地址和规则草稿也保存在本地。连接成功后，面板历史记录的 Cookie 还会保存地址、密钥和刷新间隔。刷新页面或切换到已保存的面板时，acore-dash 会自动使用对应的密钥。如果浏览器中保存的密钥已被清除，请重新输入并保存一次。
+acore-dash 在浏览器的 `localStorage` 中按面板保存访问密钥和刷新间隔。面板地址和规则草稿也保存在本地。连接成功后，面板历史记录的 Cookie 还会保存地址、密钥和刷新间隔。刷新页面或切换到已保存的面板时，acore-dash 会自动使用对应的密钥。如果浏览器中保存的密钥已被清除，请重新输入并保存一次。
 
 ::: warning
 访问历史接口的跨源规则更严格：未设置 `access_key` 时，只接受来自回环地址且同源的请求。远程使用面板的历史页时，请设置 `access_key`。
@@ -24,7 +22,8 @@ Acore 的面板 **acore-dash** 是一个纯静态的网页前端，用于查看�
 ## 启动与构建
 
 ```bash
-cd ui/dash/acore-dash
+git clone https://github.com/ImAubrey/acore-dash.git
+cd acore-dash
 npm ci
 npm run build     # 产物在 dist/
 ```
